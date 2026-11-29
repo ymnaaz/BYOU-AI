@@ -8,8 +8,8 @@ from urllib.parse import urlparse, parse_qs
 from predict_skintone_undertone import CocokinSkinAnalyzer
 
 PORT = int(os.environ.get("AI_PORT", "8000"))
-DATASET_SKIN_DIR = r"D:\Semester 5\IPPL\COCOKIN-AI\images\images\all_cropped_skin_only_images"
-DATASET_FACE_DIR = r"D:\Semester 5\IPPL\COCOKIN-AI\images\images\all_cropped_images_by_class"
+DATASET_SKIN_DIR = r"D:\Semester 5\IPPL\COCOKIN-AI\dataset\skintone_dataset 1\all_cropped_skin_only_images"
+DATASET_FACE_DIR = r"D:\Semester 5\IPPL\COCOKIN-AI\dataset\skintone_dataset 1\all_cropped_images_by_class"
 
 analyzer = CocokinSkinAnalyzer()
 

@@ -177,7 +177,7 @@ def determine_undertone(a_val, b_val, h_val):
 
 if __name__ == "__main__":
     print("Mengecek modul ekstraksi...")
-    sample_dir = r"D:\Semester 5\IPPL\COCOKIN-AI\images\images\all_cropped_skin_only_images"
+    sample_dir = r"D:\Semester 5\IPPL\COCOKIN-AI\dataset\skintone_dataset 1\all_cropped_skin_only_images"
     test_files = glob.glob(os.path.join(sample_dir, "*", "*.jpg"))[:5]
     for f in test_files:
         feats = extract_features_from_image(f)

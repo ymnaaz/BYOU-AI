@@ -1,9 +1,23 @@
 # Ignore raw image datasets (heavy binary folders & restricted license datasets)
-images/
+dataset/skintone_dataset*/**
+dataset/personal color_dataset*/**/*.jpg
+dataset/personal color_dataset*/**/*.jpeg
+dataset/personal color_dataset*/**/*.png
+dataset/undertone_dataset*/**/*.jpg
+dataset/undertone_dataset*/**/*.jpeg
+dataset/undertone_dataset*/**/*.png
 mst-e_data/
-personal color.v1i.multiclass/train/*.jpg
-personal color.v1i.multiclass/valid/*.jpg
-personal color.v1i.multiclass/test/*.jpg
+images/
+
+# Keep manifest and markdown documentation in datasets
+!dataset/**/README.md
+!dataset/**/README*.txt
+!dataset/**/_classes.csv
+!dataset/manifests/**
+
+# Split archives from original source
+images_train_test_splits-20261123T120118Z-1-001/
+individuals_train_test_splits-20261123T120121Z-1-001/
 
 # Python cache & virtual environments
 __pycache__/

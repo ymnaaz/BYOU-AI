@@ -137,9 +137,9 @@ if __name__ == "__main__":
     analyzer = CocokinSkinAnalyzer()
     print("=== TEST INFERENSI COCOKIN SKIN ANALYZER ===")
     sample_classes = {
-        "Light Sample": r"D:\Semester 5\IPPL\COCOKIN-AI\images\images\all_cropped_skin_only_images\2",
-        "Medium Sample": r"D:\Semester 5\IPPL\COCOKIN-AI\images\images\all_cropped_skin_only_images\5",
-        "Deep Sample": r"D:\Semester 5\IPPL\COCOKIN-AI\images\images\all_cropped_skin_only_images\9",
+        "Light Sample": r"D:\Semester 5\IPPL\COCOKIN-AI\dataset\skintone_dataset 1\all_cropped_skin_only_images\2",
+        "Medium Sample": r"D:\Semester 5\IPPL\COCOKIN-AI\dataset\skintone_dataset 1\all_cropped_skin_only_images\5",
+        "Deep Sample": r"D:\Semester 5\IPPL\COCOKIN-AI\dataset\skintone_dataset 1\all_cropped_skin_only_images\9",
     }
     for name, folder in sample_classes.items():
         files = glob.glob(os.path.join(folder, "*.jpg"))

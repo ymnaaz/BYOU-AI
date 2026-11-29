@@ -51,7 +51,7 @@ def prepare_dataset_features(base_dir, max_per_class=120):
     return df
 
 def train_and_evaluate():
-    data_dir = r"D:\Semester 5\IPPL\COCOKIN-AI\images\images\all_cropped_skin_only_images"
+    data_dir = r"D:\Semester 5\IPPL\COCOKIN-AI\dataset\skintone_dataset 1\all_cropped_skin_only_images"
     df = prepare_dataset_features(data_dir, max_per_class=120)
     
     # Feature columns
