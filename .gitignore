@@ -19,6 +19,11 @@ images/
 images_train_test_splits-20261123T120118Z-1-001/
 individuals_train_test_splits-20261123T120121Z-1-001/
 
+# Heavy model weights and checkpoints
+models/**/*.pth
+models/**/*.onnx
+models/**/*.h5
+
 # Python cache & virtual environments
 __pycache__/
 *.py[cod]
