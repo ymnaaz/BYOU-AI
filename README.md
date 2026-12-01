@@ -1,13 +1,13 @@
-# 🎨 COCOKIN-AI — Personal Color, Skin Tone & Undertone AI Service
+# 🎨 BYOU-AI — Personal Color, Skin Tone & Undertone AI Service
 
-Repository khusus pengembangan komponen **Artificial Intelligence (AI)** dan **Pengolahan Citra Digital (PCD)** untuk aplikasi mobile **COCOKIN** ([ymnaaz/COCOKIN](https://github.com/ymnaaz/COCOKIN)).
+Repository khusus pengembangan komponen **Artificial Intelligence (AI)**  **BYOU** ([ymnaaz/COCOKIN](https://github.com/ymnaaz/BYOU)).
 
 ---
 
 ## 📂 Struktur Repository
 
 ```text
-COCOKIN-AI/
+BYOU-AI/
 ├── RENCANA_PENGEMBANGAN_COCOKIN_AI.md   # Dokumen master rencana pengembangan & arsitektur AI
 ├── Cocokin_AI_Training.ipynb            # Notebook eksplorasi & eksperimen awal
 ├── requirements.txt                     # Daftar pustaka Python yang dibutuhkan
