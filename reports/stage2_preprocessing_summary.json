@@ -1,0 +1,375 @@
+{
+  "elapsed_seconds": 564.42,
+  "config_thresholds": {
+    "face_detector": {
+      "input_size": [
+        320,
+        320
+      ],
+      "raw_score_threshold": 0.5,
+      "valid_face_min_confidence": 0.7,
+      "nms_threshold": 0.3,
+      "top_k": 5000,
+      "min_face_area_ratio": 0.012,
+      "secondary_face_min_rel_area": 0.12,
+      "secondary_face_min_confidence": 0.74,
+      "enable_tight_crop_padding_fallback": true,
+      "tight_crop_pad_ratio": 0.25,
+      "yunet_cache_relpath": ".venv/cache/face_detection_yunet_2023mar.onnx"
+    },
+    "orientation": {
+      "probe_trigger_confidence": 0.9,
+      "probe_trigger_abs_roll_deg": 26.0,
+      "min_confident_score": 0.75,
+      "min_winner_margin": 0.015,
+      "max_normal_abs_roll_deg": 28.0,
+      "max_uncertain_abs_roll_deg": 50.0
+    },
+    "quality_gate": {
+      "min_short_side_fail": 96,
+      "min_short_side_review": 180,
+      "blur_fail_threshold": 14.0,
+      "blur_review_threshold": 38.0,
+      "brightness_dark_fail": 18.0,
+      "brightness_dark_review": 32.0,
+      "brightness_bright_review": 225.0,
+      "brightness_bright_fail": 244.0,
+      "dark_clip_pixel_value": 14,
+      "bright_clip_pixel_value": 246,
+      "dark_clip_review_ratio": 0.55,
+      "dark_clip_fail_ratio": 0.8,
+      "bright_clip_review_ratio": 0.38,
+      "bright_clip_fail_ratio": 0.65,
+      "min_face_area_fail": 0.02,
+      "min_face_area_review": 0.05,
+      "extreme_crop_area_review": 0.88,
+      "min_confidence_fail": 0.7,
+      "min_confidence_review": 0.82,
+      "black_border_pixel_max": 10,
+      "black_border_frame_fraction": 0.06,
+      "black_border_review_ratio": 0.03,
+      "black_border_fail_ratio": 0.25,
+      "watermark_review_score": 4.2,
+      "watermark_fail_score": 11.5
+    },
+    "face_crop": {
+      "output_size": [
+        256,
+        256
+      ],
+      "jpeg_quality": 94,
+      "expand_top": 0.42,
+      "expand_bottom": 0.18,
+      "expand_left": 0.28,
+      "expand_right": 0.28,
+      "enable_roll_alignment": true,
+      "max_alignment_deg": 24.0
+    },
+    "skin_roi": {
+      "tile_size": 64,
+      "jpeg_quality": 94,
+      "min_zone_valid_pixels": 25,
+      "min_zone_valid_fraction": 0.18,
+      "min_valid_zones_for_pass": 2,
+      "min_total_valid_pixels": 80,
+      "y_min": 16.0,
+      "y_max": 244.0,
+      "cb_min": 72.0,
+      "cb_max": 142.0,
+      "cr_min": 126.0,
+      "cr_max": 186.0,
+      "luma_low_trim_percentile": 15.0,
+      "luma_high_trim_percentile": 90.0
+    },
+    "processed_root": "D:\\Semester 5\\IPPL\\BYOU-AI\\dataset\\processed",
+    "pc_crops_dir": "D:\\Semester 5\\IPPL\\BYOU-AI\\dataset\\processed\\personal_color\\face_crops",
+    "pc_skin_features_csv": "D:\\Semester 5\\IPPL\\BYOU-AI\\dataset\\processed\\personal_color\\skin_roi_audit_features.csv",
+    "st_tiles_dir": "D:\\Semester 5\\IPPL\\BYOU-AI\\dataset\\processed\\skintone\\roi_tiles",
+    "st_skin_features_csv": "D:\\Semester 5\\IPPL\\BYOU-AI\\dataset\\processed\\skintone\\skin_roi_features.csv",
+    "pc_source_manifest": "D:\\Semester 5\\IPPL\\BYOU-AI\\dataset\\manifests\\personal_color_manifest.csv",
+    "st_source_manifest": "D:\\Semester 5\\IPPL\\BYOU-AI\\dataset\\manifests\\skintone_manifest.csv",
+    "pc_output_manifest": "D:\\Semester 5\\IPPL\\BYOU-AI\\dataset\\manifests\\personal_color_preprocessing_manifest.csv",
+    "st_output_manifest": "D:\\Semester 5\\IPPL\\BYOU-AI\\dataset\\manifests\\skintone_preprocessing_manifest.csv",
+    "unified_output_manifest": "D:\\Semester 5\\IPPL\\BYOU-AI\\dataset\\manifests\\preprocessing_manifest.csv",
+    "samples_dir": "D:\\Semester 5\\IPPL\\BYOU-AI\\reports\\preprocessing_samples",
+    "summary_json": "D:\\Semester 5\\IPPL\\BYOU-AI\\reports\\stage2_preprocessing_summary.json"
+  },
+  "personal_color": {
+    "total_images": 7914,
+    "single_face_detected": 7883,
+    "any_face_detected": 7914,
+    "no_face": 0,
+    "multi_face": 31,
+    "orientation_upright": 4202,
+    "orientation_corrected": 3703,
+    "orientation_uncertain": 9,
+    "orientation_correction_breakdown": {
+      "none": 4211,
+      "rotate_90_cw": 1552,
+      "rotate_90_ccw": 1531,
+      "rotate_180": 620
+    },
+    "quality_status": {
+      "REVIEW": 2777,
+      "PASS": 2612,
+      "FAIL": 2525
+    },
+    "quality_by_split": {
+      "FAIL": {
+        "excluded": 12,
+        "test": 370,
+        "train": 1783,
+        "validation": 360
+      },
+      "PASS": {
+        "excluded": 0,
+        "test": 365,
+        "train": 1882,
+        "validation": 365
+      },
+      "REVIEW": {
+        "excluded": 0,
+        "test": 394,
+        "train": 1979,
+        "validation": 404
+      }
+    },
+    "successful_face_crop": 7874,
+    "failed_face_crop": 40,
+    "crop_status_breakdown": {
+      "ok": 7874,
+      "failed_multi_face": 31,
+      "failed_orientation_uncertain": 9
+    },
+    "eyes_and_brows_preserved_count": 7873,
+    "skin_roi_status_diagnostic": {
+      "VALID": 7862,
+      "INVALID_MULTI_FACE": 31,
+      "INVALID_ORIENTATION": 9,
+      "PARTIAL": 7,
+      "INVALID_NO_SKIN_PIXELS": 5
+    },
+    "by_dataset_source": {
+      "personal_color_dataset_1": {
+        "total": 531,
+        "quality_status": {
+          "PASS": 335,
+          "REVIEW": 126,
+          "FAIL": 70
+        },
+        "orientation_status": {
+          "upright": 528,
+          "uncertain": 2,
+          "corrected": 1
+        },
+        "crop_success": 529
+      },
+      "personal_color_dataset_2": {
+        "total": 613,
+        "quality_status": {
+          "PASS": 248,
+          "FAIL": 241,
+          "REVIEW": 124
+        },
+        "orientation_status": {
+          "upright": 343,
+          "corrected": 268,
+          "uncertain": 2
+        },
+        "crop_success": 604
+      },
+      "personal_color_dataset_3": {
+        "total": 6770,
+        "quality_status": {
+          "REVIEW": 2527,
+          "FAIL": 2214,
+          "PASS": 2029
+        },
+        "orientation_status": {
+          "corrected": 3434,
+          "upright": 3331,
+          "uncertain": 5
+        },
+        "crop_success": 6741
+      }
+    },
+    "blur_distribution": {
+      "min": 13.84,
+      "p05": 124.299,
+      "p25": 207.678,
+      "median": 282.035,
+      "p75": 375.395,
+      "p95": 586.52,
+      "max": 1659.15,
+      "mean": 308.835
+    },
+    "brightness_distribution": {
+      "min": 50.31,
+      "p05": 93.675,
+      "p25": 122.802,
+      "median": 138.055,
+      "p75": 151.968,
+      "p95": 174.793,
+      "max": 229.18,
+      "mean": 136.838
+    },
+    "face_area_ratio_distribution": {
+      "min": 0.044,
+      "p05": 0.155,
+      "p25": 0.221,
+      "median": 0.304,
+      "p75": 0.409,
+      "p95": 0.58,
+      "max": 0.967,
+      "mean": 0.327
+    },
+    "major_flag_counts": {
+      "black_border": 2530,
+      "severe_black_border": 2332,
+      "watermark_or_text_artifact": 577,
+      "severe_watermark_artifact": 199,
+      "multi_face": 31,
+      "blurry": 27,
+      "extreme_tight_crop": 17,
+      "stage1_label_conflict_excluded": 12,
+      "overexposed": 11,
+      "high_head_roll": 11,
+      "orientation_uncertain": 9,
+      "small_face": 5,
+      "low_face_confidence": 3,
+      "severe_blur": 1
+    }
+  },
+  "skintone": {
+    "total_images": 14278,
+    "single_face_detected": 14265,
+    "no_face": 6,
+    "multi_face": 7,
+    "orientation_upright": 14266,
+    "orientation_corrected": 2,
+    "orientation_uncertain": 10,
+    "valid_skin_roi_full": 14221,
+    "partial_skin_roi": 18,
+    "usable_skin_roi_total": 14239,
+    "invalid_skin_roi": 39,
+    "skin_roi_status_breakdown": {
+      "VALID": 14221,
+      "INVALID_NO_SKIN_PIXELS": 22,
+      "PARTIAL": 18,
+      "INVALID_ORIENTATION": 10,
+      "INVALID_MULTI_FACE": 7
+    },
+    "per_roi_success_rate": {
+      "forehead": {
+        "valid_count": 14066,
+        "success_rate_pct": 98.52
+      },
+      "left_cheek": {
+        "valid_count": 14090,
+        "success_rate_pct": 98.68
+      },
+      "right_cheek": {
+        "valid_count": 13452,
+        "success_rate_pct": 94.21
+      },
+      "jaw": {
+        "valid_count": 14093,
+        "success_rate_pct": 98.7
+      }
+    },
+    "quality_status": {
+      "PASS": 9226,
+      "REVIEW": 4358,
+      "FAIL": 694
+    },
+    "quality_by_split": {
+      "FAIL": {
+        "test": 133,
+        "train": 493,
+        "validation": 68
+      },
+      "PASS": {
+        "test": 1296,
+        "train": 6618,
+        "validation": 1312
+      },
+      "REVIEW": {
+        "test": 611,
+        "train": 3087,
+        "validation": 660
+      }
+    },
+    "usable_by_class_and_split": {
+      "Deep": {
+        "test": 21,
+        "train": 104,
+        "validation": 21
+      },
+      "Light": {
+        "test": 1581,
+        "train": 7895,
+        "validation": 1583
+      },
+      "Medium": {
+        "test": 433,
+        "train": 2168,
+        "validation": 433
+      }
+    },
+    "blur_distribution": {
+      "min": 3.31,
+      "p05": 21.827,
+      "p25": 46.082,
+      "median": 68.825,
+      "p75": 97.91,
+      "p95": 185.17,
+      "max": 1242.84,
+      "mean": 81.528
+    },
+    "brightness_distribution": {
+      "min": 3.22,
+      "p05": 56.428,
+      "p25": 84.212,
+      "median": 106.47,
+      "p75": 128.838,
+      "p95": 152.987,
+      "max": 197.91,
+      "mean": 105.799
+    },
+    "face_area_ratio_distribution": {
+      "min": 0.0,
+      "p05": 0.524,
+      "p25": 0.573,
+      "median": 0.61,
+      "p75": 0.652,
+      "p95": 0.72,
+      "max": 0.903,
+      "mean": 0.614
+    },
+    "ita_by_class_median": {
+      "Deep": -83.23,
+      "Light": 16.21,
+      "Medium": -8.84
+    },
+    "major_flag_counts": {
+      "black_border": 2939,
+      "blurry": 2135,
+      "severe_black_border": 489,
+      "severe_blur": 268,
+      "underexposed_fail": 69,
+      "underexposed": 49,
+      "invalid_no_skin_pixels": 22,
+      "invalid_orientation": 10,
+      "orientation_uncertain": 10,
+      "high_head_roll": 10,
+      "severe_watermark_artifact": 9,
+      "invalid_multi_face": 7,
+      "multi_face": 7,
+      "low_face_confidence": 7,
+      "no_face": 5,
+      "extreme_tight_crop": 3,
+      "partial_skin_roi_single_zone": 2,
+      "low_face_confidence_fail": 1
+    }
+  }
+}

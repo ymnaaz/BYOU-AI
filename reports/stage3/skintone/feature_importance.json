@@ -1,0 +1,194 @@
+{
+  "selected_experiment_id": "hist_gradient_boosting__class_weighted",
+  "importances": [
+    {
+      "feature": "jaw_L_filled",
+      "permutation_macro_f1_drop_mean": 0.201989,
+      "permutation_macro_f1_drop_std": 0.014407,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "right_cheek_ITA_filled",
+      "permutation_macro_f1_drop_mean": 0.150847,
+      "permutation_macro_f1_drop_std": 0.016332,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "a",
+      "permutation_macro_f1_drop_mean": 0.096681,
+      "permutation_macro_f1_drop_std": 0.014121,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "ITA",
+      "permutation_macro_f1_drop_mean": 0.094324,
+      "permutation_macro_f1_drop_std": 0.02712,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "right_cheek_L_filled",
+      "permutation_macro_f1_drop_mean": 0.069236,
+      "permutation_macro_f1_drop_std": 0.011546,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "forehead_L_filled",
+      "permutation_macro_f1_drop_mean": 0.058696,
+      "permutation_macro_f1_drop_std": 0.015914,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "zone_L_spread",
+      "permutation_macro_f1_drop_mean": 0.051846,
+      "permutation_macro_f1_drop_std": 0.022703,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "r_over_g",
+      "permutation_macro_f1_drop_mean": 0.04402,
+      "permutation_macro_f1_drop_std": 0.012234,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "jaw_ITA_filled",
+      "permutation_macro_f1_drop_mean": 0.040982,
+      "permutation_macro_f1_drop_std": 0.011865,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "R",
+      "permutation_macro_f1_drop_mean": 0.040424,
+      "permutation_macro_f1_drop_std": 0.011829,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "B",
+      "permutation_macro_f1_drop_mean": 0.029634,
+      "permutation_macro_f1_drop_std": 0.014065,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "hue_angle_hab",
+      "permutation_macro_f1_drop_mean": 0.023625,
+      "permutation_macro_f1_drop_std": 0.012438,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "L",
+      "permutation_macro_f1_drop_mean": 0.019202,
+      "permutation_macro_f1_drop_std": 0.005076,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "mad_luma",
+      "permutation_macro_f1_drop_mean": 0.018986,
+      "permutation_macro_f1_drop_std": 0.007844,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "b",
+      "permutation_macro_f1_drop_mean": 0.013319,
+      "permutation_macro_f1_drop_std": 0.004666,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "H",
+      "permutation_macro_f1_drop_mean": 0.012917,
+      "permutation_macro_f1_drop_std": 0.006936,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "G",
+      "permutation_macro_f1_drop_mean": 0.012766,
+      "permutation_macro_f1_drop_std": 0.001407,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "left_cheek_ITA_filled",
+      "permutation_macro_f1_drop_mean": 0.011274,
+      "permutation_macro_f1_drop_std": 0.003286,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "log_valid_pixels",
+      "permutation_macro_f1_drop_mean": 0.009378,
+      "permutation_macro_f1_drop_std": 0.007419,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "forehead_ITA_filled",
+      "permutation_macro_f1_drop_mean": 0.008487,
+      "permutation_macro_f1_drop_std": 0.007926,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "S",
+      "permutation_macro_f1_drop_mean": 0.006724,
+      "permutation_macro_f1_drop_std": 0.005865,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "chroma_C",
+      "permutation_macro_f1_drop_mean": 0.006472,
+      "permutation_macro_f1_drop_std": 0.003591,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "zone_ITA_spread",
+      "permutation_macro_f1_drop_mean": 0.001606,
+      "permutation_macro_f1_drop_std": 0.001497,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "valid_zone_count",
+      "permutation_macro_f1_drop_mean": 0.000548,
+      "permutation_macro_f1_drop_std": 0.000766,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "V",
+      "permutation_macro_f1_drop_mean": 0.0,
+      "permutation_macro_f1_drop_std": 0.0,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "b_over_r",
+      "permutation_macro_f1_drop_mean": -0.001928,
+      "permutation_macro_f1_drop_std": 0.003928,
+      "native_importance_type": "none",
+      "native_importance": null
+    },
+    {
+      "feature": "left_cheek_L_filled",
+      "permutation_macro_f1_drop_mean": -0.010493,
+      "permutation_macro_f1_drop_std": 0.003634,
+      "native_importance_type": "none",
+      "native_importance": null
+    }
+  ]
+}

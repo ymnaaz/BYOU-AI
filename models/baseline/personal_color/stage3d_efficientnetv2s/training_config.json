@@ -1,0 +1,78 @@
+{
+  "stage": "Stage 3D \u2014 Pretrained EfficientNetV2-S Backbone Experiment",
+  "seed": 42,
+  "deterministic": true,
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "timm": "1.0.31",
+    "cuda_available": false,
+    "cpu_count": 12
+  },
+  "checkpoint_integrity_before": {
+    "path": "models/pretrained_reference/armocromia_12season_effnetv2s.pth",
+    "size_bytes": 84271743,
+    "sha256": "05D46EE604E69AEE38E882BC9D9FA2842EFBB4ADEACC3EAA94374324A45A03BF",
+    "integrity_ok": true
+  },
+  "checkpoint_integrity_after": {
+    "path": "models/pretrained_reference/armocromia_12season_effnetv2s.pth",
+    "size_bytes": 84271743,
+    "sha256": "05D46EE604E69AEE38E882BC9D9FA2842EFBB4ADEACC3EAA94374324A45A03BF",
+    "integrity_ok": true
+  },
+  "backbone_verification": {
+    "timm_arch": "tf_efficientnetv2_s",
+    "timm_version": "1.0.31",
+    "backbone_keys_matched": 780,
+    "backbone_keys_total": 780,
+    "backbone_match_pct": 100.0,
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "shape_mismatches": 0,
+    "dropped_12class_head_keys": [
+      "classifier.0.weight",
+      "classifier.0.bias",
+      "classifier.1.weight",
+      "classifier.1.bias",
+      "classifier.1.running_mean",
+      "classifier.1.running_var",
+      "classifier.1.num_batches_tracked",
+      "classifier.4.weight",
+      "classifier.4.bias"
+    ]
+  },
+  "data_audit": {
+    "total_manifest_rows": 7914,
+    "usable_pass_review_rows": 5389,
+    "pass_rows": 2612,
+    "review_rows": 2777,
+    "fail_excluded_rows": 2525,
+    "zero_leakage_verified": true
+  },
+  "selected_experiment_id": "exp_b_pass_review__P2_half__group_aware_class_weighted__partial_finetune",
+  "selected_config": {
+    "regime": "exp_b_pass_review",
+    "normalization": "P2_half",
+    "strategy": "group_aware_class_weighted",
+    "mode": "partial_finetune",
+    "epochs": 8,
+    "best_epoch": 1,
+    "batch_size": 32,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "freeze_stage": "Frozen: conv_stem, bn1, blocks[0..4], blocks[5][0..10]; Trainable: blocks[5][11..14], conv_head, bn2, head"
+  },
+  "visual_boards": [
+    "reports/stage3/personal_color_efficientnet/samples/01_efficientnet_spring_samples.jpg",
+    "reports/stage3/personal_color_efficientnet/samples/02_efficientnet_summer_samples.jpg",
+    "reports/stage3/personal_color_efficientnet/samples/03_efficientnet_autumn_samples.jpg",
+    "reports/stage3/personal_color_efficientnet/samples/04_efficientnet_winter_samples.jpg",
+    "reports/stage3/personal_color_efficientnet/samples/05_misclassified_samples.jpg",
+    "reports/stage3/personal_color_efficientnet/samples/06_pc1_samples.jpg",
+    "reports/stage3/personal_color_efficientnet/samples/07_pc2_samples.jpg",
+    "reports/stage3/personal_color_efficientnet/samples/08_pc3_samples.jpg"
+  ],
+  "total_elapsed_seconds": 22921.37
+}

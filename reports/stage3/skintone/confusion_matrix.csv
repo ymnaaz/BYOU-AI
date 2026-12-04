@@ -1,0 +1,7 @@
+split,actual_class,pred_Light,pred_Medium,pred_Deep,row_recall
+validation,Light,1253,329,1,0.7915
+validation,Medium,193,238,2,0.5497
+validation,Deep,3,2,16,0.7619
+test,Light,1278,300,3,0.8083
+test,Medium,149,261,23,0.6028
+test,Deep,0,1,20,0.9524

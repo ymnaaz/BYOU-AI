@@ -1,0 +1,7 @@
+pair,total_errors,error_share_pct,dir_a_to_b_label,dir_a_to_b_count,dir_b_to_a_label,dir_b_to_a_count,pc1_errors,pc2_errors,pc3_errors,pass_errors,review_errors,mean_confidence,unique_person_groups_affected
+Autumn <-> Winter,170,29.93,Autumn -> Winter,73,Winter -> Autumn,97,13,5,152,78,92,0.8134,56
+Spring <-> Summer,133,23.42,Spring -> Summer,75,Summer -> Spring,58,7,15,111,60,73,0.796,53
+Summer <-> Winter,108,19.01,Summer -> Winter,25,Winter -> Summer,83,12,9,87,53,55,0.7803,39
+Spring <-> Autumn,70,12.32,Spring -> Autumn,50,Autumn -> Spring,20,20,12,38,41,29,0.7782,31
+Summer <-> Autumn,50,8.8,Summer -> Autumn,35,Autumn -> Summer,15,4,5,41,22,28,0.8231,21
+Spring <-> Winter,37,6.51,Spring -> Winter,16,Winter -> Spring,21,24,7,6,21,16,0.7321,24

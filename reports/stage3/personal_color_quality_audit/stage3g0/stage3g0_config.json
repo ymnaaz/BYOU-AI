@@ -1,0 +1,231 @@
+{
+  "stage": "Stage 3G-0 \u2014 Pre-Audit Read-Only (Identity Grouping, Text Leakage & Human Review Redesign)",
+  "seed": 42,
+  "biometric_face_recognition_used": false,
+  "grouping_audit": {
+    "canonical_person_groups_audited": 1485,
+    "exact_sha256_cross_person_group": 0,
+    "total_candidate_pairs": 6238,
+    "near_duplicate_pairs": 1,
+    "possible_same_person_pairs": 6237,
+    "cross_source_candidate_pairs": 2253,
+    "cross_split_risk_pairs": 3035,
+    "label_conflict_if_same_pairs": 4411,
+    "seed_cases_checked": {
+      "PC_PGROUP_0736_vs_0737": [
+        {
+          "person_group_a": "PC_PGROUP_0736",
+          "sample_id_a": "PC_03611",
+          "source_a": "PC3",
+          "split_a": "validation",
+          "label_a": "Winter",
+          "person_group_b": "PC_PGROUP_0737",
+          "sample_id_b": "PC_03624",
+          "source_b": "PC3",
+          "split_b": "validation",
+          "label_b": "Winter",
+          "phash_dist": 34,
+          "dhash_dist": 27,
+          "gray32_cosine": 0.1019,
+          "hsv_cosine": 0.9419,
+          "combined_visual_sim": 0.4379,
+          "cross_source": false,
+          "cross_split_risk": false,
+          "label_conflict_if_same": false,
+          "status": "POSSIBLE_SAME_PERSON",
+          "evidence": "STAGE3F_VISUAL_SEED_CASE",
+          "human_review_status": "PENDING"
+        }
+      ],
+      "PC_00151_vs_PC_00766": [
+        {
+          "person_group_a": "PC_PGROUP_0046",
+          "sample_id_a": "PC_00153",
+          "source_a": "PC1",
+          "split_a": "validation",
+          "label_a": "Summer",
+          "person_group_b": "PC_PGROUP_0309",
+          "sample_id_b": "PC_00766",
+          "source_b": "PC2",
+          "split_b": "validation",
+          "label_b": "Summer",
+          "phash_dist": 24,
+          "dhash_dist": 26,
+          "gray32_cosine": 0.1911,
+          "hsv_cosine": 0.6345,
+          "combined_visual_sim": 0.3685,
+          "cross_source": true,
+          "cross_split_risk": false,
+          "label_conflict_if_same": false,
+          "status": "POSSIBLE_SAME_PERSON",
+          "evidence": "STAGE3F_VISUAL_SEED_CASE",
+          "human_review_status": "PENDING"
+        }
+      ]
+    },
+    "elapsed_seconds": 277.08
+  },
+  "text_leakage_audit": {
+    "total_images_covered": 7914,
+    "images_directly_scanned_with_ocr": 3601,
+    "pc3_positive_source_groups_expanded": 187,
+    "total_ocr_detections": 921,
+    "unique_images_with_any_text": 815,
+    "unique_images_direct_label_leakage": 2,
+    "unique_images_possible_label_leakage": 0,
+    "detections_by_category": {
+      "UNCERTAIN": 646,
+      "NON_LABEL_TEXT": 273,
+      "DIRECT_LABEL_LEAKAGE": 2
+    },
+    "detections_by_source": {
+      "PC3": 642,
+      "PC2": 177,
+      "PC1": 102
+    },
+    "direct_leakage_by_source": {
+      "PC2": 2
+    },
+    "elapsed_seconds": 1465.88
+  },
+  "review_queue_redesign": {
+    "total_unique_person_groups": 929,
+    "by_cohort": {
+      "TRAIN_REVIEW": 752,
+      "VAL_REVIEW": 177
+    },
+    "by_split": {
+      "train": 752,
+      "validation": 177
+    },
+    "test_rows_in_queue": 0,
+    "excluded_rows_in_queue": 0,
+    "by_source": {
+      "PC3": 596,
+      "PC1": 169,
+      "PC2": 164
+    },
+    "by_priority": {
+      "P1_CRITICAL": 744,
+      "P3_STRATIFIED_CONTROL": 100,
+      "P2_HIGH": 85
+    },
+    "by_val_quadrant": {
+      "UNSCORED_TRAIN": 752,
+      "correct_high_confidence": 77,
+      "incorrect_high_confidence": 71,
+      "incorrect_low_confidence": 14,
+      "incorrect_mid_confidence": 10,
+      "correct_mid_confidence": 4,
+      "correct_low_confidence": 1
+    },
+    "pilot_30_count": 30
+  },
+  "visual_boards": [
+    "reports/stage3/personal_color_quality_audit/stage3g0/samples/01_possible_duplicate_groups.jpg",
+    "reports/stage3/personal_color_quality_audit/stage3g0/samples/02_text_leakage_findings.jpg",
+    "reports/stage3/personal_color_quality_audit/stage3g0/samples/03_cross_source_similarity.jpg",
+    "reports/stage3/personal_color_quality_audit/stage3g0/samples/04_review_queue_distribution.jpg"
+  ],
+  "immutable_hashes_before": {
+    "stage1_manifest": {
+      "path": "dataset/manifests/personal_color_manifest.csv",
+      "size_bytes": 3109614,
+      "sha256": "673B34C7B0F0224C68EB27E4F7C7ED979CB865E8BCE4A3EFF5F908703EF80E60",
+      "ok": true
+    },
+    "stage2_manifest": {
+      "path": "dataset/manifests/personal_color_preprocessing_manifest.csv",
+      "size_bytes": 4268347,
+      "sha256": "3A348AF4EEE8CB18280B73F27B1C5C603F1DB69615B4661A0BE866338F5EED3B",
+      "ok": true
+    },
+    "legacy_skintone": {
+      "path": "models/skintone_model.pkl",
+      "size_bytes": 1147233,
+      "sha256": "A3924D3522C0994D7F0693B6ED3BE9EDB4ECB970293862035E12F894541A7B10",
+      "ok": true
+    },
+    "stage3a_skintone": {
+      "path": "models/baseline/skintone/skintone_hist_gradient_boosting_baseline.pkl",
+      "size_bytes": 471545,
+      "sha256": "D6C83CEE93275F1033864B492F41F7647FBDBE495480AA07145F7A8D281764A0",
+      "ok": true
+    },
+    "stage3b_mobilenet": {
+      "path": "models/baseline/personal_color/personal_color_mobilenet_baseline.pth",
+      "size_bytes": 6226747,
+      "sha256": "C2808549B4E51D76583502163B1B8791F2C13B6A11DEA7A9651E5A788C03230E",
+      "ok": true
+    },
+    "stage3d_efficientnet": {
+      "path": "models/baseline/personal_color/stage3d_efficientnetv2s/best_model.pth",
+      "size_bytes": 81628127,
+      "sha256": "BECFD361617FF57BAEEF03C6218F5CB05C5F30CF2B7DD15E92116D3976BC724A",
+      "ok": true
+    },
+    "stage3e_preprocessing": {
+      "path": "models/baseline/personal_color/stage3e_preprocessing/best_model.pth",
+      "size_bytes": 6219973,
+      "sha256": "402F2F75C7C6ECB3D415D9302EE655F97474F23120BD34CB71865E8312DA53B8",
+      "ok": true
+    },
+    "pretrained_armocromia": {
+      "path": "models/pretrained_reference/armocromia_12season_effnetv2s.pth",
+      "size_bytes": 84271743,
+      "sha256": "05D46EE604E69AEE38E882BC9D9FA2842EFBB4ADEACC3EAA94374324A45A03BF",
+      "ok": true
+    }
+  },
+  "immutable_hashes_after": {
+    "stage1_manifest": {
+      "path": "dataset/manifests/personal_color_manifest.csv",
+      "size_bytes": 3109614,
+      "sha256": "673B34C7B0F0224C68EB27E4F7C7ED979CB865E8BCE4A3EFF5F908703EF80E60",
+      "ok": true
+    },
+    "stage2_manifest": {
+      "path": "dataset/manifests/personal_color_preprocessing_manifest.csv",
+      "size_bytes": 4268347,
+      "sha256": "3A348AF4EEE8CB18280B73F27B1C5C603F1DB69615B4661A0BE866338F5EED3B",
+      "ok": true
+    },
+    "legacy_skintone": {
+      "path": "models/skintone_model.pkl",
+      "size_bytes": 1147233,
+      "sha256": "A3924D3522C0994D7F0693B6ED3BE9EDB4ECB970293862035E12F894541A7B10",
+      "ok": true
+    },
+    "stage3a_skintone": {
+      "path": "models/baseline/skintone/skintone_hist_gradient_boosting_baseline.pkl",
+      "size_bytes": 471545,
+      "sha256": "D6C83CEE93275F1033864B492F41F7647FBDBE495480AA07145F7A8D281764A0",
+      "ok": true
+    },
+    "stage3b_mobilenet": {
+      "path": "models/baseline/personal_color/personal_color_mobilenet_baseline.pth",
+      "size_bytes": 6226747,
+      "sha256": "C2808549B4E51D76583502163B1B8791F2C13B6A11DEA7A9651E5A788C03230E",
+      "ok": true
+    },
+    "stage3d_efficientnet": {
+      "path": "models/baseline/personal_color/stage3d_efficientnetv2s/best_model.pth",
+      "size_bytes": 81628127,
+      "sha256": "BECFD361617FF57BAEEF03C6218F5CB05C5F30CF2B7DD15E92116D3976BC724A",
+      "ok": true
+    },
+    "stage3e_preprocessing": {
+      "path": "models/baseline/personal_color/stage3e_preprocessing/best_model.pth",
+      "size_bytes": 6219973,
+      "sha256": "402F2F75C7C6ECB3D415D9302EE655F97474F23120BD34CB71865E8312DA53B8",
+      "ok": true
+    },
+    "pretrained_armocromia": {
+      "path": "models/pretrained_reference/armocromia_12season_effnetv2s.pth",
+      "size_bytes": 84271743,
+      "sha256": "05D46EE604E69AEE38E882BC9D9FA2842EFBB4ADEACC3EAA94374324A45A03BF",
+      "ok": true
+    }
+  },
+  "elapsed_seconds": 1745.12
+}

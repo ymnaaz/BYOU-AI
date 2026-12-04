@@ -1,0 +1,6 @@
+preprocessing,best_experiment_id,val_pass_macro_f1,val_native_macro_f1,val_pg_macro_f1,test_pass_review_macro_f1,test_pg_macro_f1,pc1_test_pass_f1,pc2_test_pass_f1,pc3_test_pass_f1,note
+P0_baseline,exp_b_pass_review__P0_baseline__group_capped_sampling_cw,0.5603,0.5689,0.5397,0.6445,0.6027,0.2959,0.6461,0.6765,Stage 3B Benchmark
+P1_gray_world_wb,exp_b_pass_review__P1_gray_world_wb__group_capped_sampling_cw,0.5867,0.5585,0.5537,0.5822,0.5457,0.1947,0.5771,0.6326,Selected Final Stage 3E
+P2_mild_contrast,exp_b_pass_review__P2_mild_contrast__group_capped_sampling_cw,0.5702,0.5858,0.5507,,,,,,Not selected via Val (Test locked)
+P3_wb_plus_contrast,exp_b_pass_review__P3_wb_plus_contrast__group_capped_sampling_cw,0.5839,0.5667,0.5268,,,,,,Not selected via Val (Test locked)
+P4_lab_l_norm,exp_b_pass_review__P4_lab_l_norm__group_capped_sampling_cw,0.5347,0.5664,0.5306,,,,,,Not selected via Val (Test locked)

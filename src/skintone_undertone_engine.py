@@ -1,10 +1,18 @@
 import os
 import io
+import sys
 import glob
 import base64
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from PIL import Image
+
+if __package__:
+    from .project_paths import DATASET_DIR
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from project_paths import DATASET_DIR
 
 def rgb_to_lab(rgb_norm):
     """
@@ -177,7 +185,7 @@ def determine_undertone(a_val, b_val, h_val):
 
 if __name__ == "__main__":
     print("Mengecek modul ekstraksi...")
-    sample_dir = r"D:\Semester 5\IPPL\COCOKIN-AI\dataset\skintone_dataset 1\all_cropped_skin_only_images"
+    sample_dir = str(DATASET_DIR / "skintone_dataset 1" / "all_cropped_skin_only_images")
     test_files = glob.glob(os.path.join(sample_dir, "*", "*.jpg"))[:5]
     for f in test_files:
         feats = extract_features_from_image(f)

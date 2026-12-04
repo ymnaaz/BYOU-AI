@@ -1,0 +1,289 @@
+{
+  "stage": "Stage 3F \u2014 Dataset & Label Quality Investigation (READ-ONLY)",
+  "total_images": 7914,
+  "unique_person_groups": 1485,
+  "unique_source_groups": 1491,
+  "multi_image_person_groups": 1062,
+  "evaluated_val_test_images": 1528,
+  "stage3b_test_pr_macro_f1_verified": 0.6445,
+  "label_quality_status_counts": {
+    "NO_OBVIOUS_ISSUE": 4811,
+    "LOW_INFORMATION_SAMPLE": 2523,
+    "POTENTIAL_LABEL_ISSUE": 352,
+    "AMBIGUOUS_VISUAL_SAMPLE": 114,
+    "NEEDS_HUMAN_REVIEW": 96,
+    "SOURCE_LABEL_UNCERTAINTY": 18
+  },
+  "human_review_candidates_total": 580,
+  "human_review_by_priority": {
+    "P1_HIGH": 352,
+    "P2_MEDIUM": 114,
+    "P3_LOW": 114
+  },
+  "confidence_error_quadrants": {
+    "correct_high_confidence": 792,
+    "incorrect_high_confidence": 340,
+    "incorrect_mid_confidence": 153,
+    "correct_mid_confidence": 129,
+    "incorrect_low_confidence": 75,
+    "correct_low_confidence": 39
+  },
+  "person_group_label_conflicts": 1,
+  "person_group_prediction_variance_count": 94,
+  "top_confusion_pairs": [
+    {
+      "pair": "Autumn <-> Winter",
+      "total_errors": 170,
+      "error_share_pct": 29.93,
+      "dir_a_to_b_label": "Autumn -> Winter",
+      "dir_a_to_b_count": 73,
+      "dir_b_to_a_label": "Winter -> Autumn",
+      "dir_b_to_a_count": 97,
+      "pc1_errors": 13,
+      "pc2_errors": 5,
+      "pc3_errors": 152,
+      "pass_errors": 78,
+      "review_errors": 92,
+      "mean_confidence": 0.8134,
+      "unique_person_groups_affected": 56
+    },
+    {
+      "pair": "Spring <-> Summer",
+      "total_errors": 133,
+      "error_share_pct": 23.42,
+      "dir_a_to_b_label": "Spring -> Summer",
+      "dir_a_to_b_count": 75,
+      "dir_b_to_a_label": "Summer -> Spring",
+      "dir_b_to_a_count": 58,
+      "pc1_errors": 7,
+      "pc2_errors": 15,
+      "pc3_errors": 111,
+      "pass_errors": 60,
+      "review_errors": 73,
+      "mean_confidence": 0.796,
+      "unique_person_groups_affected": 53
+    },
+    {
+      "pair": "Summer <-> Winter",
+      "total_errors": 108,
+      "error_share_pct": 19.01,
+      "dir_a_to_b_label": "Summer -> Winter",
+      "dir_a_to_b_count": 25,
+      "dir_b_to_a_label": "Winter -> Summer",
+      "dir_b_to_a_count": 83,
+      "pc1_errors": 12,
+      "pc2_errors": 9,
+      "pc3_errors": 87,
+      "pass_errors": 53,
+      "review_errors": 55,
+      "mean_confidence": 0.7803,
+      "unique_person_groups_affected": 39
+    }
+  ],
+  "domain_shift_effect_sizes_cohens_d": {
+    "brightness": {
+      "PC1_vs_PC3_d": 0.2416,
+      "PC2_vs_PC3_d": 0.3759,
+      "PC1_vs_PC2_d": -0.115
+    },
+    "contrast": {
+      "PC1_vs_PC3_d": 0.5209,
+      "PC2_vs_PC3_d": 0.9466,
+      "PC1_vs_PC2_d": -0.4507
+    },
+    "saturation": {
+      "PC1_vs_PC3_d": -1.0077,
+      "PC2_vs_PC3_d": -1.3175,
+      "PC1_vs_PC2_d": 0.2609
+    },
+    "blur": {
+      "PC1_vs_PC3_d": -0.8188,
+      "PC2_vs_PC3_d": 0.1287,
+      "PC1_vs_PC2_d": -0.7264
+    }
+  },
+  "domain_shift_by_source": [
+    {
+      "dataset_source": "personal_color_dataset_1",
+      "ds_short": "PC1",
+      "total_images": 531,
+      "unique_person_groups": 230,
+      "unique_source_groups": 230,
+      "avg_images_per_person_group": 2.31,
+      "pass_pct": 63.09,
+      "review_pct": 23.73,
+      "fail_pct": 13.18,
+      "pg_brightness_mean": 141.95,
+      "pg_brightness_ci95": "[138.63, 145.23]",
+      "pg_contrast_mean": 25.41,
+      "pg_contrast_ci95": "[24.83, 25.91]",
+      "pg_saturation_mean": 61.78,
+      "pg_saturation_ci95": "[58.42, 65.19]",
+      "pg_blur_median": 175.24,
+      "pg_raw_width_median": 416.0,
+      "pg_eval_error_rate": 0.5625,
+      "pg_eval_error_ci95": "[0.4479, 0.6798]",
+      "stage3b_test_pass_macro_f1": 0.2959,
+      "stage3b_test_pr_macro_f1": 0.2922
+    },
+    {
+      "dataset_source": "personal_color_dataset_2",
+      "ds_short": "PC2",
+      "total_images": 613,
+      "unique_person_groups": 240,
+      "unique_source_groups": 241,
+      "avg_images_per_person_group": 2.55,
+      "pass_pct": 40.46,
+      "review_pct": 20.23,
+      "fail_pct": 39.31,
+      "pg_brightness_mean": 144.63,
+      "pg_brightness_ci95": "[141.77, 147.36]",
+      "pg_contrast_mean": 27.46,
+      "pg_contrast_ci95": "[26.82, 28.05]",
+      "pg_saturation_mean": 55.29,
+      "pg_saturation_ci95": "[52.42, 58.12]",
+      "pg_blur_median": 298.81,
+      "pg_raw_width_median": 640.0,
+      "pg_eval_error_rate": 0.5365,
+      "pg_eval_error_ci95": "[0.4193, 0.6562]",
+      "stage3b_test_pass_macro_f1": 0.6461,
+      "stage3b_test_pr_macro_f1": 0.5785
+    },
+    {
+      "dataset_source": "personal_color_dataset_3",
+      "ds_short": "PC3",
+      "total_images": 6770,
+      "unique_person_groups": 1015,
+      "unique_source_groups": 1020,
+      "avg_images_per_person_group": 6.67,
+      "pass_pct": 29.97,
+      "review_pct": 37.33,
+      "fail_pct": 32.7,
+      "pg_brightness_mean": 136.54,
+      "pg_brightness_ci95": "[135.27, 137.86]",
+      "pg_contrast_mean": 22.98,
+      "pg_contrast_ci95": "[22.69, 23.27]",
+      "pg_saturation_mean": 86.63,
+      "pg_saturation_ci95": "[85.21, 88.09]",
+      "pg_blur_median": 305.15,
+      "pg_raw_width_median": 640.0,
+      "pg_eval_error_rate": 0.3343,
+      "pg_eval_error_ci95": "[0.2829, 0.3835]",
+      "stage3b_test_pass_macro_f1": 0.6765,
+      "stage3b_test_pr_macro_f1": 0.6771
+    }
+  ],
+  "visual_boards": [
+    "reports/stage3/personal_color_quality_audit/samples/01_dataset_source_comparison.jpg",
+    "reports/stage3/personal_color_quality_audit/samples/02_class_distribution.jpg",
+    "reports/stage3/personal_color_quality_audit/samples/03_confusion_pair_samples.jpg",
+    "reports/stage3/personal_color_quality_audit/samples/04_incorrect_high_confidence.jpg",
+    "reports/stage3/personal_color_quality_audit/samples/05_low_confidence_samples.jpg",
+    "reports/stage3/personal_color_quality_audit/samples/06_pc1_quality_audit.jpg",
+    "reports/stage3/personal_color_quality_audit/samples/07_pc2_quality_audit.jpg",
+    "reports/stage3/personal_color_quality_audit/samples/08_pc3_quality_audit.jpg",
+    "reports/stage3/personal_color_quality_audit/samples/09_person_group_consistency.jpg",
+    "reports/stage3/personal_color_quality_audit/samples/10_potential_label_issues.jpg"
+  ],
+  "immutable_hashes_before": {
+    "stage1_manifest": {
+      "path": "dataset/manifests/personal_color_manifest.csv",
+      "size_bytes": 3109614,
+      "sha256": "673B34C7B0F0224C68EB27E4F7C7ED979CB865E8BCE4A3EFF5F908703EF80E60",
+      "ok": true
+    },
+    "stage2_manifest": {
+      "path": "dataset/manifests/personal_color_preprocessing_manifest.csv",
+      "size_bytes": 4268347,
+      "sha256": "3A348AF4EEE8CB18280B73F27B1C5C603F1DB69615B4661A0BE866338F5EED3B",
+      "ok": true
+    },
+    "legacy_skintone": {
+      "path": "models/skintone_model.pkl",
+      "size_bytes": 1147233,
+      "sha256": "A3924D3522C0994D7F0693B6ED3BE9EDB4ECB970293862035E12F894541A7B10",
+      "ok": true
+    },
+    "stage3a_skintone": {
+      "path": "models/baseline/skintone/skintone_hist_gradient_boosting_baseline.pkl",
+      "size_bytes": 471545,
+      "sha256": "D6C83CEE93275F1033864B492F41F7647FBDBE495480AA07145F7A8D281764A0",
+      "ok": true
+    },
+    "stage3b_mobilenet": {
+      "path": "models/baseline/personal_color/personal_color_mobilenet_baseline.pth",
+      "size_bytes": 6226747,
+      "sha256": "C2808549B4E51D76583502163B1B8791F2C13B6A11DEA7A9651E5A788C03230E",
+      "ok": true
+    },
+    "stage3d_efficientnet": {
+      "path": "models/baseline/personal_color/stage3d_efficientnetv2s/best_model.pth",
+      "size_bytes": 81628127,
+      "sha256": "BECFD361617FF57BAEEF03C6218F5CB05C5F30CF2B7DD15E92116D3976BC724A",
+      "ok": true
+    },
+    "stage3e_preprocessing": {
+      "path": "models/baseline/personal_color/stage3e_preprocessing/best_model.pth",
+      "size_bytes": 6219973,
+      "sha256": "402F2F75C7C6ECB3D415D9302EE655F97474F23120BD34CB71865E8312DA53B8",
+      "ok": true
+    },
+    "pretrained_armocromia": {
+      "path": "models/pretrained_reference/armocromia_12season_effnetv2s.pth",
+      "size_bytes": 84271743,
+      "sha256": "05D46EE604E69AEE38E882BC9D9FA2842EFBB4ADEACC3EAA94374324A45A03BF",
+      "ok": true
+    }
+  },
+  "immutable_hashes_after": {
+    "stage1_manifest": {
+      "path": "dataset/manifests/personal_color_manifest.csv",
+      "size_bytes": 3109614,
+      "sha256": "673B34C7B0F0224C68EB27E4F7C7ED979CB865E8BCE4A3EFF5F908703EF80E60",
+      "ok": true
+    },
+    "stage2_manifest": {
+      "path": "dataset/manifests/personal_color_preprocessing_manifest.csv",
+      "size_bytes": 4268347,
+      "sha256": "3A348AF4EEE8CB18280B73F27B1C5C603F1DB69615B4661A0BE866338F5EED3B",
+      "ok": true
+    },
+    "legacy_skintone": {
+      "path": "models/skintone_model.pkl",
+      "size_bytes": 1147233,
+      "sha256": "A3924D3522C0994D7F0693B6ED3BE9EDB4ECB970293862035E12F894541A7B10",
+      "ok": true
+    },
+    "stage3a_skintone": {
+      "path": "models/baseline/skintone/skintone_hist_gradient_boosting_baseline.pkl",
+      "size_bytes": 471545,
+      "sha256": "D6C83CEE93275F1033864B492F41F7647FBDBE495480AA07145F7A8D281764A0",
+      "ok": true
+    },
+    "stage3b_mobilenet": {
+      "path": "models/baseline/personal_color/personal_color_mobilenet_baseline.pth",
+      "size_bytes": 6226747,
+      "sha256": "C2808549B4E51D76583502163B1B8791F2C13B6A11DEA7A9651E5A788C03230E",
+      "ok": true
+    },
+    "stage3d_efficientnet": {
+      "path": "models/baseline/personal_color/stage3d_efficientnetv2s/best_model.pth",
+      "size_bytes": 81628127,
+      "sha256": "BECFD361617FF57BAEEF03C6218F5CB05C5F30CF2B7DD15E92116D3976BC724A",
+      "ok": true
+    },
+    "stage3e_preprocessing": {
+      "path": "models/baseline/personal_color/stage3e_preprocessing/best_model.pth",
+      "size_bytes": 6219973,
+      "sha256": "402F2F75C7C6ECB3D415D9302EE655F97474F23120BD34CB71865E8312DA53B8",
+      "ok": true
+    },
+    "pretrained_armocromia": {
+      "path": "models/pretrained_reference/armocromia_12season_effnetv2s.pth",
+      "size_bytes": 84271743,
+      "sha256": "05D46EE604E69AEE38E882BC9D9FA2842EFBB4ADEACC3EAA94374324A45A03BF",
+      "ok": true
+    }
+  },
+  "elapsed_seconds": 27.3
+}

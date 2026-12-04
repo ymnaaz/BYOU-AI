@@ -1,0 +1,205 @@
+{
+  "stage": "Stage 3B — Personal Color 4-Class Baseline",
+  "classes": [
+    "Spring",
+    "Summer",
+    "Autumn",
+    "Winter"
+  ],
+  "undertone_status": "NOT READY — Undertone untouched per governance rules",
+  "pretrained_reference_checkpoint_used": false,
+  "seeds": {
+    "python_random_seed": 42,
+    "numpy_random_seed": 42,
+    "torch_manual_seed": 42,
+    "torch_deterministic_algorithms": true,
+    "pythonhashseed": 42,
+    "sklearn_random_state": 42
+  },
+  "environment": {
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy_version": "2.3.5",
+    "pandas_version": "2.3.3",
+    "scikit_learn_version": "1.8.0",
+    "torch_version": "2.15.0+cpu",
+    "torchvision_version": "0.29.2+cpu",
+    "device": "cpu (deterministic)"
+  },
+  "data_audit": {
+    "total_images": 7914,
+    "by_dataset_source": {
+      "personal_color_dataset_3": 6770,
+      "personal_color_dataset_2": 613,
+      "personal_color_dataset_1": 531
+    },
+    "by_class": {
+      "Winter": 2981,
+      "Summer": 1928,
+      "Autumn": 1717,
+      "Spring": 1288
+    },
+    "unique_person_group_total": 1485,
+    "unique_source_group_total": 1491,
+    "by_split": {
+      "train": 5644,
+      "test": 1129,
+      "validation": 1129,
+      "excluded": 12
+    },
+    "quality_status_counts": {
+      "REVIEW": 2777,
+      "PASS": 2612,
+      "FAIL": 2525
+    },
+    "source_groups_size_thresholds": {
+      "gt_1": 1066,
+      "gt_3": 720,
+      "gt_5": 717,
+      "eq_9": 713,
+      "gt_9": 0
+    },
+    "person_groups_size_thresholds": {
+      "gt_1": 1062,
+      "gt_3": 719,
+      "gt_5": 716,
+      "eq_9": 706,
+      "gt_9": 5
+    },
+    "top_10_person_groups": {
+      "PC_PGROUP_0787": 18,
+      "PC_PGROUP_0736": 18,
+      "PC_PGROUP_0471": 12,
+      "PC_PGROUP_0499": 10,
+      "PC_PGROUP_0635": 10,
+      "PC_PGROUP_0705": 9,
+      "PC_PGROUP_1192": 9,
+      "PC_PGROUP_1187": 9,
+      "PC_PGROUP_0690": 9,
+      "PC_PGROUP_0691": 9
+    },
+    "leakage_person_group": {
+      "train_unique": 1063,
+      "val_unique": 210,
+      "test_unique": 211,
+      "overlap_train_val": 0,
+      "overlap_train_test": 0,
+      "overlap_val_test": 0
+    },
+    "leakage_source_group": {
+      "train_unique": 1066,
+      "val_unique": 211,
+      "test_unique": 212,
+      "overlap_train_val": 0,
+      "overlap_train_test": 0,
+      "overlap_val_test": 0
+    },
+    "leakage_sha256": {
+      "train_unique": 5538,
+      "val_unique": 1110,
+      "test_unique": 1116,
+      "overlap_train_val": 0,
+      "overlap_train_test": 0,
+      "overlap_val_test": 0
+    }
+  },
+  "filtering_regimes": {
+    "exp_a_pass_only": {
+      "filter": "quality_status == 'PASS'",
+      "train_images": 1882,
+      "validation_images": 365,
+      "test_images": 365
+    },
+    "exp_b_pass_review": {
+      "filter": "quality_status in {'PASS', 'REVIEW'}",
+      "train_images": 3861,
+      "validation_images": 769,
+      "test_images": 759
+    },
+    "fail_excluded": true
+  },
+  "pc3_duplication_control": {
+    "strategy_1_group_aware_class_weighted": "Per-sample weight = 1 / (4 * unique_person_groups_in_class * person_group_size_in_train), normalized to mean 1.0",
+    "strategy_2_group_capped_sampling_cw": "Deterministic cap max 2 cleanest/sharpest images per person_group in train + inverse class weights",
+    "validation_test_resampled": false
+  },
+  "model_a_features": [
+    "skin_R",
+    "skin_G",
+    "skin_B",
+    "skin_H",
+    "skin_S",
+    "skin_V",
+    "skin_L",
+    "skin_a",
+    "skin_b",
+    "skin_ITA",
+    "skin_mad_luma",
+    "skin_chroma",
+    "skin_hue_hab",
+    "skin_b_over_a",
+    "hair_L",
+    "hair_a",
+    "hair_b",
+    "hair_S",
+    "hair_V",
+    "hair_dark_ratio",
+    "eye_brow_L_p15",
+    "eye_brow_L_med",
+    "eye_brow_a",
+    "eye_brow_b",
+    "eye_brow_chroma",
+    "contrast_skin_minus_hair_L",
+    "contrast_skin_minus_eye_L",
+    "contrast_skin_minus_hair_b",
+    "contrast_skin_minus_hair_a",
+    "crop_chroma_mean",
+    "crop_chroma_p75",
+    "crop_luma_std",
+    "crop_warmth_b_mean"
+  ],
+  "model_b_cnn_config": {
+    "architecture": "mobilenet_v3_small",
+    "image_size": 256,
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "augmentation": "RandomHorizontalFlip(p=0.5) ONLY",
+    "batch_size": 32,
+    "epochs": 8,
+    "learning_rate": 0.0008,
+    "weight_decay": 0.01,
+    "optimizer": "AdamW",
+    "scheduler": "CosineAnnealingLR(T_max=8)"
+  },
+  "selection_rule": "Maximize Validation Macro-F1 on common PASS validation set (tie-breaker: PASS+REVIEW val Macro-F1, then person-group Macro-F1). Test never used for selection.",
+  "selected_overall_experiment_id": "exp_b_pass_review__modelB_mobilenet_v3_small__group_capped_sampling_cw",
+  "selected_model_a_experiment_id": "exp_a_pass_only__modelA_logistic_regression__group_capped_sampling_cw",
+  "selected_model_b_experiment_id": "exp_b_pass_review__modelB_mobilenet_v3_small__group_capped_sampling_cw",
+  "saved_models": {
+    "model_a_feature_baseline": "models/baseline/personal_color/personal_color_feature_baseline.pkl",
+    "model_b_mobilenet_baseline": "models/baseline/personal_color/personal_color_mobilenet_baseline.pth"
+  },
+  "visual_validation_samples": [
+    "reports/stage3/personal_color/samples/01_spring_samples.jpg",
+    "reports/stage3/personal_color/samples/02_summer_samples.jpg",
+    "reports/stage3/personal_color/samples/03_autumn_samples.jpg",
+    "reports/stage3/personal_color/samples/04_winter_samples.jpg",
+    "reports/stage3/personal_color/samples/05_black_border_filtered_out.jpg",
+    "reports/stage3/personal_color/samples/06_watermark_filtered_out.jpg",
+    "reports/stage3/personal_color/samples/07_pass_samples.jpg",
+    "reports/stage3/personal_color/samples/08_review_samples.jpg",
+    "reports/stage3/personal_color/samples/09_normal_face_crops.jpg",
+    "reports/stage3/personal_color/samples/10_high_augmentation_source_group.jpg"
+  ],
+  "total_elapsed_seconds": 1497.57
+}

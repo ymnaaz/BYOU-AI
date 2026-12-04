@@ -1,0 +1,903 @@
+{
+  "stage": "Stage 3C \u2014 Pretrained Checkpoint Forensic & Compatibility Audit",
+  "overall_status": "CONDITIONAL",
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "timm_installed": false
+  },
+  "integrity_before": {
+    "path": "models/pretrained_reference/armocromia_12season_effnetv2s.pth",
+    "absolute_path": "D:\\Semester 5\\IPPL\\BYOU-AI\\models\\pretrained_reference\\armocromia_12season_effnetv2s.pth",
+    "extension": ".pth",
+    "size_bytes": 84271743,
+    "expected_size_bytes": 84271743,
+    "size_matches_expected": true,
+    "sha256": "05D46EE604E69AEE38E882BC9D9FA2842EFBB4ADEACC3EAA94374324A45A03BF",
+    "expected_sha256": "05D46EE604E69AEE38E882BC9D9FA2842EFBB4ADEACC3EAA94374324A45A03BF",
+    "sha256_matches_expected": true,
+    "modified_time": "2026-11-30T04:05:03.912253+08:00"
+  },
+  "integrity_after": {
+    "path": "models/pretrained_reference/armocromia_12season_effnetv2s.pth",
+    "absolute_path": "D:\\Semester 5\\IPPL\\BYOU-AI\\models\\pretrained_reference\\armocromia_12season_effnetv2s.pth",
+    "extension": ".pth",
+    "size_bytes": 84271743,
+    "expected_size_bytes": 84271743,
+    "size_matches_expected": true,
+    "sha256": "05D46EE604E69AEE38E882BC9D9FA2842EFBB4ADEACC3EAA94374324A45A03BF",
+    "expected_sha256": "05D46EE604E69AEE38E882BC9D9FA2842EFBB4ADEACC3EAA94374324A45A03BF",
+    "sha256_matches_expected": true,
+    "modified_time": "2026-11-30T04:05:03.912253+08:00"
+  },
+  "integrity_verified_unchanged": true,
+  "container_inspection": {
+    "magic_hex_16": "504b0304000008080000000000000000",
+    "is_zip_archive": true,
+    "zip_root_prefix": "best_seasonal_model_b0",
+    "zip_entry_count": 793,
+    "zip_non_data_entries": [
+      "best_seasonal_model_b0/data.pkl",
+      "best_seasonal_model_b0/byteorder",
+      "best_seasonal_model_b0/version",
+      "best_seasonal_model_b0/.data/serialization_id"
+    ]
+  },
+  "safe_load": {
+    "method": "torch.load(map_location='cpu', weights_only=True)",
+    "success": true
+  },
+  "top_level_object": {
+    "type": "collections.OrderedDict",
+    "key_count": 789,
+    "non_tensor_metadata_keys": []
+  },
+  "state_dict_audit": {
+    "tensor_count": 789,
+    "total_elements_including_buffers": 20995547,
+    "learnable_parameter_count_est": 20840540,
+    "buffer_element_count": 155007,
+    "dtypes": {
+      "torch.float32": 678,
+      "torch.int64": 111
+    },
+    "top_level_prefixes": {
+      "conv_stem": 1,
+      "bn1": 5,
+      "blocks": 768,
+      "conv_head": 1,
+      "bn2": 5,
+      "classifier": 9
+    },
+    "second_level_prefix_counts": {
+      "conv_stem.weight": 1,
+      "bn1.weight": 1,
+      "bn1.bias": 1,
+      "bn1.running_mean": 1,
+      "bn1.running_var": 1,
+      "bn1.num_batches_tracked": 1,
+      "blocks.0": 12,
+      "blocks.1": 48,
+      "blocks.2": 48,
+      "blocks.3": 132,
+      "blocks.4": 198,
+      "blocks.5": 330,
+      "conv_head.weight": 1,
+      "bn2.weight": 1,
+      "bn2.bias": 1,
+      "bn2.running_mean": 1,
+      "bn2.running_var": 1,
+      "bn2.num_batches_tracked": 1,
+      "classifier.0": 2,
+      "classifier.1": 5,
+      "classifier.4": 2
+    },
+    "first_10_keys": [
+      {
+        "key": "conv_stem.weight",
+        "shape": [
+          24,
+          3,
+          3,
+          3
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "bn1.weight",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "bn1.bias",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "bn1.running_mean",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "bn1.running_var",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "bn1.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "key": "blocks.0.0.conv.weight",
+        "shape": [
+          24,
+          24,
+          3,
+          3
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "blocks.0.0.bn1.weight",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "blocks.0.0.bn1.bias",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "blocks.0.0.bn1.running_mean",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      }
+    ],
+    "last_10_keys": [
+      {
+        "key": "bn2.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "key": "classifier.0.weight",
+        "shape": [
+          512,
+          1280
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "classifier.0.bias",
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "classifier.1.weight",
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "classifier.1.bias",
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "classifier.1.running_mean",
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "classifier.1.running_var",
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "classifier.1.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "key": "classifier.4.weight",
+        "shape": [
+          12,
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "classifier.4.bias",
+        "shape": [
+          12
+        ],
+        "dtype": "torch.float32"
+      }
+    ],
+    "bn_num_batches_tracked_unique": [
+      2499
+    ],
+    "bn_num_batches_tracked_by_section": {
+      "backbone_bn1": 2499,
+      "backbone_bn2": 2499,
+      "classifier_bn1": 2499
+    },
+    "nan_tensor_count": 0,
+    "inf_tensor_count": 0,
+    "stages": [
+      {
+        "stage": "blocks.0",
+        "block_kind": "FusedMBConv",
+        "num_subblocks": 2,
+        "tensor_count": 12,
+        "subblock_0_weights": [
+          {
+            "key": "conv.weight",
+            "shape": [
+              24,
+              24,
+              3,
+              3
+            ]
+          },
+          {
+            "key": "bn1.weight",
+            "shape": [
+              24
+            ]
+          }
+        ]
+      },
+      {
+        "stage": "blocks.1",
+        "block_kind": "FusedMBConv",
+        "num_subblocks": 4,
+        "tensor_count": 48,
+        "subblock_0_weights": [
+          {
+            "key": "conv_exp.weight",
+            "shape": [
+              96,
+              24,
+              3,
+              3
+            ]
+          },
+          {
+            "key": "bn1.weight",
+            "shape": [
+              96
+            ]
+          },
+          {
+            "key": "conv_pwl.weight",
+            "shape": [
+              48,
+              96,
+              1,
+              1
+            ]
+          },
+          {
+            "key": "bn2.weight",
+            "shape": [
+              48
+            ]
+          }
+        ]
+      },
+      {
+        "stage": "blocks.2",
+        "block_kind": "FusedMBConv",
+        "num_subblocks": 4,
+        "tensor_count": 48,
+        "subblock_0_weights": [
+          {
+            "key": "conv_exp.weight",
+            "shape": [
+              192,
+              48,
+              3,
+              3
+            ]
+          },
+          {
+            "key": "bn1.weight",
+            "shape": [
+              192
+            ]
+          },
+          {
+            "key": "conv_pwl.weight",
+            "shape": [
+              64,
+              192,
+              1,
+              1
+            ]
+          },
+          {
+            "key": "bn2.weight",
+            "shape": [
+              64
+            ]
+          }
+        ]
+      },
+      {
+        "stage": "blocks.3",
+        "block_kind": "MBConv+SE",
+        "num_subblocks": 6,
+        "tensor_count": 132,
+        "subblock_0_weights": [
+          {
+            "key": "conv_pw.weight",
+            "shape": [
+              256,
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "key": "bn1.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "key": "conv_dw.weight",
+            "shape": [
+              256,
+              1,
+              3,
+              3
+            ]
+          },
+          {
+            "key": "bn2.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "key": "se.conv_reduce.weight",
+            "shape": [
+              16,
+              256,
+              1,
+              1
+            ]
+          },
+          {
+            "key": "se.conv_expand.weight",
+            "shape": [
+              256,
+              16,
+              1,
+              1
+            ]
+          },
+          {
+            "key": "conv_pwl.weight",
+            "shape": [
+              128,
+              256,
+              1,
+              1
+            ]
+          },
+          {
+            "key": "bn3.weight",
+            "shape": [
+              128
+            ]
+          }
+        ]
+      },
+      {
+        "stage": "blocks.4",
+        "block_kind": "MBConv+SE",
+        "num_subblocks": 9,
+        "tensor_count": 198,
+        "subblock_0_weights": [
+          {
+            "key": "conv_pw.weight",
+            "shape": [
+              768,
+              128,
+              1,
+              1
+            ]
+          },
+          {
+            "key": "bn1.weight",
+            "shape": [
+              768
+            ]
+          },
+          {
+            "key": "conv_dw.weight",
+            "shape": [
+              768,
+              1,
+              3,
+              3
+            ]
+          },
+          {
+            "key": "bn2.weight",
+            "shape": [
+              768
+            ]
+          },
+          {
+            "key": "se.conv_reduce.weight",
+            "shape": [
+              32,
+              768,
+              1,
+              1
+            ]
+          },
+          {
+            "key": "se.conv_expand.weight",
+            "shape": [
+              768,
+              32,
+              1,
+              1
+            ]
+          },
+          {
+            "key": "conv_pwl.weight",
+            "shape": [
+              160,
+              768,
+              1,
+              1
+            ]
+          },
+          {
+            "key": "bn3.weight",
+            "shape": [
+              160
+            ]
+          }
+        ]
+      },
+      {
+        "stage": "blocks.5",
+        "block_kind": "MBConv+SE",
+        "num_subblocks": 15,
+        "tensor_count": 330,
+        "subblock_0_weights": [
+          {
+            "key": "conv_pw.weight",
+            "shape": [
+              960,
+              160,
+              1,
+              1
+            ]
+          },
+          {
+            "key": "bn1.weight",
+            "shape": [
+              960
+            ]
+          },
+          {
+            "key": "conv_dw.weight",
+            "shape": [
+              960,
+              1,
+              3,
+              3
+            ]
+          },
+          {
+            "key": "bn2.weight",
+            "shape": [
+              960
+            ]
+          },
+          {
+            "key": "se.conv_reduce.weight",
+            "shape": [
+              40,
+              960,
+              1,
+              1
+            ]
+          },
+          {
+            "key": "se.conv_expand.weight",
+            "shape": [
+              960,
+              40,
+              1,
+              1
+            ]
+          },
+          {
+            "key": "conv_pwl.weight",
+            "shape": [
+              256,
+              960,
+              1,
+              1
+            ]
+          },
+          {
+            "key": "bn3.weight",
+            "shape": [
+              256
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "architecture_comparison": {
+    "timm_installed": false,
+    "timm_version": null,
+    "torchvision_candidates": {
+      "torchvision_efficientnet_v2_s": {
+        "model_key_count": 782,
+        "ckpt_key_count": 789,
+        "direct_name_match_count": 2,
+        "direct_name_match_pct": 0.26,
+        "direct_shape_match_count": 0,
+        "direct_shape_match_pct": 0.0,
+        "shape_mismatches": [
+          {
+            "key": "classifier.1.bias",
+            "ckpt_shape": [
+              512
+            ],
+            "model_shape": [
+              12
+            ]
+          },
+          {
+            "key": "classifier.1.weight",
+            "ckpt_shape": [
+              512
+            ],
+            "model_shape": [
+              12,
+              1280
+            ]
+          }
+        ],
+        "strict_false_missing_count": 672,
+        "strict_false_unexpected_count": 787,
+        "backbone_sequential_shape_alignment": {
+          "backbone_tensor_count_equal": true,
+          "ckpt_backbone_tensors": 780,
+          "model_backbone_tensors": 780,
+          "sequential_shape_dtype_matches": 780,
+          "sequential_mismatches": 0,
+          "match_pct": 100.0
+        }
+      },
+      "torchvision_efficientnet_v2_m": {
+        "model_key_count": 1120,
+        "ckpt_key_count": 789,
+        "direct_name_match_count": 2,
+        "direct_name_match_pct": 0.18,
+        "direct_shape_match_count": 0,
+        "direct_shape_match_pct": 0.0,
+        "shape_mismatches": [
+          {
+            "key": "classifier.1.bias",
+            "ckpt_shape": [
+              512
+            ],
+            "model_shape": [
+              12
+            ]
+          },
+          {
+            "key": "classifier.1.weight",
+            "ckpt_shape": [
+              512
+            ],
+            "model_shape": [
+              12,
+              1280
+            ]
+          }
+        ],
+        "strict_false_missing_count": 963,
+        "strict_false_unexpected_count": 787,
+        "backbone_sequential_shape_alignment": {
+          "backbone_tensor_count_equal": false,
+          "ckpt_backbone_tensors": 780,
+          "model_backbone_tensors": 1118,
+          "sequential_shape_dtype_matches": 0,
+          "sequential_mismatches": 338,
+          "match_pct": 0.0
+        }
+      },
+      "torchvision_efficientnet_b0": {
+        "model_key_count": 360,
+        "ckpt_key_count": 789,
+        "direct_name_match_count": 2,
+        "direct_name_match_pct": 0.56,
+        "direct_shape_match_count": 0,
+        "direct_shape_match_pct": 0.0,
+        "shape_mismatches": [
+          {
+            "key": "classifier.1.bias",
+            "ckpt_shape": [
+              512
+            ],
+            "model_shape": [
+              12
+            ]
+          },
+          {
+            "key": "classifier.1.weight",
+            "ckpt_shape": [
+              512
+            ],
+            "model_shape": [
+              12,
+              1280
+            ]
+          }
+        ],
+        "strict_false_missing_count": 311,
+        "strict_false_unexpected_count": 787,
+        "backbone_sequential_shape_alignment": {
+          "backbone_tensor_count_equal": false,
+          "ckpt_backbone_tensors": 780,
+          "model_backbone_tensors": 358,
+          "sequential_shape_dtype_matches": 0,
+          "sequential_mismatches": 422,
+          "match_pct": 0.0
+        }
+      }
+    }
+  },
+  "classifier_audit": {
+    "classifier_keys": [
+      {
+        "key": "classifier.0.weight",
+        "shape": [
+          512,
+          1280
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "classifier.0.bias",
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "classifier.1.weight",
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "classifier.1.bias",
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "classifier.1.running_mean",
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "classifier.1.running_var",
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "classifier.1.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "key": "classifier.4.weight",
+        "shape": [
+          12,
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "classifier.4.bias",
+        "shape": [
+          12
+        ],
+        "dtype": "torch.float32"
+      }
+    ],
+    "classifier_tensor_count": 9,
+    "classifier_total_elements": 664077,
+    "inferred_sequential_structure": [
+      "classifier.0: Linear(in_features=1280, out_features=512, bias=True)",
+      "classifier.1: BatchNorm1d(num_features=512)",
+      "classifier.2: UNKNOWN parameterless layer (likely Activation e.g. ReLU/SiLU/GELU or Dropout)",
+      "classifier.3: UNKNOWN parameterless layer (likely Dropout or Activation)",
+      "classifier.4: Linear(in_features=512, out_features=12, bias=True)"
+    ],
+    "final_layer_name": "classifier.4",
+    "final_weight_shape": [
+      12,
+      512
+    ],
+    "final_bias_shape": [
+      12
+    ],
+    "output_classes": 12,
+    "class_order": "UNKNOWN",
+    "class_order_evidence": "Zero non-tensor metadata keys in checkpoint OrderedDict; no accompanying README, config.json, or labels file exists in models/pretrained_reference/ or BYOU-AI."
+  },
+  "twelve_to_four_compatibility": {
+    "zero_shot_mapping_status": "UNKNOWN",
+    "backbone_transfer_status": "CONDITIONALLY COMPATIBLE",
+    "reason": "12 output neurons confirmed at classifier.4, but class order and sub-season semantics are UNKNOWN. Zero-shot aggregation to 4 BYOU classes is invalid; replacing the head for 4-class fine-tuning is conditionally possible."
+  },
+  "preprocessing_audit": {
+    "input_resolution": "UNKNOWN",
+    "aspect_ratio": "UNKNOWN",
+    "color_space": "UNKNOWN",
+    "channel_count": 3,
+    "normalization_mean": "UNKNOWN",
+    "normalization_std": "UNKNOWN",
+    "pixel_scaling": "UNKNOWN",
+    "crop_strategy": "UNKNOWN"
+  },
+  "inference_smoke_test": {
+    "status": "PASS",
+    "caveat": "Technical forward-pass smoke test ONLY using sequential 780-tensor backbone remapping into torchvision efficientnet_v2_s + assumed SiLU activation at classifier.2 + 256x256 ImageNet norm. Do NOT interpret unmapped indices as accuracy or season predictions.",
+    "input_batch_shape": [
+      8,
+      3,
+      256,
+      256
+    ],
+    "output_logits_shape": [
+      8,
+      12
+    ],
+    "has_nan": false,
+    "has_inf": false,
+    "all_prob_sums_valid": true,
+    "samples_tested": 8,
+    "samples": [
+      {
+        "byou_label": "Spring",
+        "processed_path": "dataset/processed/personal_color/face_crops/personal_color_dataset_1/validation/Spring/pc_00005_img25_jpg.rf.0746004515397329b440bf1682d03f37.jpg",
+        "output_top1_index_unmapped": 7,
+        "output_top1_prob": 0.3084,
+        "logit_min": -1.6732,
+        "logit_max": 1.7456,
+        "prob_sum": 1.0
+      },
+      {
+        "byou_label": "Spring",
+        "processed_path": "dataset/processed/personal_color/face_crops/personal_color_dataset_1/validation/Spring/pc_00137_img22_jpg.rf.36e952c12fe958e1e9e548d3fcdccee5.jpg",
+        "output_top1_index_unmapped": 9,
+        "output_top1_prob": 0.4286,
+        "logit_min": -1.3373,
+        "logit_max": 2.2651,
+        "prob_sum": 1.0
+      },
+      {
+        "byou_label": "Summer",
+        "processed_path": "dataset/processed/personal_color/face_crops/personal_color_dataset_1/validation/Summer/pc_00002_img11_jpg.rf.0cd0254e86b7f84aa71913ae001eca67.jpg",
+        "output_top1_index_unmapped": 7,
+        "output_top1_prob": 0.8606,
+        "logit_min": -1.7103,
+        "logit_max": 3.9521,
+        "prob_sum": 1.0
+      },
+      {
+        "byou_label": "Summer",
+        "processed_path": "dataset/processed/personal_color/face_crops/personal_color_dataset_1/validation/Summer/pc_00151_img24_jpg.rf.89cf7bd579ab0321fb37231d33360672.jpg",
+        "output_top1_index_unmapped": 11,
+        "output_top1_prob": 0.2602,
+        "logit_min": -1.7708,
+        "logit_max": 1.595,
+        "prob_sum": 1.0
+      },
+      {
+        "byou_label": "Autumn",
+        "processed_path": "dataset/processed/personal_color/face_crops/personal_color_dataset_1/validation/Autumn/pc_00008_img31_jpg.rf.74bc8d5674e2801e6074dcca2054c118.jpg",
+        "output_top1_index_unmapped": 9,
+        "output_top1_prob": 0.2945,
+        "logit_min": -1.6386,
+        "logit_max": 1.6538,
+        "prob_sum": 1.0
+      },
+      {
+        "byou_label": "Autumn",
+        "processed_path": "dataset/processed/personal_color/face_crops/personal_color_dataset_1/validation/Autumn/pc_00021_img5_jpg.rf.e9a408d0e0c34283c912536e0e8e3d3c.jpg",
+        "output_top1_index_unmapped": 7,
+        "output_top1_prob": 0.7062,
+        "logit_min": -1.6788,
+        "logit_max": 3.1628,
+        "prob_sum": 1.0
+      },
+      {
+        "byou_label": "Winter",
+        "processed_path": "dataset/processed/personal_color/face_crops/personal_color_dataset_1/validation/Winter/pc_00113_img1_jpg.rf.052efea93a026e69f1c0f78f47fb7713.jpg",
+        "output_top1_index_unmapped": 9,
+        "output_top1_prob": 0.3238,
+        "logit_min": -1.4966,
+        "logit_max": 1.6689,
+        "prob_sum": 1.0
+      },
+      {
+        "byou_label": "Winter",
+        "processed_path": "dataset/processed/personal_color/face_crops/personal_color_dataset_1/validation/Winter/pc_00119_img1_jpg.rf.e3d48fd4b0c371068c5667df95e0336f.jpg",
+        "output_top1_index_unmapped": 9,
+        "output_top1_prob": 0.3357,
+        "logit_min": -1.4768,
+        "logit_max": 1.7638,
+        "prob_sum": 1.0
+      }
+    ]
+  },
+  "stage3b_baseline_comparison": {
+    "status": "SKIPPED",
+    "reason": "CLASS ORDER: UNKNOWN and preprocessing parameters UNKNOWN; zero-shot comparison would be invalid.",
+    "stage3b_reference_metrics": {
+      "selected_model": "MobileNetV3-Small (group_capped_sampling_cw, Exp B PASS+REVIEW)",
+      "test_pass_macro_f1": 0.6373,
+      "test_pass_review_macro_f1": 0.6445,
+      "test_person_group_macro_f1": 0.6027
+    }
+  },
+  "recommendations": {
+    "technical_compatibility": "PASS \u2014 Safe weights_only=True load; pure OrderedDict of 789 finite tensors; zero arbitrary objects.",
+    "architecture_compatibility": "CONDITIONAL \u2014 Backbone is 100% EfficientNetV2-S (780/780 sequential shape match), but saved with timm naming (0% direct shape match with torchvision) + custom 5-layer head whose classifier.2/3 activation/dropout cannot be verified; timm is not installed yet.",
+    "label_compatibility": "UNKNOWN \u2014 12 output classes confirmed, but CLASS ORDER: UNKNOWN (no metadata or local label map). Zero-shot 12->4 mapping is NOT valid; only backbone-only transfer (replacing the 12-class head) is valid.",
+    "preprocessing_compatibility": "UNKNOWN \u2014 Input resolution, RGB/BGR order, normalization mean/std, and crop strategy are not embedded; must be empirically ablated on validation if used as backbone.",
+    "domain_compatibility": "UNVERIFIED / MODERATE-HIGH RISK \u2014 Checkpoint training domain is undocumented; potential demographic, lighting, crop-framing, and taxonomy shift relative to BYOU PC1/PC2/PC3.",
+    "fine_tuning_readiness": "CONDITIONALLY READY",
+    "recommended_next_step": "Option B (controlled backbone-only comparison against Stage 3B MobileNetV3-Small baseline): ONLY if approved for Stage 3D, install `timm` to load the 780 backbone weights with exact tf_efficientnetv2_s padding/BN, discard the unverified 12-class custom head, attach a fresh 4-class BYOU head, ablate normalization ([0.5] vs ImageNet) on validation, and compare fairly against MobileNetV3-Small on the exact same zero-leakage split. Do NOT use zero-shot 12-class inference or adopt it as primary backbone until it beats MobileNetV3-Small without shortcuts."
+  }
+}

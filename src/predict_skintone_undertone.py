@@ -1,15 +1,27 @@
 import os
+import sys
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import joblib
 
-from skintone_undertone_engine import (
-    extract_features_from_image,
-    extract_features_from_bytes,
-    determine_undertone,
-)
+if __package__:
+    from .project_paths import DATASET_DIR, MODELS_DIR
+    from .skintone_undertone_engine import (
+        extract_features_from_image,
+        extract_features_from_bytes,
+        determine_undertone,
+    )
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from project_paths import DATASET_DIR, MODELS_DIR
+    from skintone_undertone_engine import (
+        extract_features_from_image,
+        extract_features_from_bytes,
+        determine_undertone,
+    )
 
-MODEL_PATH = r"D:\Semester 5\IPPL\COCOKIN-AI\models\skintone_model.pkl"
+MODEL_PATH = str(MODELS_DIR / "skintone_model.pkl")
 FEATURE_NAMES = ['R', 'G', 'B', 'H', 'S', 'V', 'L', 'a', 'b', 'ITA']
 
 
@@ -136,10 +148,11 @@ if __name__ == "__main__":
     import glob
     analyzer = CocokinSkinAnalyzer()
     print("=== TEST INFERENSI COCOKIN SKIN ANALYZER ===")
+    skin_only_root = DATASET_DIR / "skintone_dataset 1" / "all_cropped_skin_only_images"
     sample_classes = {
-        "Light Sample": r"D:\Semester 5\IPPL\COCOKIN-AI\dataset\skintone_dataset 1\all_cropped_skin_only_images\2",
-        "Medium Sample": r"D:\Semester 5\IPPL\COCOKIN-AI\dataset\skintone_dataset 1\all_cropped_skin_only_images\5",
-        "Deep Sample": r"D:\Semester 5\IPPL\COCOKIN-AI\dataset\skintone_dataset 1\all_cropped_skin_only_images\9",
+        "Light Sample": str(skin_only_root / "2"),
+        "Medium Sample": str(skin_only_root / "5"),
+        "Deep Sample": str(skin_only_root / "9"),
     }
     for name, folder in sample_classes.items():
         files = glob.glob(os.path.join(folder, "*.jpg"))

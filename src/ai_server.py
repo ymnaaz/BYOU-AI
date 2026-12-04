@@ -1,19 +1,27 @@
 import os
+import sys
 import json
 import glob
 import base64
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse, parse_qs
 
-from predict_skintone_undertone import CocokinSkinAnalyzer
+if __package__:
+    from .project_paths import DATASET_DIR
+    from .predict_skintone_undertone import CocokinSkinAnalyzer
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from project_paths import DATASET_DIR
+    from predict_skintone_undertone import CocokinSkinAnalyzer
 
 PORT = int(os.environ.get("AI_PORT", "8000"))
-DATASET_SKIN_DIR = r"D:\Semester 5\IPPL\COCOKIN-AI\dataset\skintone_dataset 1\all_cropped_skin_only_images"
-DATASET_FACE_DIR = r"D:\Semester 5\IPPL\COCOKIN-AI\dataset\skintone_dataset 1\all_cropped_images_by_class"
+DATASET_SKIN_DIR = str(DATASET_DIR / "skintone_dataset 1" / "all_cropped_skin_only_images")
+DATASET_FACE_DIR = str(DATASET_DIR / "skintone_dataset 1" / "all_cropped_images_by_class")
 
 analyzer = CocokinSkinAnalyzer()
 
-# Pre-index beberapa sampel foto asli dari dataset COCOKIN-AI untuk pengujian cepat dari UI
+# Pre-index beberapa sampel foto asli dari dataset project untuk pengujian cepat dari UI
 SAMPLE_PRESETS = {
     "sample_light": os.path.join(DATASET_FACE_DIR, "1"),
     "sample_medium_warm": os.path.join(DATASET_FACE_DIR, "4"),
@@ -121,7 +129,7 @@ class CocokinAIHandler(BaseHTTPRequestHandler):
             self._send_json(status, result)
             return
 
-        # 3. Jika memilih sample foto wajah nyata dari dataset COCOKIN-AI
+        # 3. Jika memilih sample foto wajah nyata dari dataset project
         resolved = resolve_sample_path(sample_key or "sample_medium_warm")
         if resolved and os.path.exists(resolved):
             result = analyzer.analyze(resolved)

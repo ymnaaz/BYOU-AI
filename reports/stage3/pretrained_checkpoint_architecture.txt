@@ -1,0 +1,853 @@
+STAGE 3C — PRETRAINED CHECKPOINT ARCHITECTURE DUMP
+Checkpoint: models/pretrained_reference/armocromia_12season_effnetv2s.pth
+Total tensors: 789
+Total elements (incl. BN buffers): 20,995,547
+Learnable parameters (est.): 20,840,540
+Buffer elements: 155,007
+Dtypes: {'torch.float32': 678, 'torch.int64': 111}
+Top-level prefixes: {'conv_stem': 1, 'bn1': 5, 'blocks': 768, 'conv_head': 1, 'bn2': 5, 'classifier': 9}
+
+=== STAGE-BY-STAGE SUMMARY ===
+blocks.0 | FusedMBConv | subblocks=2 | tensors=12
+    subblock 0: conv.weight -> [24, 24, 3, 3]
+    subblock 0: bn1.weight -> [24]
+blocks.1 | FusedMBConv | subblocks=4 | tensors=48
+    subblock 0: conv_exp.weight -> [96, 24, 3, 3]
+    subblock 0: bn1.weight -> [96]
+    subblock 0: conv_pwl.weight -> [48, 96, 1, 1]
+    subblock 0: bn2.weight -> [48]
+blocks.2 | FusedMBConv | subblocks=4 | tensors=48
+    subblock 0: conv_exp.weight -> [192, 48, 3, 3]
+    subblock 0: bn1.weight -> [192]
+    subblock 0: conv_pwl.weight -> [64, 192, 1, 1]
+    subblock 0: bn2.weight -> [64]
+blocks.3 | MBConv+SE | subblocks=6 | tensors=132
+    subblock 0: conv_pw.weight -> [256, 64, 1, 1]
+    subblock 0: bn1.weight -> [256]
+    subblock 0: conv_dw.weight -> [256, 1, 3, 3]
+    subblock 0: bn2.weight -> [256]
+    subblock 0: se.conv_reduce.weight -> [16, 256, 1, 1]
+    subblock 0: se.conv_expand.weight -> [256, 16, 1, 1]
+    subblock 0: conv_pwl.weight -> [128, 256, 1, 1]
+    subblock 0: bn3.weight -> [128]
+blocks.4 | MBConv+SE | subblocks=9 | tensors=198
+    subblock 0: conv_pw.weight -> [768, 128, 1, 1]
+    subblock 0: bn1.weight -> [768]
+    subblock 0: conv_dw.weight -> [768, 1, 3, 3]
+    subblock 0: bn2.weight -> [768]
+    subblock 0: se.conv_reduce.weight -> [32, 768, 1, 1]
+    subblock 0: se.conv_expand.weight -> [768, 32, 1, 1]
+    subblock 0: conv_pwl.weight -> [160, 768, 1, 1]
+    subblock 0: bn3.weight -> [160]
+blocks.5 | MBConv+SE | subblocks=15 | tensors=330
+    subblock 0: conv_pw.weight -> [960, 160, 1, 1]
+    subblock 0: bn1.weight -> [960]
+    subblock 0: conv_dw.weight -> [960, 1, 3, 3]
+    subblock 0: bn2.weight -> [960]
+    subblock 0: se.conv_reduce.weight -> [40, 960, 1, 1]
+    subblock 0: se.conv_expand.weight -> [960, 40, 1, 1]
+    subblock 0: conv_pwl.weight -> [256, 960, 1, 1]
+    subblock 0: bn3.weight -> [256]
+
+=== CLASSIFIER HEAD STRUCTURE ===
+  classifier.0: Linear(in_features=1280, out_features=512, bias=True)
+  classifier.1: BatchNorm1d(num_features=512)
+  classifier.2: UNKNOWN parameterless layer (likely Activation e.g. ReLU/SiLU/GELU or Dropout)
+  classifier.3: UNKNOWN parameterless layer (likely Dropout or Activation)
+  classifier.4: Linear(in_features=512, out_features=12, bias=True)
+
+=== TORCHVISION DIRECT COMPARISON ===
+  torchvision_efficientnet_v2_s: direct_name_match=2/782 (0.26%), direct_shape_match=0/782 (0.0%), sequential_backbone_match=780/780 (100.0%)
+  torchvision_efficientnet_v2_m: direct_name_match=2/1120 (0.18%), direct_shape_match=0/1120 (0.0%), sequential_backbone_match=0/780 (0.0%)
+  torchvision_efficientnet_b0: direct_name_match=2/360 (0.56%), direct_shape_match=0/360 (0.0%), sequential_backbone_match=0/780 (0.0%)
+
+=== COMPLETE STATE_DICT TENSOR LIST (ALL 789 TENSORS) ===
+001. conv_stem.weight                                     shape=[24, 3, 3, 3]        dtype=torch.float32
+002. bn1.weight                                           shape=[24]                 dtype=torch.float32
+003. bn1.bias                                             shape=[24]                 dtype=torch.float32
+004. bn1.running_mean                                     shape=[24]                 dtype=torch.float32
+005. bn1.running_var                                      shape=[24]                 dtype=torch.float32
+006. bn1.num_batches_tracked                              shape=[]                   dtype=torch.int64
+007. blocks.0.0.conv.weight                               shape=[24, 24, 3, 3]       dtype=torch.float32
+008. blocks.0.0.bn1.weight                                shape=[24]                 dtype=torch.float32
+009. blocks.0.0.bn1.bias                                  shape=[24]                 dtype=torch.float32
+010. blocks.0.0.bn1.running_mean                          shape=[24]                 dtype=torch.float32
+011. blocks.0.0.bn1.running_var                           shape=[24]                 dtype=torch.float32
+012. blocks.0.0.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+013. blocks.0.1.conv.weight                               shape=[24, 24, 3, 3]       dtype=torch.float32
+014. blocks.0.1.bn1.weight                                shape=[24]                 dtype=torch.float32
+015. blocks.0.1.bn1.bias                                  shape=[24]                 dtype=torch.float32
+016. blocks.0.1.bn1.running_mean                          shape=[24]                 dtype=torch.float32
+017. blocks.0.1.bn1.running_var                           shape=[24]                 dtype=torch.float32
+018. blocks.0.1.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+019. blocks.1.0.conv_exp.weight                           shape=[96, 24, 3, 3]       dtype=torch.float32
+020. blocks.1.0.bn1.weight                                shape=[96]                 dtype=torch.float32
+021. blocks.1.0.bn1.bias                                  shape=[96]                 dtype=torch.float32
+022. blocks.1.0.bn1.running_mean                          shape=[96]                 dtype=torch.float32
+023. blocks.1.0.bn1.running_var                           shape=[96]                 dtype=torch.float32
+024. blocks.1.0.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+025. blocks.1.0.conv_pwl.weight                           shape=[48, 96, 1, 1]       dtype=torch.float32
+026. blocks.1.0.bn2.weight                                shape=[48]                 dtype=torch.float32
+027. blocks.1.0.bn2.bias                                  shape=[48]                 dtype=torch.float32
+028. blocks.1.0.bn2.running_mean                          shape=[48]                 dtype=torch.float32
+029. blocks.1.0.bn2.running_var                           shape=[48]                 dtype=torch.float32
+030. blocks.1.0.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+031. blocks.1.1.conv_exp.weight                           shape=[192, 48, 3, 3]      dtype=torch.float32
+032. blocks.1.1.bn1.weight                                shape=[192]                dtype=torch.float32
+033. blocks.1.1.bn1.bias                                  shape=[192]                dtype=torch.float32
+034. blocks.1.1.bn1.running_mean                          shape=[192]                dtype=torch.float32
+035. blocks.1.1.bn1.running_var                           shape=[192]                dtype=torch.float32
+036. blocks.1.1.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+037. blocks.1.1.conv_pwl.weight                           shape=[48, 192, 1, 1]      dtype=torch.float32
+038. blocks.1.1.bn2.weight                                shape=[48]                 dtype=torch.float32
+039. blocks.1.1.bn2.bias                                  shape=[48]                 dtype=torch.float32
+040. blocks.1.1.bn2.running_mean                          shape=[48]                 dtype=torch.float32
+041. blocks.1.1.bn2.running_var                           shape=[48]                 dtype=torch.float32
+042. blocks.1.1.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+043. blocks.1.2.conv_exp.weight                           shape=[192, 48, 3, 3]      dtype=torch.float32
+044. blocks.1.2.bn1.weight                                shape=[192]                dtype=torch.float32
+045. blocks.1.2.bn1.bias                                  shape=[192]                dtype=torch.float32
+046. blocks.1.2.bn1.running_mean                          shape=[192]                dtype=torch.float32
+047. blocks.1.2.bn1.running_var                           shape=[192]                dtype=torch.float32
+048. blocks.1.2.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+049. blocks.1.2.conv_pwl.weight                           shape=[48, 192, 1, 1]      dtype=torch.float32
+050. blocks.1.2.bn2.weight                                shape=[48]                 dtype=torch.float32
+051. blocks.1.2.bn2.bias                                  shape=[48]                 dtype=torch.float32
+052. blocks.1.2.bn2.running_mean                          shape=[48]                 dtype=torch.float32
+053. blocks.1.2.bn2.running_var                           shape=[48]                 dtype=torch.float32
+054. blocks.1.2.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+055. blocks.1.3.conv_exp.weight                           shape=[192, 48, 3, 3]      dtype=torch.float32
+056. blocks.1.3.bn1.weight                                shape=[192]                dtype=torch.float32
+057. blocks.1.3.bn1.bias                                  shape=[192]                dtype=torch.float32
+058. blocks.1.3.bn1.running_mean                          shape=[192]                dtype=torch.float32
+059. blocks.1.3.bn1.running_var                           shape=[192]                dtype=torch.float32
+060. blocks.1.3.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+061. blocks.1.3.conv_pwl.weight                           shape=[48, 192, 1, 1]      dtype=torch.float32
+062. blocks.1.3.bn2.weight                                shape=[48]                 dtype=torch.float32
+063. blocks.1.3.bn2.bias                                  shape=[48]                 dtype=torch.float32
+064. blocks.1.3.bn2.running_mean                          shape=[48]                 dtype=torch.float32
+065. blocks.1.3.bn2.running_var                           shape=[48]                 dtype=torch.float32
+066. blocks.1.3.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+067. blocks.2.0.conv_exp.weight                           shape=[192, 48, 3, 3]      dtype=torch.float32
+068. blocks.2.0.bn1.weight                                shape=[192]                dtype=torch.float32
+069. blocks.2.0.bn1.bias                                  shape=[192]                dtype=torch.float32
+070. blocks.2.0.bn1.running_mean                          shape=[192]                dtype=torch.float32
+071. blocks.2.0.bn1.running_var                           shape=[192]                dtype=torch.float32
+072. blocks.2.0.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+073. blocks.2.0.conv_pwl.weight                           shape=[64, 192, 1, 1]      dtype=torch.float32
+074. blocks.2.0.bn2.weight                                shape=[64]                 dtype=torch.float32
+075. blocks.2.0.bn2.bias                                  shape=[64]                 dtype=torch.float32
+076. blocks.2.0.bn2.running_mean                          shape=[64]                 dtype=torch.float32
+077. blocks.2.0.bn2.running_var                           shape=[64]                 dtype=torch.float32
+078. blocks.2.0.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+079. blocks.2.1.conv_exp.weight                           shape=[256, 64, 3, 3]      dtype=torch.float32
+080. blocks.2.1.bn1.weight                                shape=[256]                dtype=torch.float32
+081. blocks.2.1.bn1.bias                                  shape=[256]                dtype=torch.float32
+082. blocks.2.1.bn1.running_mean                          shape=[256]                dtype=torch.float32
+083. blocks.2.1.bn1.running_var                           shape=[256]                dtype=torch.float32
+084. blocks.2.1.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+085. blocks.2.1.conv_pwl.weight                           shape=[64, 256, 1, 1]      dtype=torch.float32
+086. blocks.2.1.bn2.weight                                shape=[64]                 dtype=torch.float32
+087. blocks.2.1.bn2.bias                                  shape=[64]                 dtype=torch.float32
+088. blocks.2.1.bn2.running_mean                          shape=[64]                 dtype=torch.float32
+089. blocks.2.1.bn2.running_var                           shape=[64]                 dtype=torch.float32
+090. blocks.2.1.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+091. blocks.2.2.conv_exp.weight                           shape=[256, 64, 3, 3]      dtype=torch.float32
+092. blocks.2.2.bn1.weight                                shape=[256]                dtype=torch.float32
+093. blocks.2.2.bn1.bias                                  shape=[256]                dtype=torch.float32
+094. blocks.2.2.bn1.running_mean                          shape=[256]                dtype=torch.float32
+095. blocks.2.2.bn1.running_var                           shape=[256]                dtype=torch.float32
+096. blocks.2.2.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+097. blocks.2.2.conv_pwl.weight                           shape=[64, 256, 1, 1]      dtype=torch.float32
+098. blocks.2.2.bn2.weight                                shape=[64]                 dtype=torch.float32
+099. blocks.2.2.bn2.bias                                  shape=[64]                 dtype=torch.float32
+100. blocks.2.2.bn2.running_mean                          shape=[64]                 dtype=torch.float32
+101. blocks.2.2.bn2.running_var                           shape=[64]                 dtype=torch.float32
+102. blocks.2.2.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+103. blocks.2.3.conv_exp.weight                           shape=[256, 64, 3, 3]      dtype=torch.float32
+104. blocks.2.3.bn1.weight                                shape=[256]                dtype=torch.float32
+105. blocks.2.3.bn1.bias                                  shape=[256]                dtype=torch.float32
+106. blocks.2.3.bn1.running_mean                          shape=[256]                dtype=torch.float32
+107. blocks.2.3.bn1.running_var                           shape=[256]                dtype=torch.float32
+108. blocks.2.3.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+109. blocks.2.3.conv_pwl.weight                           shape=[64, 256, 1, 1]      dtype=torch.float32
+110. blocks.2.3.bn2.weight                                shape=[64]                 dtype=torch.float32
+111. blocks.2.3.bn2.bias                                  shape=[64]                 dtype=torch.float32
+112. blocks.2.3.bn2.running_mean                          shape=[64]                 dtype=torch.float32
+113. blocks.2.3.bn2.running_var                           shape=[64]                 dtype=torch.float32
+114. blocks.2.3.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+115. blocks.3.0.conv_pw.weight                            shape=[256, 64, 1, 1]      dtype=torch.float32
+116. blocks.3.0.bn1.weight                                shape=[256]                dtype=torch.float32
+117. blocks.3.0.bn1.bias                                  shape=[256]                dtype=torch.float32
+118. blocks.3.0.bn1.running_mean                          shape=[256]                dtype=torch.float32
+119. blocks.3.0.bn1.running_var                           shape=[256]                dtype=torch.float32
+120. blocks.3.0.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+121. blocks.3.0.conv_dw.weight                            shape=[256, 1, 3, 3]       dtype=torch.float32
+122. blocks.3.0.bn2.weight                                shape=[256]                dtype=torch.float32
+123. blocks.3.0.bn2.bias                                  shape=[256]                dtype=torch.float32
+124. blocks.3.0.bn2.running_mean                          shape=[256]                dtype=torch.float32
+125. blocks.3.0.bn2.running_var                           shape=[256]                dtype=torch.float32
+126. blocks.3.0.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+127. blocks.3.0.se.conv_reduce.weight                     shape=[16, 256, 1, 1]      dtype=torch.float32
+128. blocks.3.0.se.conv_reduce.bias                       shape=[16]                 dtype=torch.float32
+129. blocks.3.0.se.conv_expand.weight                     shape=[256, 16, 1, 1]      dtype=torch.float32
+130. blocks.3.0.se.conv_expand.bias                       shape=[256]                dtype=torch.float32
+131. blocks.3.0.conv_pwl.weight                           shape=[128, 256, 1, 1]     dtype=torch.float32
+132. blocks.3.0.bn3.weight                                shape=[128]                dtype=torch.float32
+133. blocks.3.0.bn3.bias                                  shape=[128]                dtype=torch.float32
+134. blocks.3.0.bn3.running_mean                          shape=[128]                dtype=torch.float32
+135. blocks.3.0.bn3.running_var                           shape=[128]                dtype=torch.float32
+136. blocks.3.0.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+137. blocks.3.1.conv_pw.weight                            shape=[512, 128, 1, 1]     dtype=torch.float32
+138. blocks.3.1.bn1.weight                                shape=[512]                dtype=torch.float32
+139. blocks.3.1.bn1.bias                                  shape=[512]                dtype=torch.float32
+140. blocks.3.1.bn1.running_mean                          shape=[512]                dtype=torch.float32
+141. blocks.3.1.bn1.running_var                           shape=[512]                dtype=torch.float32
+142. blocks.3.1.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+143. blocks.3.1.conv_dw.weight                            shape=[512, 1, 3, 3]       dtype=torch.float32
+144. blocks.3.1.bn2.weight                                shape=[512]                dtype=torch.float32
+145. blocks.3.1.bn2.bias                                  shape=[512]                dtype=torch.float32
+146. blocks.3.1.bn2.running_mean                          shape=[512]                dtype=torch.float32
+147. blocks.3.1.bn2.running_var                           shape=[512]                dtype=torch.float32
+148. blocks.3.1.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+149. blocks.3.1.se.conv_reduce.weight                     shape=[32, 512, 1, 1]      dtype=torch.float32
+150. blocks.3.1.se.conv_reduce.bias                       shape=[32]                 dtype=torch.float32
+151. blocks.3.1.se.conv_expand.weight                     shape=[512, 32, 1, 1]      dtype=torch.float32
+152. blocks.3.1.se.conv_expand.bias                       shape=[512]                dtype=torch.float32
+153. blocks.3.1.conv_pwl.weight                           shape=[128, 512, 1, 1]     dtype=torch.float32
+154. blocks.3.1.bn3.weight                                shape=[128]                dtype=torch.float32
+155. blocks.3.1.bn3.bias                                  shape=[128]                dtype=torch.float32
+156. blocks.3.1.bn3.running_mean                          shape=[128]                dtype=torch.float32
+157. blocks.3.1.bn3.running_var                           shape=[128]                dtype=torch.float32
+158. blocks.3.1.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+159. blocks.3.2.conv_pw.weight                            shape=[512, 128, 1, 1]     dtype=torch.float32
+160. blocks.3.2.bn1.weight                                shape=[512]                dtype=torch.float32
+161. blocks.3.2.bn1.bias                                  shape=[512]                dtype=torch.float32
+162. blocks.3.2.bn1.running_mean                          shape=[512]                dtype=torch.float32
+163. blocks.3.2.bn1.running_var                           shape=[512]                dtype=torch.float32
+164. blocks.3.2.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+165. blocks.3.2.conv_dw.weight                            shape=[512, 1, 3, 3]       dtype=torch.float32
+166. blocks.3.2.bn2.weight                                shape=[512]                dtype=torch.float32
+167. blocks.3.2.bn2.bias                                  shape=[512]                dtype=torch.float32
+168. blocks.3.2.bn2.running_mean                          shape=[512]                dtype=torch.float32
+169. blocks.3.2.bn2.running_var                           shape=[512]                dtype=torch.float32
+170. blocks.3.2.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+171. blocks.3.2.se.conv_reduce.weight                     shape=[32, 512, 1, 1]      dtype=torch.float32
+172. blocks.3.2.se.conv_reduce.bias                       shape=[32]                 dtype=torch.float32
+173. blocks.3.2.se.conv_expand.weight                     shape=[512, 32, 1, 1]      dtype=torch.float32
+174. blocks.3.2.se.conv_expand.bias                       shape=[512]                dtype=torch.float32
+175. blocks.3.2.conv_pwl.weight                           shape=[128, 512, 1, 1]     dtype=torch.float32
+176. blocks.3.2.bn3.weight                                shape=[128]                dtype=torch.float32
+177. blocks.3.2.bn3.bias                                  shape=[128]                dtype=torch.float32
+178. blocks.3.2.bn3.running_mean                          shape=[128]                dtype=torch.float32
+179. blocks.3.2.bn3.running_var                           shape=[128]                dtype=torch.float32
+180. blocks.3.2.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+181. blocks.3.3.conv_pw.weight                            shape=[512, 128, 1, 1]     dtype=torch.float32
+182. blocks.3.3.bn1.weight                                shape=[512]                dtype=torch.float32
+183. blocks.3.3.bn1.bias                                  shape=[512]                dtype=torch.float32
+184. blocks.3.3.bn1.running_mean                          shape=[512]                dtype=torch.float32
+185. blocks.3.3.bn1.running_var                           shape=[512]                dtype=torch.float32
+186. blocks.3.3.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+187. blocks.3.3.conv_dw.weight                            shape=[512, 1, 3, 3]       dtype=torch.float32
+188. blocks.3.3.bn2.weight                                shape=[512]                dtype=torch.float32
+189. blocks.3.3.bn2.bias                                  shape=[512]                dtype=torch.float32
+190. blocks.3.3.bn2.running_mean                          shape=[512]                dtype=torch.float32
+191. blocks.3.3.bn2.running_var                           shape=[512]                dtype=torch.float32
+192. blocks.3.3.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+193. blocks.3.3.se.conv_reduce.weight                     shape=[32, 512, 1, 1]      dtype=torch.float32
+194. blocks.3.3.se.conv_reduce.bias                       shape=[32]                 dtype=torch.float32
+195. blocks.3.3.se.conv_expand.weight                     shape=[512, 32, 1, 1]      dtype=torch.float32
+196. blocks.3.3.se.conv_expand.bias                       shape=[512]                dtype=torch.float32
+197. blocks.3.3.conv_pwl.weight                           shape=[128, 512, 1, 1]     dtype=torch.float32
+198. blocks.3.3.bn3.weight                                shape=[128]                dtype=torch.float32
+199. blocks.3.3.bn3.bias                                  shape=[128]                dtype=torch.float32
+200. blocks.3.3.bn3.running_mean                          shape=[128]                dtype=torch.float32
+201. blocks.3.3.bn3.running_var                           shape=[128]                dtype=torch.float32
+202. blocks.3.3.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+203. blocks.3.4.conv_pw.weight                            shape=[512, 128, 1, 1]     dtype=torch.float32
+204. blocks.3.4.bn1.weight                                shape=[512]                dtype=torch.float32
+205. blocks.3.4.bn1.bias                                  shape=[512]                dtype=torch.float32
+206. blocks.3.4.bn1.running_mean                          shape=[512]                dtype=torch.float32
+207. blocks.3.4.bn1.running_var                           shape=[512]                dtype=torch.float32
+208. blocks.3.4.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+209. blocks.3.4.conv_dw.weight                            shape=[512, 1, 3, 3]       dtype=torch.float32
+210. blocks.3.4.bn2.weight                                shape=[512]                dtype=torch.float32
+211. blocks.3.4.bn2.bias                                  shape=[512]                dtype=torch.float32
+212. blocks.3.4.bn2.running_mean                          shape=[512]                dtype=torch.float32
+213. blocks.3.4.bn2.running_var                           shape=[512]                dtype=torch.float32
+214. blocks.3.4.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+215. blocks.3.4.se.conv_reduce.weight                     shape=[32, 512, 1, 1]      dtype=torch.float32
+216. blocks.3.4.se.conv_reduce.bias                       shape=[32]                 dtype=torch.float32
+217. blocks.3.4.se.conv_expand.weight                     shape=[512, 32, 1, 1]      dtype=torch.float32
+218. blocks.3.4.se.conv_expand.bias                       shape=[512]                dtype=torch.float32
+219. blocks.3.4.conv_pwl.weight                           shape=[128, 512, 1, 1]     dtype=torch.float32
+220. blocks.3.4.bn3.weight                                shape=[128]                dtype=torch.float32
+221. blocks.3.4.bn3.bias                                  shape=[128]                dtype=torch.float32
+222. blocks.3.4.bn3.running_mean                          shape=[128]                dtype=torch.float32
+223. blocks.3.4.bn3.running_var                           shape=[128]                dtype=torch.float32
+224. blocks.3.4.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+225. blocks.3.5.conv_pw.weight                            shape=[512, 128, 1, 1]     dtype=torch.float32
+226. blocks.3.5.bn1.weight                                shape=[512]                dtype=torch.float32
+227. blocks.3.5.bn1.bias                                  shape=[512]                dtype=torch.float32
+228. blocks.3.5.bn1.running_mean                          shape=[512]                dtype=torch.float32
+229. blocks.3.5.bn1.running_var                           shape=[512]                dtype=torch.float32
+230. blocks.3.5.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+231. blocks.3.5.conv_dw.weight                            shape=[512, 1, 3, 3]       dtype=torch.float32
+232. blocks.3.5.bn2.weight                                shape=[512]                dtype=torch.float32
+233. blocks.3.5.bn2.bias                                  shape=[512]                dtype=torch.float32
+234. blocks.3.5.bn2.running_mean                          shape=[512]                dtype=torch.float32
+235. blocks.3.5.bn2.running_var                           shape=[512]                dtype=torch.float32
+236. blocks.3.5.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+237. blocks.3.5.se.conv_reduce.weight                     shape=[32, 512, 1, 1]      dtype=torch.float32
+238. blocks.3.5.se.conv_reduce.bias                       shape=[32]                 dtype=torch.float32
+239. blocks.3.5.se.conv_expand.weight                     shape=[512, 32, 1, 1]      dtype=torch.float32
+240. blocks.3.5.se.conv_expand.bias                       shape=[512]                dtype=torch.float32
+241. blocks.3.5.conv_pwl.weight                           shape=[128, 512, 1, 1]     dtype=torch.float32
+242. blocks.3.5.bn3.weight                                shape=[128]                dtype=torch.float32
+243. blocks.3.5.bn3.bias                                  shape=[128]                dtype=torch.float32
+244. blocks.3.5.bn3.running_mean                          shape=[128]                dtype=torch.float32
+245. blocks.3.5.bn3.running_var                           shape=[128]                dtype=torch.float32
+246. blocks.3.5.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+247. blocks.4.0.conv_pw.weight                            shape=[768, 128, 1, 1]     dtype=torch.float32
+248. blocks.4.0.bn1.weight                                shape=[768]                dtype=torch.float32
+249. blocks.4.0.bn1.bias                                  shape=[768]                dtype=torch.float32
+250. blocks.4.0.bn1.running_mean                          shape=[768]                dtype=torch.float32
+251. blocks.4.0.bn1.running_var                           shape=[768]                dtype=torch.float32
+252. blocks.4.0.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+253. blocks.4.0.conv_dw.weight                            shape=[768, 1, 3, 3]       dtype=torch.float32
+254. blocks.4.0.bn2.weight                                shape=[768]                dtype=torch.float32
+255. blocks.4.0.bn2.bias                                  shape=[768]                dtype=torch.float32
+256. blocks.4.0.bn2.running_mean                          shape=[768]                dtype=torch.float32
+257. blocks.4.0.bn2.running_var                           shape=[768]                dtype=torch.float32
+258. blocks.4.0.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+259. blocks.4.0.se.conv_reduce.weight                     shape=[32, 768, 1, 1]      dtype=torch.float32
+260. blocks.4.0.se.conv_reduce.bias                       shape=[32]                 dtype=torch.float32
+261. blocks.4.0.se.conv_expand.weight                     shape=[768, 32, 1, 1]      dtype=torch.float32
+262. blocks.4.0.se.conv_expand.bias                       shape=[768]                dtype=torch.float32
+263. blocks.4.0.conv_pwl.weight                           shape=[160, 768, 1, 1]     dtype=torch.float32
+264. blocks.4.0.bn3.weight                                shape=[160]                dtype=torch.float32
+265. blocks.4.0.bn3.bias                                  shape=[160]                dtype=torch.float32
+266. blocks.4.0.bn3.running_mean                          shape=[160]                dtype=torch.float32
+267. blocks.4.0.bn3.running_var                           shape=[160]                dtype=torch.float32
+268. blocks.4.0.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+269. blocks.4.1.conv_pw.weight                            shape=[960, 160, 1, 1]     dtype=torch.float32
+270. blocks.4.1.bn1.weight                                shape=[960]                dtype=torch.float32
+271. blocks.4.1.bn1.bias                                  shape=[960]                dtype=torch.float32
+272. blocks.4.1.bn1.running_mean                          shape=[960]                dtype=torch.float32
+273. blocks.4.1.bn1.running_var                           shape=[960]                dtype=torch.float32
+274. blocks.4.1.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+275. blocks.4.1.conv_dw.weight                            shape=[960, 1, 3, 3]       dtype=torch.float32
+276. blocks.4.1.bn2.weight                                shape=[960]                dtype=torch.float32
+277. blocks.4.1.bn2.bias                                  shape=[960]                dtype=torch.float32
+278. blocks.4.1.bn2.running_mean                          shape=[960]                dtype=torch.float32
+279. blocks.4.1.bn2.running_var                           shape=[960]                dtype=torch.float32
+280. blocks.4.1.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+281. blocks.4.1.se.conv_reduce.weight                     shape=[40, 960, 1, 1]      dtype=torch.float32
+282. blocks.4.1.se.conv_reduce.bias                       shape=[40]                 dtype=torch.float32
+283. blocks.4.1.se.conv_expand.weight                     shape=[960, 40, 1, 1]      dtype=torch.float32
+284. blocks.4.1.se.conv_expand.bias                       shape=[960]                dtype=torch.float32
+285. blocks.4.1.conv_pwl.weight                           shape=[160, 960, 1, 1]     dtype=torch.float32
+286. blocks.4.1.bn3.weight                                shape=[160]                dtype=torch.float32
+287. blocks.4.1.bn3.bias                                  shape=[160]                dtype=torch.float32
+288. blocks.4.1.bn3.running_mean                          shape=[160]                dtype=torch.float32
+289. blocks.4.1.bn3.running_var                           shape=[160]                dtype=torch.float32
+290. blocks.4.1.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+291. blocks.4.2.conv_pw.weight                            shape=[960, 160, 1, 1]     dtype=torch.float32
+292. blocks.4.2.bn1.weight                                shape=[960]                dtype=torch.float32
+293. blocks.4.2.bn1.bias                                  shape=[960]                dtype=torch.float32
+294. blocks.4.2.bn1.running_mean                          shape=[960]                dtype=torch.float32
+295. blocks.4.2.bn1.running_var                           shape=[960]                dtype=torch.float32
+296. blocks.4.2.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+297. blocks.4.2.conv_dw.weight                            shape=[960, 1, 3, 3]       dtype=torch.float32
+298. blocks.4.2.bn2.weight                                shape=[960]                dtype=torch.float32
+299. blocks.4.2.bn2.bias                                  shape=[960]                dtype=torch.float32
+300. blocks.4.2.bn2.running_mean                          shape=[960]                dtype=torch.float32
+301. blocks.4.2.bn2.running_var                           shape=[960]                dtype=torch.float32
+302. blocks.4.2.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+303. blocks.4.2.se.conv_reduce.weight                     shape=[40, 960, 1, 1]      dtype=torch.float32
+304. blocks.4.2.se.conv_reduce.bias                       shape=[40]                 dtype=torch.float32
+305. blocks.4.2.se.conv_expand.weight                     shape=[960, 40, 1, 1]      dtype=torch.float32
+306. blocks.4.2.se.conv_expand.bias                       shape=[960]                dtype=torch.float32
+307. blocks.4.2.conv_pwl.weight                           shape=[160, 960, 1, 1]     dtype=torch.float32
+308. blocks.4.2.bn3.weight                                shape=[160]                dtype=torch.float32
+309. blocks.4.2.bn3.bias                                  shape=[160]                dtype=torch.float32
+310. blocks.4.2.bn3.running_mean                          shape=[160]                dtype=torch.float32
+311. blocks.4.2.bn3.running_var                           shape=[160]                dtype=torch.float32
+312. blocks.4.2.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+313. blocks.4.3.conv_pw.weight                            shape=[960, 160, 1, 1]     dtype=torch.float32
+314. blocks.4.3.bn1.weight                                shape=[960]                dtype=torch.float32
+315. blocks.4.3.bn1.bias                                  shape=[960]                dtype=torch.float32
+316. blocks.4.3.bn1.running_mean                          shape=[960]                dtype=torch.float32
+317. blocks.4.3.bn1.running_var                           shape=[960]                dtype=torch.float32
+318. blocks.4.3.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+319. blocks.4.3.conv_dw.weight                            shape=[960, 1, 3, 3]       dtype=torch.float32
+320. blocks.4.3.bn2.weight                                shape=[960]                dtype=torch.float32
+321. blocks.4.3.bn2.bias                                  shape=[960]                dtype=torch.float32
+322. blocks.4.3.bn2.running_mean                          shape=[960]                dtype=torch.float32
+323. blocks.4.3.bn2.running_var                           shape=[960]                dtype=torch.float32
+324. blocks.4.3.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+325. blocks.4.3.se.conv_reduce.weight                     shape=[40, 960, 1, 1]      dtype=torch.float32
+326. blocks.4.3.se.conv_reduce.bias                       shape=[40]                 dtype=torch.float32
+327. blocks.4.3.se.conv_expand.weight                     shape=[960, 40, 1, 1]      dtype=torch.float32
+328. blocks.4.3.se.conv_expand.bias                       shape=[960]                dtype=torch.float32
+329. blocks.4.3.conv_pwl.weight                           shape=[160, 960, 1, 1]     dtype=torch.float32
+330. blocks.4.3.bn3.weight                                shape=[160]                dtype=torch.float32
+331. blocks.4.3.bn3.bias                                  shape=[160]                dtype=torch.float32
+332. blocks.4.3.bn3.running_mean                          shape=[160]                dtype=torch.float32
+333. blocks.4.3.bn3.running_var                           shape=[160]                dtype=torch.float32
+334. blocks.4.3.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+335. blocks.4.4.conv_pw.weight                            shape=[960, 160, 1, 1]     dtype=torch.float32
+336. blocks.4.4.bn1.weight                                shape=[960]                dtype=torch.float32
+337. blocks.4.4.bn1.bias                                  shape=[960]                dtype=torch.float32
+338. blocks.4.4.bn1.running_mean                          shape=[960]                dtype=torch.float32
+339. blocks.4.4.bn1.running_var                           shape=[960]                dtype=torch.float32
+340. blocks.4.4.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+341. blocks.4.4.conv_dw.weight                            shape=[960, 1, 3, 3]       dtype=torch.float32
+342. blocks.4.4.bn2.weight                                shape=[960]                dtype=torch.float32
+343. blocks.4.4.bn2.bias                                  shape=[960]                dtype=torch.float32
+344. blocks.4.4.bn2.running_mean                          shape=[960]                dtype=torch.float32
+345. blocks.4.4.bn2.running_var                           shape=[960]                dtype=torch.float32
+346. blocks.4.4.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+347. blocks.4.4.se.conv_reduce.weight                     shape=[40, 960, 1, 1]      dtype=torch.float32
+348. blocks.4.4.se.conv_reduce.bias                       shape=[40]                 dtype=torch.float32
+349. blocks.4.4.se.conv_expand.weight                     shape=[960, 40, 1, 1]      dtype=torch.float32
+350. blocks.4.4.se.conv_expand.bias                       shape=[960]                dtype=torch.float32
+351. blocks.4.4.conv_pwl.weight                           shape=[160, 960, 1, 1]     dtype=torch.float32
+352. blocks.4.4.bn3.weight                                shape=[160]                dtype=torch.float32
+353. blocks.4.4.bn3.bias                                  shape=[160]                dtype=torch.float32
+354. blocks.4.4.bn3.running_mean                          shape=[160]                dtype=torch.float32
+355. blocks.4.4.bn3.running_var                           shape=[160]                dtype=torch.float32
+356. blocks.4.4.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+357. blocks.4.5.conv_pw.weight                            shape=[960, 160, 1, 1]     dtype=torch.float32
+358. blocks.4.5.bn1.weight                                shape=[960]                dtype=torch.float32
+359. blocks.4.5.bn1.bias                                  shape=[960]                dtype=torch.float32
+360. blocks.4.5.bn1.running_mean                          shape=[960]                dtype=torch.float32
+361. blocks.4.5.bn1.running_var                           shape=[960]                dtype=torch.float32
+362. blocks.4.5.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+363. blocks.4.5.conv_dw.weight                            shape=[960, 1, 3, 3]       dtype=torch.float32
+364. blocks.4.5.bn2.weight                                shape=[960]                dtype=torch.float32
+365. blocks.4.5.bn2.bias                                  shape=[960]                dtype=torch.float32
+366. blocks.4.5.bn2.running_mean                          shape=[960]                dtype=torch.float32
+367. blocks.4.5.bn2.running_var                           shape=[960]                dtype=torch.float32
+368. blocks.4.5.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+369. blocks.4.5.se.conv_reduce.weight                     shape=[40, 960, 1, 1]      dtype=torch.float32
+370. blocks.4.5.se.conv_reduce.bias                       shape=[40]                 dtype=torch.float32
+371. blocks.4.5.se.conv_expand.weight                     shape=[960, 40, 1, 1]      dtype=torch.float32
+372. blocks.4.5.se.conv_expand.bias                       shape=[960]                dtype=torch.float32
+373. blocks.4.5.conv_pwl.weight                           shape=[160, 960, 1, 1]     dtype=torch.float32
+374. blocks.4.5.bn3.weight                                shape=[160]                dtype=torch.float32
+375. blocks.4.5.bn3.bias                                  shape=[160]                dtype=torch.float32
+376. blocks.4.5.bn3.running_mean                          shape=[160]                dtype=torch.float32
+377. blocks.4.5.bn3.running_var                           shape=[160]                dtype=torch.float32
+378. blocks.4.5.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+379. blocks.4.6.conv_pw.weight                            shape=[960, 160, 1, 1]     dtype=torch.float32
+380. blocks.4.6.bn1.weight                                shape=[960]                dtype=torch.float32
+381. blocks.4.6.bn1.bias                                  shape=[960]                dtype=torch.float32
+382. blocks.4.6.bn1.running_mean                          shape=[960]                dtype=torch.float32
+383. blocks.4.6.bn1.running_var                           shape=[960]                dtype=torch.float32
+384. blocks.4.6.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+385. blocks.4.6.conv_dw.weight                            shape=[960, 1, 3, 3]       dtype=torch.float32
+386. blocks.4.6.bn2.weight                                shape=[960]                dtype=torch.float32
+387. blocks.4.6.bn2.bias                                  shape=[960]                dtype=torch.float32
+388. blocks.4.6.bn2.running_mean                          shape=[960]                dtype=torch.float32
+389. blocks.4.6.bn2.running_var                           shape=[960]                dtype=torch.float32
+390. blocks.4.6.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+391. blocks.4.6.se.conv_reduce.weight                     shape=[40, 960, 1, 1]      dtype=torch.float32
+392. blocks.4.6.se.conv_reduce.bias                       shape=[40]                 dtype=torch.float32
+393. blocks.4.6.se.conv_expand.weight                     shape=[960, 40, 1, 1]      dtype=torch.float32
+394. blocks.4.6.se.conv_expand.bias                       shape=[960]                dtype=torch.float32
+395. blocks.4.6.conv_pwl.weight                           shape=[160, 960, 1, 1]     dtype=torch.float32
+396. blocks.4.6.bn3.weight                                shape=[160]                dtype=torch.float32
+397. blocks.4.6.bn3.bias                                  shape=[160]                dtype=torch.float32
+398. blocks.4.6.bn3.running_mean                          shape=[160]                dtype=torch.float32
+399. blocks.4.6.bn3.running_var                           shape=[160]                dtype=torch.float32
+400. blocks.4.6.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+401. blocks.4.7.conv_pw.weight                            shape=[960, 160, 1, 1]     dtype=torch.float32
+402. blocks.4.7.bn1.weight                                shape=[960]                dtype=torch.float32
+403. blocks.4.7.bn1.bias                                  shape=[960]                dtype=torch.float32
+404. blocks.4.7.bn1.running_mean                          shape=[960]                dtype=torch.float32
+405. blocks.4.7.bn1.running_var                           shape=[960]                dtype=torch.float32
+406. blocks.4.7.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+407. blocks.4.7.conv_dw.weight                            shape=[960, 1, 3, 3]       dtype=torch.float32
+408. blocks.4.7.bn2.weight                                shape=[960]                dtype=torch.float32
+409. blocks.4.7.bn2.bias                                  shape=[960]                dtype=torch.float32
+410. blocks.4.7.bn2.running_mean                          shape=[960]                dtype=torch.float32
+411. blocks.4.7.bn2.running_var                           shape=[960]                dtype=torch.float32
+412. blocks.4.7.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+413. blocks.4.7.se.conv_reduce.weight                     shape=[40, 960, 1, 1]      dtype=torch.float32
+414. blocks.4.7.se.conv_reduce.bias                       shape=[40]                 dtype=torch.float32
+415. blocks.4.7.se.conv_expand.weight                     shape=[960, 40, 1, 1]      dtype=torch.float32
+416. blocks.4.7.se.conv_expand.bias                       shape=[960]                dtype=torch.float32
+417. blocks.4.7.conv_pwl.weight                           shape=[160, 960, 1, 1]     dtype=torch.float32
+418. blocks.4.7.bn3.weight                                shape=[160]                dtype=torch.float32
+419. blocks.4.7.bn3.bias                                  shape=[160]                dtype=torch.float32
+420. blocks.4.7.bn3.running_mean                          shape=[160]                dtype=torch.float32
+421. blocks.4.7.bn3.running_var                           shape=[160]                dtype=torch.float32
+422. blocks.4.7.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+423. blocks.4.8.conv_pw.weight                            shape=[960, 160, 1, 1]     dtype=torch.float32
+424. blocks.4.8.bn1.weight                                shape=[960]                dtype=torch.float32
+425. blocks.4.8.bn1.bias                                  shape=[960]                dtype=torch.float32
+426. blocks.4.8.bn1.running_mean                          shape=[960]                dtype=torch.float32
+427. blocks.4.8.bn1.running_var                           shape=[960]                dtype=torch.float32
+428. blocks.4.8.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+429. blocks.4.8.conv_dw.weight                            shape=[960, 1, 3, 3]       dtype=torch.float32
+430. blocks.4.8.bn2.weight                                shape=[960]                dtype=torch.float32
+431. blocks.4.8.bn2.bias                                  shape=[960]                dtype=torch.float32
+432. blocks.4.8.bn2.running_mean                          shape=[960]                dtype=torch.float32
+433. blocks.4.8.bn2.running_var                           shape=[960]                dtype=torch.float32
+434. blocks.4.8.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+435. blocks.4.8.se.conv_reduce.weight                     shape=[40, 960, 1, 1]      dtype=torch.float32
+436. blocks.4.8.se.conv_reduce.bias                       shape=[40]                 dtype=torch.float32
+437. blocks.4.8.se.conv_expand.weight                     shape=[960, 40, 1, 1]      dtype=torch.float32
+438. blocks.4.8.se.conv_expand.bias                       shape=[960]                dtype=torch.float32
+439. blocks.4.8.conv_pwl.weight                           shape=[160, 960, 1, 1]     dtype=torch.float32
+440. blocks.4.8.bn3.weight                                shape=[160]                dtype=torch.float32
+441. blocks.4.8.bn3.bias                                  shape=[160]                dtype=torch.float32
+442. blocks.4.8.bn3.running_mean                          shape=[160]                dtype=torch.float32
+443. blocks.4.8.bn3.running_var                           shape=[160]                dtype=torch.float32
+444. blocks.4.8.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+445. blocks.5.0.conv_pw.weight                            shape=[960, 160, 1, 1]     dtype=torch.float32
+446. blocks.5.0.bn1.weight                                shape=[960]                dtype=torch.float32
+447. blocks.5.0.bn1.bias                                  shape=[960]                dtype=torch.float32
+448. blocks.5.0.bn1.running_mean                          shape=[960]                dtype=torch.float32
+449. blocks.5.0.bn1.running_var                           shape=[960]                dtype=torch.float32
+450. blocks.5.0.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+451. blocks.5.0.conv_dw.weight                            shape=[960, 1, 3, 3]       dtype=torch.float32
+452. blocks.5.0.bn2.weight                                shape=[960]                dtype=torch.float32
+453. blocks.5.0.bn2.bias                                  shape=[960]                dtype=torch.float32
+454. blocks.5.0.bn2.running_mean                          shape=[960]                dtype=torch.float32
+455. blocks.5.0.bn2.running_var                           shape=[960]                dtype=torch.float32
+456. blocks.5.0.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+457. blocks.5.0.se.conv_reduce.weight                     shape=[40, 960, 1, 1]      dtype=torch.float32
+458. blocks.5.0.se.conv_reduce.bias                       shape=[40]                 dtype=torch.float32
+459. blocks.5.0.se.conv_expand.weight                     shape=[960, 40, 1, 1]      dtype=torch.float32
+460. blocks.5.0.se.conv_expand.bias                       shape=[960]                dtype=torch.float32
+461. blocks.5.0.conv_pwl.weight                           shape=[256, 960, 1, 1]     dtype=torch.float32
+462. blocks.5.0.bn3.weight                                shape=[256]                dtype=torch.float32
+463. blocks.5.0.bn3.bias                                  shape=[256]                dtype=torch.float32
+464. blocks.5.0.bn3.running_mean                          shape=[256]                dtype=torch.float32
+465. blocks.5.0.bn3.running_var                           shape=[256]                dtype=torch.float32
+466. blocks.5.0.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+467. blocks.5.1.conv_pw.weight                            shape=[1536, 256, 1, 1]    dtype=torch.float32
+468. blocks.5.1.bn1.weight                                shape=[1536]               dtype=torch.float32
+469. blocks.5.1.bn1.bias                                  shape=[1536]               dtype=torch.float32
+470. blocks.5.1.bn1.running_mean                          shape=[1536]               dtype=torch.float32
+471. blocks.5.1.bn1.running_var                           shape=[1536]               dtype=torch.float32
+472. blocks.5.1.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+473. blocks.5.1.conv_dw.weight                            shape=[1536, 1, 3, 3]      dtype=torch.float32
+474. blocks.5.1.bn2.weight                                shape=[1536]               dtype=torch.float32
+475. blocks.5.1.bn2.bias                                  shape=[1536]               dtype=torch.float32
+476. blocks.5.1.bn2.running_mean                          shape=[1536]               dtype=torch.float32
+477. blocks.5.1.bn2.running_var                           shape=[1536]               dtype=torch.float32
+478. blocks.5.1.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+479. blocks.5.1.se.conv_reduce.weight                     shape=[64, 1536, 1, 1]     dtype=torch.float32
+480. blocks.5.1.se.conv_reduce.bias                       shape=[64]                 dtype=torch.float32
+481. blocks.5.1.se.conv_expand.weight                     shape=[1536, 64, 1, 1]     dtype=torch.float32
+482. blocks.5.1.se.conv_expand.bias                       shape=[1536]               dtype=torch.float32
+483. blocks.5.1.conv_pwl.weight                           shape=[256, 1536, 1, 1]    dtype=torch.float32
+484. blocks.5.1.bn3.weight                                shape=[256]                dtype=torch.float32
+485. blocks.5.1.bn3.bias                                  shape=[256]                dtype=torch.float32
+486. blocks.5.1.bn3.running_mean                          shape=[256]                dtype=torch.float32
+487. blocks.5.1.bn3.running_var                           shape=[256]                dtype=torch.float32
+488. blocks.5.1.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+489. blocks.5.2.conv_pw.weight                            shape=[1536, 256, 1, 1]    dtype=torch.float32
+490. blocks.5.2.bn1.weight                                shape=[1536]               dtype=torch.float32
+491. blocks.5.2.bn1.bias                                  shape=[1536]               dtype=torch.float32
+492. blocks.5.2.bn1.running_mean                          shape=[1536]               dtype=torch.float32
+493. blocks.5.2.bn1.running_var                           shape=[1536]               dtype=torch.float32
+494. blocks.5.2.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+495. blocks.5.2.conv_dw.weight                            shape=[1536, 1, 3, 3]      dtype=torch.float32
+496. blocks.5.2.bn2.weight                                shape=[1536]               dtype=torch.float32
+497. blocks.5.2.bn2.bias                                  shape=[1536]               dtype=torch.float32
+498. blocks.5.2.bn2.running_mean                          shape=[1536]               dtype=torch.float32
+499. blocks.5.2.bn2.running_var                           shape=[1536]               dtype=torch.float32
+500. blocks.5.2.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+501. blocks.5.2.se.conv_reduce.weight                     shape=[64, 1536, 1, 1]     dtype=torch.float32
+502. blocks.5.2.se.conv_reduce.bias                       shape=[64]                 dtype=torch.float32
+503. blocks.5.2.se.conv_expand.weight                     shape=[1536, 64, 1, 1]     dtype=torch.float32
+504. blocks.5.2.se.conv_expand.bias                       shape=[1536]               dtype=torch.float32
+505. blocks.5.2.conv_pwl.weight                           shape=[256, 1536, 1, 1]    dtype=torch.float32
+506. blocks.5.2.bn3.weight                                shape=[256]                dtype=torch.float32
+507. blocks.5.2.bn3.bias                                  shape=[256]                dtype=torch.float32
+508. blocks.5.2.bn3.running_mean                          shape=[256]                dtype=torch.float32
+509. blocks.5.2.bn3.running_var                           shape=[256]                dtype=torch.float32
+510. blocks.5.2.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+511. blocks.5.3.conv_pw.weight                            shape=[1536, 256, 1, 1]    dtype=torch.float32
+512. blocks.5.3.bn1.weight                                shape=[1536]               dtype=torch.float32
+513. blocks.5.3.bn1.bias                                  shape=[1536]               dtype=torch.float32
+514. blocks.5.3.bn1.running_mean                          shape=[1536]               dtype=torch.float32
+515. blocks.5.3.bn1.running_var                           shape=[1536]               dtype=torch.float32
+516. blocks.5.3.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+517. blocks.5.3.conv_dw.weight                            shape=[1536, 1, 3, 3]      dtype=torch.float32
+518. blocks.5.3.bn2.weight                                shape=[1536]               dtype=torch.float32
+519. blocks.5.3.bn2.bias                                  shape=[1536]               dtype=torch.float32
+520. blocks.5.3.bn2.running_mean                          shape=[1536]               dtype=torch.float32
+521. blocks.5.3.bn2.running_var                           shape=[1536]               dtype=torch.float32
+522. blocks.5.3.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+523. blocks.5.3.se.conv_reduce.weight                     shape=[64, 1536, 1, 1]     dtype=torch.float32
+524. blocks.5.3.se.conv_reduce.bias                       shape=[64]                 dtype=torch.float32
+525. blocks.5.3.se.conv_expand.weight                     shape=[1536, 64, 1, 1]     dtype=torch.float32
+526. blocks.5.3.se.conv_expand.bias                       shape=[1536]               dtype=torch.float32
+527. blocks.5.3.conv_pwl.weight                           shape=[256, 1536, 1, 1]    dtype=torch.float32
+528. blocks.5.3.bn3.weight                                shape=[256]                dtype=torch.float32
+529. blocks.5.3.bn3.bias                                  shape=[256]                dtype=torch.float32
+530. blocks.5.3.bn3.running_mean                          shape=[256]                dtype=torch.float32
+531. blocks.5.3.bn3.running_var                           shape=[256]                dtype=torch.float32
+532. blocks.5.3.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+533. blocks.5.4.conv_pw.weight                            shape=[1536, 256, 1, 1]    dtype=torch.float32
+534. blocks.5.4.bn1.weight                                shape=[1536]               dtype=torch.float32
+535. blocks.5.4.bn1.bias                                  shape=[1536]               dtype=torch.float32
+536. blocks.5.4.bn1.running_mean                          shape=[1536]               dtype=torch.float32
+537. blocks.5.4.bn1.running_var                           shape=[1536]               dtype=torch.float32
+538. blocks.5.4.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+539. blocks.5.4.conv_dw.weight                            shape=[1536, 1, 3, 3]      dtype=torch.float32
+540. blocks.5.4.bn2.weight                                shape=[1536]               dtype=torch.float32
+541. blocks.5.4.bn2.bias                                  shape=[1536]               dtype=torch.float32
+542. blocks.5.4.bn2.running_mean                          shape=[1536]               dtype=torch.float32
+543. blocks.5.4.bn2.running_var                           shape=[1536]               dtype=torch.float32
+544. blocks.5.4.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+545. blocks.5.4.se.conv_reduce.weight                     shape=[64, 1536, 1, 1]     dtype=torch.float32
+546. blocks.5.4.se.conv_reduce.bias                       shape=[64]                 dtype=torch.float32
+547. blocks.5.4.se.conv_expand.weight                     shape=[1536, 64, 1, 1]     dtype=torch.float32
+548. blocks.5.4.se.conv_expand.bias                       shape=[1536]               dtype=torch.float32
+549. blocks.5.4.conv_pwl.weight                           shape=[256, 1536, 1, 1]    dtype=torch.float32
+550. blocks.5.4.bn3.weight                                shape=[256]                dtype=torch.float32
+551. blocks.5.4.bn3.bias                                  shape=[256]                dtype=torch.float32
+552. blocks.5.4.bn3.running_mean                          shape=[256]                dtype=torch.float32
+553. blocks.5.4.bn3.running_var                           shape=[256]                dtype=torch.float32
+554. blocks.5.4.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+555. blocks.5.5.conv_pw.weight                            shape=[1536, 256, 1, 1]    dtype=torch.float32
+556. blocks.5.5.bn1.weight                                shape=[1536]               dtype=torch.float32
+557. blocks.5.5.bn1.bias                                  shape=[1536]               dtype=torch.float32
+558. blocks.5.5.bn1.running_mean                          shape=[1536]               dtype=torch.float32
+559. blocks.5.5.bn1.running_var                           shape=[1536]               dtype=torch.float32
+560. blocks.5.5.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+561. blocks.5.5.conv_dw.weight                            shape=[1536, 1, 3, 3]      dtype=torch.float32
+562. blocks.5.5.bn2.weight                                shape=[1536]               dtype=torch.float32
+563. blocks.5.5.bn2.bias                                  shape=[1536]               dtype=torch.float32
+564. blocks.5.5.bn2.running_mean                          shape=[1536]               dtype=torch.float32
+565. blocks.5.5.bn2.running_var                           shape=[1536]               dtype=torch.float32
+566. blocks.5.5.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+567. blocks.5.5.se.conv_reduce.weight                     shape=[64, 1536, 1, 1]     dtype=torch.float32
+568. blocks.5.5.se.conv_reduce.bias                       shape=[64]                 dtype=torch.float32
+569. blocks.5.5.se.conv_expand.weight                     shape=[1536, 64, 1, 1]     dtype=torch.float32
+570. blocks.5.5.se.conv_expand.bias                       shape=[1536]               dtype=torch.float32
+571. blocks.5.5.conv_pwl.weight                           shape=[256, 1536, 1, 1]    dtype=torch.float32
+572. blocks.5.5.bn3.weight                                shape=[256]                dtype=torch.float32
+573. blocks.5.5.bn3.bias                                  shape=[256]                dtype=torch.float32
+574. blocks.5.5.bn3.running_mean                          shape=[256]                dtype=torch.float32
+575. blocks.5.5.bn3.running_var                           shape=[256]                dtype=torch.float32
+576. blocks.5.5.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+577. blocks.5.6.conv_pw.weight                            shape=[1536, 256, 1, 1]    dtype=torch.float32
+578. blocks.5.6.bn1.weight                                shape=[1536]               dtype=torch.float32
+579. blocks.5.6.bn1.bias                                  shape=[1536]               dtype=torch.float32
+580. blocks.5.6.bn1.running_mean                          shape=[1536]               dtype=torch.float32
+581. blocks.5.6.bn1.running_var                           shape=[1536]               dtype=torch.float32
+582. blocks.5.6.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+583. blocks.5.6.conv_dw.weight                            shape=[1536, 1, 3, 3]      dtype=torch.float32
+584. blocks.5.6.bn2.weight                                shape=[1536]               dtype=torch.float32
+585. blocks.5.6.bn2.bias                                  shape=[1536]               dtype=torch.float32
+586. blocks.5.6.bn2.running_mean                          shape=[1536]               dtype=torch.float32
+587. blocks.5.6.bn2.running_var                           shape=[1536]               dtype=torch.float32
+588. blocks.5.6.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+589. blocks.5.6.se.conv_reduce.weight                     shape=[64, 1536, 1, 1]     dtype=torch.float32
+590. blocks.5.6.se.conv_reduce.bias                       shape=[64]                 dtype=torch.float32
+591. blocks.5.6.se.conv_expand.weight                     shape=[1536, 64, 1, 1]     dtype=torch.float32
+592. blocks.5.6.se.conv_expand.bias                       shape=[1536]               dtype=torch.float32
+593. blocks.5.6.conv_pwl.weight                           shape=[256, 1536, 1, 1]    dtype=torch.float32
+594. blocks.5.6.bn3.weight                                shape=[256]                dtype=torch.float32
+595. blocks.5.6.bn3.bias                                  shape=[256]                dtype=torch.float32
+596. blocks.5.6.bn3.running_mean                          shape=[256]                dtype=torch.float32
+597. blocks.5.6.bn3.running_var                           shape=[256]                dtype=torch.float32
+598. blocks.5.6.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+599. blocks.5.7.conv_pw.weight                            shape=[1536, 256, 1, 1]    dtype=torch.float32
+600. blocks.5.7.bn1.weight                                shape=[1536]               dtype=torch.float32
+601. blocks.5.7.bn1.bias                                  shape=[1536]               dtype=torch.float32
+602. blocks.5.7.bn1.running_mean                          shape=[1536]               dtype=torch.float32
+603. blocks.5.7.bn1.running_var                           shape=[1536]               dtype=torch.float32
+604. blocks.5.7.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+605. blocks.5.7.conv_dw.weight                            shape=[1536, 1, 3, 3]      dtype=torch.float32
+606. blocks.5.7.bn2.weight                                shape=[1536]               dtype=torch.float32
+607. blocks.5.7.bn2.bias                                  shape=[1536]               dtype=torch.float32
+608. blocks.5.7.bn2.running_mean                          shape=[1536]               dtype=torch.float32
+609. blocks.5.7.bn2.running_var                           shape=[1536]               dtype=torch.float32
+610. blocks.5.7.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+611. blocks.5.7.se.conv_reduce.weight                     shape=[64, 1536, 1, 1]     dtype=torch.float32
+612. blocks.5.7.se.conv_reduce.bias                       shape=[64]                 dtype=torch.float32
+613. blocks.5.7.se.conv_expand.weight                     shape=[1536, 64, 1, 1]     dtype=torch.float32
+614. blocks.5.7.se.conv_expand.bias                       shape=[1536]               dtype=torch.float32
+615. blocks.5.7.conv_pwl.weight                           shape=[256, 1536, 1, 1]    dtype=torch.float32
+616. blocks.5.7.bn3.weight                                shape=[256]                dtype=torch.float32
+617. blocks.5.7.bn3.bias                                  shape=[256]                dtype=torch.float32
+618. blocks.5.7.bn3.running_mean                          shape=[256]                dtype=torch.float32
+619. blocks.5.7.bn3.running_var                           shape=[256]                dtype=torch.float32
+620. blocks.5.7.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+621. blocks.5.8.conv_pw.weight                            shape=[1536, 256, 1, 1]    dtype=torch.float32
+622. blocks.5.8.bn1.weight                                shape=[1536]               dtype=torch.float32
+623. blocks.5.8.bn1.bias                                  shape=[1536]               dtype=torch.float32
+624. blocks.5.8.bn1.running_mean                          shape=[1536]               dtype=torch.float32
+625. blocks.5.8.bn1.running_var                           shape=[1536]               dtype=torch.float32
+626. blocks.5.8.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+627. blocks.5.8.conv_dw.weight                            shape=[1536, 1, 3, 3]      dtype=torch.float32
+628. blocks.5.8.bn2.weight                                shape=[1536]               dtype=torch.float32
+629. blocks.5.8.bn2.bias                                  shape=[1536]               dtype=torch.float32
+630. blocks.5.8.bn2.running_mean                          shape=[1536]               dtype=torch.float32
+631. blocks.5.8.bn2.running_var                           shape=[1536]               dtype=torch.float32
+632. blocks.5.8.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+633. blocks.5.8.se.conv_reduce.weight                     shape=[64, 1536, 1, 1]     dtype=torch.float32
+634. blocks.5.8.se.conv_reduce.bias                       shape=[64]                 dtype=torch.float32
+635. blocks.5.8.se.conv_expand.weight                     shape=[1536, 64, 1, 1]     dtype=torch.float32
+636. blocks.5.8.se.conv_expand.bias                       shape=[1536]               dtype=torch.float32
+637. blocks.5.8.conv_pwl.weight                           shape=[256, 1536, 1, 1]    dtype=torch.float32
+638. blocks.5.8.bn3.weight                                shape=[256]                dtype=torch.float32
+639. blocks.5.8.bn3.bias                                  shape=[256]                dtype=torch.float32
+640. blocks.5.8.bn3.running_mean                          shape=[256]                dtype=torch.float32
+641. blocks.5.8.bn3.running_var                           shape=[256]                dtype=torch.float32
+642. blocks.5.8.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+643. blocks.5.9.conv_pw.weight                            shape=[1536, 256, 1, 1]    dtype=torch.float32
+644. blocks.5.9.bn1.weight                                shape=[1536]               dtype=torch.float32
+645. blocks.5.9.bn1.bias                                  shape=[1536]               dtype=torch.float32
+646. blocks.5.9.bn1.running_mean                          shape=[1536]               dtype=torch.float32
+647. blocks.5.9.bn1.running_var                           shape=[1536]               dtype=torch.float32
+648. blocks.5.9.bn1.num_batches_tracked                   shape=[]                   dtype=torch.int64
+649. blocks.5.9.conv_dw.weight                            shape=[1536, 1, 3, 3]      dtype=torch.float32
+650. blocks.5.9.bn2.weight                                shape=[1536]               dtype=torch.float32
+651. blocks.5.9.bn2.bias                                  shape=[1536]               dtype=torch.float32
+652. blocks.5.9.bn2.running_mean                          shape=[1536]               dtype=torch.float32
+653. blocks.5.9.bn2.running_var                           shape=[1536]               dtype=torch.float32
+654. blocks.5.9.bn2.num_batches_tracked                   shape=[]                   dtype=torch.int64
+655. blocks.5.9.se.conv_reduce.weight                     shape=[64, 1536, 1, 1]     dtype=torch.float32
+656. blocks.5.9.se.conv_reduce.bias                       shape=[64]                 dtype=torch.float32
+657. blocks.5.9.se.conv_expand.weight                     shape=[1536, 64, 1, 1]     dtype=torch.float32
+658. blocks.5.9.se.conv_expand.bias                       shape=[1536]               dtype=torch.float32
+659. blocks.5.9.conv_pwl.weight                           shape=[256, 1536, 1, 1]    dtype=torch.float32
+660. blocks.5.9.bn3.weight                                shape=[256]                dtype=torch.float32
+661. blocks.5.9.bn3.bias                                  shape=[256]                dtype=torch.float32
+662. blocks.5.9.bn3.running_mean                          shape=[256]                dtype=torch.float32
+663. blocks.5.9.bn3.running_var                           shape=[256]                dtype=torch.float32
+664. blocks.5.9.bn3.num_batches_tracked                   shape=[]                   dtype=torch.int64
+665. blocks.5.10.conv_pw.weight                           shape=[1536, 256, 1, 1]    dtype=torch.float32
+666. blocks.5.10.bn1.weight                               shape=[1536]               dtype=torch.float32
+667. blocks.5.10.bn1.bias                                 shape=[1536]               dtype=torch.float32
+668. blocks.5.10.bn1.running_mean                         shape=[1536]               dtype=torch.float32
+669. blocks.5.10.bn1.running_var                          shape=[1536]               dtype=torch.float32
+670. blocks.5.10.bn1.num_batches_tracked                  shape=[]                   dtype=torch.int64
+671. blocks.5.10.conv_dw.weight                           shape=[1536, 1, 3, 3]      dtype=torch.float32
+672. blocks.5.10.bn2.weight                               shape=[1536]               dtype=torch.float32
+673. blocks.5.10.bn2.bias                                 shape=[1536]               dtype=torch.float32
+674. blocks.5.10.bn2.running_mean                         shape=[1536]               dtype=torch.float32
+675. blocks.5.10.bn2.running_var                          shape=[1536]               dtype=torch.float32
+676. blocks.5.10.bn2.num_batches_tracked                  shape=[]                   dtype=torch.int64
+677. blocks.5.10.se.conv_reduce.weight                    shape=[64, 1536, 1, 1]     dtype=torch.float32
+678. blocks.5.10.se.conv_reduce.bias                      shape=[64]                 dtype=torch.float32
+679. blocks.5.10.se.conv_expand.weight                    shape=[1536, 64, 1, 1]     dtype=torch.float32
+680. blocks.5.10.se.conv_expand.bias                      shape=[1536]               dtype=torch.float32
+681. blocks.5.10.conv_pwl.weight                          shape=[256, 1536, 1, 1]    dtype=torch.float32
+682. blocks.5.10.bn3.weight                               shape=[256]                dtype=torch.float32
+683. blocks.5.10.bn3.bias                                 shape=[256]                dtype=torch.float32
+684. blocks.5.10.bn3.running_mean                         shape=[256]                dtype=torch.float32
+685. blocks.5.10.bn3.running_var                          shape=[256]                dtype=torch.float32
+686. blocks.5.10.bn3.num_batches_tracked                  shape=[]                   dtype=torch.int64
+687. blocks.5.11.conv_pw.weight                           shape=[1536, 256, 1, 1]    dtype=torch.float32
+688. blocks.5.11.bn1.weight                               shape=[1536]               dtype=torch.float32
+689. blocks.5.11.bn1.bias                                 shape=[1536]               dtype=torch.float32
+690. blocks.5.11.bn1.running_mean                         shape=[1536]               dtype=torch.float32
+691. blocks.5.11.bn1.running_var                          shape=[1536]               dtype=torch.float32
+692. blocks.5.11.bn1.num_batches_tracked                  shape=[]                   dtype=torch.int64
+693. blocks.5.11.conv_dw.weight                           shape=[1536, 1, 3, 3]      dtype=torch.float32
+694. blocks.5.11.bn2.weight                               shape=[1536]               dtype=torch.float32
+695. blocks.5.11.bn2.bias                                 shape=[1536]               dtype=torch.float32
+696. blocks.5.11.bn2.running_mean                         shape=[1536]               dtype=torch.float32
+697. blocks.5.11.bn2.running_var                          shape=[1536]               dtype=torch.float32
+698. blocks.5.11.bn2.num_batches_tracked                  shape=[]                   dtype=torch.int64
+699. blocks.5.11.se.conv_reduce.weight                    shape=[64, 1536, 1, 1]     dtype=torch.float32
+700. blocks.5.11.se.conv_reduce.bias                      shape=[64]                 dtype=torch.float32
+701. blocks.5.11.se.conv_expand.weight                    shape=[1536, 64, 1, 1]     dtype=torch.float32
+702. blocks.5.11.se.conv_expand.bias                      shape=[1536]               dtype=torch.float32
+703. blocks.5.11.conv_pwl.weight                          shape=[256, 1536, 1, 1]    dtype=torch.float32
+704. blocks.5.11.bn3.weight                               shape=[256]                dtype=torch.float32
+705. blocks.5.11.bn3.bias                                 shape=[256]                dtype=torch.float32
+706. blocks.5.11.bn3.running_mean                         shape=[256]                dtype=torch.float32
+707. blocks.5.11.bn3.running_var                          shape=[256]                dtype=torch.float32
+708. blocks.5.11.bn3.num_batches_tracked                  shape=[]                   dtype=torch.int64
+709. blocks.5.12.conv_pw.weight                           shape=[1536, 256, 1, 1]    dtype=torch.float32
+710. blocks.5.12.bn1.weight                               shape=[1536]               dtype=torch.float32
+711. blocks.5.12.bn1.bias                                 shape=[1536]               dtype=torch.float32
+712. blocks.5.12.bn1.running_mean                         shape=[1536]               dtype=torch.float32
+713. blocks.5.12.bn1.running_var                          shape=[1536]               dtype=torch.float32
+714. blocks.5.12.bn1.num_batches_tracked                  shape=[]                   dtype=torch.int64
+715. blocks.5.12.conv_dw.weight                           shape=[1536, 1, 3, 3]      dtype=torch.float32
+716. blocks.5.12.bn2.weight                               shape=[1536]               dtype=torch.float32
+717. blocks.5.12.bn2.bias                                 shape=[1536]               dtype=torch.float32
+718. blocks.5.12.bn2.running_mean                         shape=[1536]               dtype=torch.float32
+719. blocks.5.12.bn2.running_var                          shape=[1536]               dtype=torch.float32
+720. blocks.5.12.bn2.num_batches_tracked                  shape=[]                   dtype=torch.int64
+721. blocks.5.12.se.conv_reduce.weight                    shape=[64, 1536, 1, 1]     dtype=torch.float32
+722. blocks.5.12.se.conv_reduce.bias                      shape=[64]                 dtype=torch.float32
+723. blocks.5.12.se.conv_expand.weight                    shape=[1536, 64, 1, 1]     dtype=torch.float32
+724. blocks.5.12.se.conv_expand.bias                      shape=[1536]               dtype=torch.float32
+725. blocks.5.12.conv_pwl.weight                          shape=[256, 1536, 1, 1]    dtype=torch.float32
+726. blocks.5.12.bn3.weight                               shape=[256]                dtype=torch.float32
+727. blocks.5.12.bn3.bias                                 shape=[256]                dtype=torch.float32
+728. blocks.5.12.bn3.running_mean                         shape=[256]                dtype=torch.float32
+729. blocks.5.12.bn3.running_var                          shape=[256]                dtype=torch.float32
+730. blocks.5.12.bn3.num_batches_tracked                  shape=[]                   dtype=torch.int64
+731. blocks.5.13.conv_pw.weight                           shape=[1536, 256, 1, 1]    dtype=torch.float32
+732. blocks.5.13.bn1.weight                               shape=[1536]               dtype=torch.float32
+733. blocks.5.13.bn1.bias                                 shape=[1536]               dtype=torch.float32
+734. blocks.5.13.bn1.running_mean                         shape=[1536]               dtype=torch.float32
+735. blocks.5.13.bn1.running_var                          shape=[1536]               dtype=torch.float32
+736. blocks.5.13.bn1.num_batches_tracked                  shape=[]                   dtype=torch.int64
+737. blocks.5.13.conv_dw.weight                           shape=[1536, 1, 3, 3]      dtype=torch.float32
+738. blocks.5.13.bn2.weight                               shape=[1536]               dtype=torch.float32
+739. blocks.5.13.bn2.bias                                 shape=[1536]               dtype=torch.float32
+740. blocks.5.13.bn2.running_mean                         shape=[1536]               dtype=torch.float32
+741. blocks.5.13.bn2.running_var                          shape=[1536]               dtype=torch.float32
+742. blocks.5.13.bn2.num_batches_tracked                  shape=[]                   dtype=torch.int64
+743. blocks.5.13.se.conv_reduce.weight                    shape=[64, 1536, 1, 1]     dtype=torch.float32
+744. blocks.5.13.se.conv_reduce.bias                      shape=[64]                 dtype=torch.float32
+745. blocks.5.13.se.conv_expand.weight                    shape=[1536, 64, 1, 1]     dtype=torch.float32
+746. blocks.5.13.se.conv_expand.bias                      shape=[1536]               dtype=torch.float32
+747. blocks.5.13.conv_pwl.weight                          shape=[256, 1536, 1, 1]    dtype=torch.float32
+748. blocks.5.13.bn3.weight                               shape=[256]                dtype=torch.float32
+749. blocks.5.13.bn3.bias                                 shape=[256]                dtype=torch.float32
+750. blocks.5.13.bn3.running_mean                         shape=[256]                dtype=torch.float32
+751. blocks.5.13.bn3.running_var                          shape=[256]                dtype=torch.float32
+752. blocks.5.13.bn3.num_batches_tracked                  shape=[]                   dtype=torch.int64
+753. blocks.5.14.conv_pw.weight                           shape=[1536, 256, 1, 1]    dtype=torch.float32
+754. blocks.5.14.bn1.weight                               shape=[1536]               dtype=torch.float32
+755. blocks.5.14.bn1.bias                                 shape=[1536]               dtype=torch.float32
+756. blocks.5.14.bn1.running_mean                         shape=[1536]               dtype=torch.float32
+757. blocks.5.14.bn1.running_var                          shape=[1536]               dtype=torch.float32
+758. blocks.5.14.bn1.num_batches_tracked                  shape=[]                   dtype=torch.int64
+759. blocks.5.14.conv_dw.weight                           shape=[1536, 1, 3, 3]      dtype=torch.float32
+760. blocks.5.14.bn2.weight                               shape=[1536]               dtype=torch.float32
+761. blocks.5.14.bn2.bias                                 shape=[1536]               dtype=torch.float32
+762. blocks.5.14.bn2.running_mean                         shape=[1536]               dtype=torch.float32
+763. blocks.5.14.bn2.running_var                          shape=[1536]               dtype=torch.float32
+764. blocks.5.14.bn2.num_batches_tracked                  shape=[]                   dtype=torch.int64
+765. blocks.5.14.se.conv_reduce.weight                    shape=[64, 1536, 1, 1]     dtype=torch.float32
+766. blocks.5.14.se.conv_reduce.bias                      shape=[64]                 dtype=torch.float32
+767. blocks.5.14.se.conv_expand.weight                    shape=[1536, 64, 1, 1]     dtype=torch.float32
+768. blocks.5.14.se.conv_expand.bias                      shape=[1536]               dtype=torch.float32
+769. blocks.5.14.conv_pwl.weight                          shape=[256, 1536, 1, 1]    dtype=torch.float32
+770. blocks.5.14.bn3.weight                               shape=[256]                dtype=torch.float32
+771. blocks.5.14.bn3.bias                                 shape=[256]                dtype=torch.float32
+772. blocks.5.14.bn3.running_mean                         shape=[256]                dtype=torch.float32
+773. blocks.5.14.bn3.running_var                          shape=[256]                dtype=torch.float32
+774. blocks.5.14.bn3.num_batches_tracked                  shape=[]                   dtype=torch.int64
+775. conv_head.weight                                     shape=[1280, 256, 1, 1]    dtype=torch.float32
+776. bn2.weight                                           shape=[1280]               dtype=torch.float32
+777. bn2.bias                                             shape=[1280]               dtype=torch.float32
+778. bn2.running_mean                                     shape=[1280]               dtype=torch.float32
+779. bn2.running_var                                      shape=[1280]               dtype=torch.float32
+780. bn2.num_batches_tracked                              shape=[]                   dtype=torch.int64
+781. classifier.0.weight                                  shape=[512, 1280]          dtype=torch.float32
+782. classifier.0.bias                                    shape=[512]                dtype=torch.float32
+783. classifier.1.weight                                  shape=[512]                dtype=torch.float32
+784. classifier.1.bias                                    shape=[512]                dtype=torch.float32
+785. classifier.1.running_mean                            shape=[512]                dtype=torch.float32
+786. classifier.1.running_var                             shape=[512]                dtype=torch.float32
+787. classifier.1.num_batches_tracked                     shape=[]                   dtype=torch.int64
+788. classifier.4.weight                                  shape=[12, 512]            dtype=torch.float32
+789. classifier.4.bias                                    shape=[12]                 dtype=torch.float32

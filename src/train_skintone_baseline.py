@@ -1,5 +1,7 @@
 import os
+import sys
 import glob
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from PIL import Image
@@ -7,7 +9,13 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
 import joblib
 
-from skintone_undertone_engine import extract_features_from_image, determine_undertone
+if __package__:
+    from .project_paths import DATASET_DIR, MODELS_DIR, REPORTS_DIR
+    from .skintone_undertone_engine import extract_features_from_image, determine_undertone
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from project_paths import DATASET_DIR, MODELS_DIR, REPORTS_DIR
+    from skintone_undertone_engine import extract_features_from_image, determine_undertone
 
 def map_class_to_skintone(class_num):
     """
@@ -51,7 +59,7 @@ def prepare_dataset_features(base_dir, max_per_class=120):
     return df
 
 def train_and_evaluate():
-    data_dir = r"D:\Semester 5\IPPL\COCOKIN-AI\dataset\skintone_dataset 1\all_cropped_skin_only_images"
+    data_dir = str(DATASET_DIR / "skintone_dataset 1" / "all_cropped_skin_only_images")
     df = prepare_dataset_features(data_dir, max_per_class=120)
     
     # Feature columns
@@ -84,8 +92,8 @@ def train_and_evaluate():
     print(cm_df)
     
     # Simpan model
-    os.makedirs(r"D:\Semester 5\IPPL\COCOKIN-AI\models", exist_ok=True)
-    model_path = r"D:\Semester 5\IPPL\COCOKIN-AI\models\skintone_model.pkl"
+    os.makedirs(MODELS_DIR, exist_ok=True)
+    model_path = str(MODELS_DIR / "skintone_model.pkl")
     joblib.dump(clf, model_path)
     print(f"\n✅ Model Skin Tone berhasil disimpan ke: {model_path}")
     
@@ -108,7 +116,9 @@ def train_and_evaluate():
 {classification_report(y_test, y_pred)}
 ```
 """
-    with open(r"D:\Semester 5\IPPL\COCOKIN-AI\reports\baseline_skintone_report.md", "w") as f:
+    os.makedirs(REPORTS_DIR, exist_ok=True)
+    report_path = REPORTS_DIR / "baseline_skintone_report.md"
+    with open(report_path, "w", encoding="utf-8") as f:
         f.write(report_content)
     print("✅ Laporan evaluasi disimpan ke: reports/baseline_skintone_report.md")
 

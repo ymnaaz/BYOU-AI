@@ -1,0 +1,17 @@
+experiment_id,regime,normalization,strategy,mode,best_epoch,epochs,effective_train_rows,val_native_acc,val_native_bal_acc,val_native_macro_f1,val_native_pg_macro_f1,val_pass_common_macro_f1,train_seconds
+exp_b_pass_review__P2_half__group_aware_class_weighted__partial_finetune,exp_b_pass_review,P2_half,group_aware_class_weighted,partial_finetune,1,8,3861,0.5956,0.5822,0.5756,0.5534,0.6023,1004.39
+exp_a_pass_only__P1_imagenet__group_aware_class_weighted__partial_finetune,exp_a_pass_only,P1_imagenet,group_aware_class_weighted,partial_finetune,4,8,1882,0.6164,0.5888,0.5841,0.5186,0.5841,545.71
+exp_b_pass_review__P1_imagenet__group_aware_class_weighted__partial_finetune,exp_b_pass_review,P1_imagenet,group_aware_class_weighted,partial_finetune,6,8,3861,0.6437,0.6116,0.6142,0.5827,0.5834,1100.03
+exp_b_pass_review__P1_imagenet__group_capped_sampling_cw__partial_finetune,exp_b_pass_review,P1_imagenet,group_capped_sampling_cw,partial_finetune,2,8,1698,0.632,0.6069,0.6,0.5429,0.5676,3865.98
+exp_a_pass_only__P1_imagenet__group_capped_sampling_cw__frozen_backbone,exp_a_pass_only,P1_imagenet,group_capped_sampling_cw,frozen_backbone,11,15,1360,0.589,0.5752,0.5664,0.5517,0.5664,6.72
+exp_b_pass_review__P1_imagenet__group_aware_class_weighted__frozen_backbone,exp_b_pass_review,P1_imagenet,group_aware_class_weighted,frozen_backbone,5,15,3861,0.5839,0.5791,0.57,0.542,0.5623,9.13
+exp_a_pass_only__P1_imagenet__group_aware_class_weighted__frozen_backbone,exp_a_pass_only,P1_imagenet,group_aware_class_weighted,frozen_backbone,9,15,1882,0.5753,0.5616,0.5562,0.5481,0.5562,5.36
+exp_a_pass_only__P1_imagenet__group_capped_sampling_cw__partial_finetune,exp_a_pass_only,P1_imagenet,group_capped_sampling_cw,partial_finetune,6,8,1360,0.6082,0.554,0.5512,0.5317,0.5512,395.38
+exp_a_pass_only__P2_half__group_capped_sampling_cw__partial_finetune,exp_a_pass_only,P2_half,group_capped_sampling_cw,partial_finetune,7,8,1360,0.5753,0.5548,0.5486,0.5265,0.5486,11690.87
+exp_b_pass_review__P1_imagenet__group_capped_sampling_cw__frozen_backbone,exp_b_pass_review,P1_imagenet,group_capped_sampling_cw,frozen_backbone,7,15,1698,0.5852,0.5683,0.5675,0.4956,0.5454,5.17
+exp_a_pass_only__P2_half__group_aware_class_weighted__partial_finetune,exp_a_pass_only,P2_half,group_aware_class_weighted,partial_finetune,3,8,1882,0.5562,0.5517,0.5423,0.5668,0.5423,491.26
+exp_b_pass_review__P2_half__group_capped_sampling_cw__partial_finetune,exp_b_pass_review,P2_half,group_capped_sampling_cw,partial_finetune,2,8,1698,0.5904,0.562,0.5612,0.5017,0.5418,479.01
+exp_b_pass_review__P2_half__group_aware_class_weighted__frozen_backbone,exp_b_pass_review,P2_half,group_aware_class_weighted,frozen_backbone,6,15,3861,0.5462,0.5389,0.524,0.5216,0.5246,6.77
+exp_b_pass_review__P2_half__group_capped_sampling_cw__frozen_backbone,exp_b_pass_review,P2_half,group_capped_sampling_cw,frozen_backbone,7,15,1698,0.5384,0.528,0.5237,0.4883,0.5119,4.81
+exp_a_pass_only__P2_half__group_aware_class_weighted__frozen_backbone,exp_a_pass_only,P2_half,group_aware_class_weighted,frozen_backbone,2,15,1882,0.5178,0.5247,0.5035,0.4845,0.5035,5.02
+exp_a_pass_only__P2_half__group_capped_sampling_cw__frozen_backbone,exp_a_pass_only,P2_half,group_capped_sampling_cw,frozen_backbone,4,15,1360,0.5123,0.5064,0.4955,0.4924,0.4955,3.75

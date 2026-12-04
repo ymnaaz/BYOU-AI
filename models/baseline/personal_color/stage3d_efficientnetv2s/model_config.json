@@ -1,0 +1,31 @@
+{
+  "architecture": "tf_efficientnetv2_s",
+  "timm_version": "1.0.31",
+  "backbone_source": "models/pretrained_reference/armocromia_12season_effnetv2s.pth",
+  "backbone_sha256": "05D46EE604E69AEE38E882BC9D9FA2842EFBB4ADEACC3EAA94374324A45A03BF",
+  "original_12class_head_removed": true,
+  "fresh_head": "Dropout(0.2) -> Linear(1280, 4)",
+  "classes": [
+    "Spring",
+    "Summer",
+    "Autumn",
+    "Winter"
+  ],
+  "image_size": 256,
+  "normalization_key": "P2_half",
+  "normalization": {
+    "label": "Symmetric 0.5 ([0.5,0.5,0.5] / [0.5,0.5,0.5])",
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "total_params": 20182612,
+  "trainable_params": 4355844
+}

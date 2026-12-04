@@ -1,0 +1,4 @@
+dataset_source,test_pass_count,stage3b_baseline_macro_f1,stage3e_selected_macro_f1,delta
+PC1,47,0.2959,0.1947,-0.1012
+PC2,38,0.6461,0.5771,-0.069
+PC3,280,0.6765,0.6326,-0.0439

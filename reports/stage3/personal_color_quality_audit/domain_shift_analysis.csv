@@ -1,0 +1,4 @@
+dataset_source,ds_short,total_images,unique_person_groups,unique_source_groups,avg_images_per_person_group,pass_pct,review_pct,fail_pct,pg_brightness_mean,pg_brightness_ci95,pg_contrast_mean,pg_contrast_ci95,pg_saturation_mean,pg_saturation_ci95,pg_blur_median,pg_raw_width_median,pg_eval_error_rate,pg_eval_error_ci95,stage3b_test_pass_macro_f1,stage3b_test_pr_macro_f1
+personal_color_dataset_1,PC1,531,230,230,2.31,63.09,23.73,13.18,141.95,"[138.63, 145.23]",25.41,"[24.83, 25.91]",61.78,"[58.42, 65.19]",175.24,416.0,0.5625,"[0.4479, 0.6798]",0.2959,0.2922
+personal_color_dataset_2,PC2,613,240,241,2.55,40.46,20.23,39.31,144.63,"[141.77, 147.36]",27.46,"[26.82, 28.05]",55.29,"[52.42, 58.12]",298.81,640.0,0.5365,"[0.4193, 0.6562]",0.6461,0.5785
+personal_color_dataset_3,PC3,6770,1015,1020,6.67,29.97,37.33,32.7,136.54,"[135.27, 137.86]",22.98,"[22.69, 23.27]",86.63,"[85.21, 88.09]",305.15,640.0,0.3343,"[0.2829, 0.3835]",0.6765,0.6771

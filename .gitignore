@@ -1,4 +1,4 @@
-# Ignore raw image datasets (heavy binary folders & restricted license datasets)
+# Ignore raw image datasets & generated processed image derivatives
 dataset/skintone_dataset*/**
 dataset/personal color_dataset*/**/*.jpg
 dataset/personal color_dataset*/**/*.jpeg
@@ -6,6 +6,7 @@ dataset/personal color_dataset*/**/*.png
 dataset/undertone_dataset*/**/*.jpg
 dataset/undertone_dataset*/**/*.jpeg
 dataset/undertone_dataset*/**/*.png
+dataset/processed/**
 mst-e_data/
 images/
 

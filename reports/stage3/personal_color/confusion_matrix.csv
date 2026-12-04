@@ -1,0 +1,17 @@
+split,actual_class,pred_Spring,pred_Summer,pred_Autumn,pred_Winter,row_recall
+validation_pass_common,Spring,18,20,17,3,0.3103
+validation_pass_common,Summer,13,52,12,5,0.6341
+validation_pass_common,Autumn,7,6,53,15,0.6543
+validation_pass_common,Winter,10,17,20,97,0.6736
+validation_native,Spring,41,45,31,7,0.3306
+validation_native,Summer,29,115,30,11,0.6216
+validation_native,Autumn,12,10,114,39,0.6514
+validation_native,Winter,16,30,43,196,0.6877
+test_pass_only,Spring,35,11,11,4,0.5738
+test_pass_only,Summer,16,59,3,4,0.7195
+test_pass_only,Autumn,6,1,66,17,0.7333
+test_pass_only,Winter,4,27,26,75,0.5682
+test_pass_review,Spring,75,30,19,9,0.5639
+test_pass_review,Summer,29,120,5,14,0.7143
+test_pass_review,Autumn,8,5,125,34,0.7267
+test_pass_review,Winter,5,53,54,174,0.6084

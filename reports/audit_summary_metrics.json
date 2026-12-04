@@ -1,0 +1,364 @@
+{
+  "generated_at_epoch": 1796226886,
+  "elapsed_seconds": 344.6,
+  "skintone_inventory": {
+    "face_cropped_images": 14278,
+    "skin_only_images": 14205
+  },
+  "overall_exact_sha256_extra_copies": 138,
+  "overall_exact_pixel_extra_copies": 138,
+  "datasets": {
+    "personal_color_dataset_1": {
+      "total_files": 531,
+      "readable_files": 531,
+      "corrupt_files": 0,
+      "formats": {
+        "JPEG": 531
+      },
+      "color_modes": {
+        "RGB": 531
+      },
+      "top_resolutions": [
+        "416x416 (531)"
+      ],
+      "exif_non_default": 0,
+      "exact_sha256_duplicates_within": 0,
+      "exact_pixel_duplicates_within": 0,
+      "unique_base_prefixes": 93,
+      "unique_source_groups": 230,
+      "unique_person_groups": 230,
+      "class_distribution": {
+        "Spring": 193,
+        "Autumn": 155,
+        "Winter": 121,
+        "Summer": 62
+      },
+      "raw_label_distribution": {
+        "spring": 193,
+        "fall": 155,
+        "winter": 121,
+        "summer": 62
+      },
+      "orig_split_distribution": {
+        "train": 456,
+        "valid": 50,
+        "test": 25
+      },
+      "orientation_distribution": {
+        "upright": 531
+      },
+      "face_count_distribution": {
+        "no_face_0": 0,
+        "single_face_1": 529,
+        "multi_face_2plus": 2
+      },
+      "flip_suspect_count": 0,
+      "sibling_d4_transforms": {
+        "self_or_singleton": 531
+      },
+      "watermark_suspect_count": 29,
+      "black_border_gt_2pct_count": 163,
+      "solid_backdrop_count": 105,
+      "blurry_count": 13,
+      "underexposed_count": 0,
+      "overexposed_count": 1,
+      "quality_status_distribution": {
+        "ok": 487,
+        "flagged_watermark_suspect": 29,
+        "flagged_low_quality": 13,
+        "flagged_multi_face": 2
+      }
+    },
+    "personal_color_dataset_2": {
+      "total_files": 613,
+      "readable_files": 613,
+      "corrupt_files": 0,
+      "formats": {
+        "JPEG": 613
+      },
+      "color_modes": {
+        "RGB": 613
+      },
+      "top_resolutions": [
+        "640x640 (613)"
+      ],
+      "exif_non_default": 0,
+      "exact_sha256_duplicates_within": 0,
+      "exact_pixel_duplicates_within": 0,
+      "unique_base_prefixes": 241,
+      "unique_source_groups": 241,
+      "unique_person_groups": 240,
+      "class_distribution": {
+        "Summer": 166,
+        "Spring": 152,
+        "Winter": 151,
+        "Autumn": 144
+      },
+      "raw_label_distribution": {
+        "summerCool": 166,
+        "springWarm": 152,
+        "winterCool": 151,
+        "fallWarm": 144
+      },
+      "orig_split_distribution": {
+        "train": 558,
+        "valid": 55
+      },
+      "orientation_distribution": {
+        "upright": 372,
+        "rotated_90_ccw": 121,
+        "rotated_90_cw": 62,
+        "upside_down": 49,
+        "tilted": 9
+      },
+      "face_count_distribution": {
+        "no_face_0": 0,
+        "single_face_1": 606,
+        "multi_face_2plus": 7
+      },
+      "flip_suspect_count": 156,
+      "sibling_d4_transforms": {
+        "reference": 241,
+        "orig": 62,
+        "rot90_cw": 61,
+        "rot270_cw": 61,
+        "rot180": 54,
+        "transpose": 48,
+        "flip_h": 45,
+        "flip_v": 41
+      },
+      "watermark_suspect_count": 131,
+      "black_border_gt_2pct_count": 270,
+      "solid_backdrop_count": 110,
+      "blurry_count": 123,
+      "underexposed_count": 9,
+      "overexposed_count": 5,
+      "quality_status_distribution": {
+        "ok": 198,
+        "flagged_rotated_90": 180,
+        "flagged_watermark_suspect": 79,
+        "flagged_flip_suspect": 51,
+        "flagged_upside_down": 49,
+        "flagged_low_quality": 49,
+        "flagged_multi_face": 7
+      }
+    },
+    "personal_color_dataset_3": {
+      "total_files": 6770,
+      "readable_files": 6770,
+      "corrupt_files": 0,
+      "formats": {
+        "JPEG": 6770
+      },
+      "color_modes": {
+        "RGB": 6770
+      },
+      "top_resolutions": [
+        "640x640 (6770)"
+      ],
+      "exif_non_default": 0,
+      "exact_sha256_duplicates_within": 138,
+      "exact_pixel_duplicates_within": 138,
+      "unique_base_prefixes": 1020,
+      "unique_source_groups": 1020,
+      "unique_person_groups": 1015,
+      "class_distribution": {
+        "Winter": 2709,
+        "Summer": 1700,
+        "Autumn": 1418,
+        "Spring": 943
+      },
+      "raw_label_distribution": {
+        "Invierno": 2709,
+        "Verano": 1700,
+        "Otono": 1418,
+        "Primavera": 943
+      },
+      "orig_split_distribution": {
+        "train": 6465,
+        "valid": 201,
+        "test": 104
+      },
+      "orientation_distribution": {
+        "upright": 3565,
+        "rotated_90_ccw": 1781,
+        "rotated_90_cw": 1035,
+        "upside_down": 368,
+        "tilted": 21
+      },
+      "face_count_distribution": {
+        "no_face_0": 0,
+        "single_face_1": 6733,
+        "multi_face_2plus": 37
+      },
+      "flip_suspect_count": 1182,
+      "sibling_d4_transforms": {
+        "orig": 2082,
+        "reference": 1020,
+        "rot90_cw": 891,
+        "rot270_cw": 773,
+        "transpose": 665,
+        "rot180": 595,
+        "flip_h": 456,
+        "flip_v": 288
+      },
+      "watermark_suspect_count": 616,
+      "black_border_gt_2pct_count": 4579,
+      "solid_backdrop_count": 1500,
+      "blurry_count": 824,
+      "underexposed_count": 0,
+      "overexposed_count": 0,
+      "quality_status_distribution": {
+        "flagged_rotated_90": 2795,
+        "ok": 2773,
+        "flagged_watermark_suspect": 383,
+        "flagged_upside_down": 362,
+        "flagged_low_quality": 279,
+        "flagged_flip_suspect": 129,
+        "flagged_multi_face": 37,
+        "flagged_label_conflict": 12
+      }
+    },
+    "undertone_dataset_1": {
+      "total_files": 4,
+      "readable_files": 4,
+      "corrupt_files": 0,
+      "formats": {
+        "PNG": 4
+      },
+      "color_modes": {
+        "RGBA": 4
+      },
+      "top_resolutions": [
+        "208x490 (1)",
+        "178x340 (1)",
+        "158x346 (1)",
+        "158x404 (1)"
+      ],
+      "exif_non_default": 0,
+      "exact_sha256_duplicates_within": 0,
+      "exact_pixel_duplicates_within": 0,
+      "unique_base_prefixes": 4,
+      "unique_source_groups": 4,
+      "unique_person_groups": 4,
+      "class_distribution": {
+        "Cool": 2,
+        "Warm": 2
+      },
+      "raw_label_distribution": {
+        "cool": 2,
+        "warm": 2
+      },
+      "orig_split_distribution": {
+        "unsplit": 4
+      },
+      "orientation_distribution": {
+        "upright": 4
+      },
+      "face_count_distribution": {
+        "no_face_0": 0,
+        "single_face_1": 4,
+        "multi_face_2plus": 0
+      },
+      "flip_suspect_count": 0,
+      "sibling_d4_transforms": {
+        "self_or_singleton": 4
+      },
+      "watermark_suspect_count": 0,
+      "black_border_gt_2pct_count": 0,
+      "solid_backdrop_count": 0,
+      "blurry_count": 0,
+      "underexposed_count": 0,
+      "overexposed_count": 0,
+      "quality_status_distribution": {
+        "ok": 4
+      }
+    }
+  },
+  "pc3_source_hierarchy": {
+    "total_images": 6770,
+    "naive_div3_estimate": 2256.67,
+    "train_images": 6465,
+    "train_div3_sources": 2155,
+    "valid_images": 201,
+    "test_images": 104,
+    "stage2_pre_crop_sources_exact": 2460,
+    "stage2_phash_subclusters": 2402,
+    "root_unique_prefixes": 1020
+  },
+  "pc3_background_shortcut": {
+    "solid_backdrop_pct_overall": 22.16,
+    "majority_class_baseline_pct": 40.01,
+    "bg_only_probe_accuracy_pct": 39.93,
+    "per_class_background": {
+      "Autumn": {
+        "count": 1418,
+        "solid_backdrop_pct": 25.95,
+        "mean_bg_rgb": [
+          155.2,
+          137.3,
+          126.5
+        ],
+        "std_bg_rgb": [
+          65.0,
+          64.8,
+          66.6
+        ]
+      },
+      "Spring": {
+        "count": 943,
+        "solid_backdrop_pct": 17.71,
+        "mean_bg_rgb": [
+          149.5,
+          134.8,
+          122.4
+        ],
+        "std_bg_rgb": [
+          61.5,
+          59.4,
+          61.9
+        ]
+      },
+      "Summer": {
+        "count": 1700,
+        "solid_backdrop_pct": 18.0,
+        "mean_bg_rgb": [
+          141.1,
+          129.6,
+          120.0
+        ],
+        "std_bg_rgb": [
+          65.7,
+          64.0,
+          66.5
+        ]
+      },
+      "Winter": {
+        "count": 2709,
+        "solid_backdrop_pct": 24.33,
+        "mean_bg_rgb": [
+          143.2,
+          130.4,
+          123.2
+        ],
+        "std_bg_rgb": [
+          70.2,
+          70.7,
+          72.3
+        ]
+      }
+    }
+  },
+  "cross_dataset_summary": {
+    "total_flagged_pairs": 1812,
+    "cross_dataset_pairs_total": 201,
+    "cross_dataset_exact_sha256": 0,
+    "cross_dataset_exact_pixel": 0,
+    "cross_dataset_perceptual_verified": 0,
+    "cross_dataset_perceptual_candidate": 201,
+    "cross_dataset_class_conflicts_among_candidates": 142,
+    "intra_dataset_cross_prefix_pairs": 1327,
+    "intra_dataset_cross_prefix_verified": 6,
+    "intra_dataset_verified_class_conflicts": 1
+  }
+}

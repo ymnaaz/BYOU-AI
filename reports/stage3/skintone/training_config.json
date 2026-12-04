@@ -1,0 +1,134 @@
+{
+  "stage": "Stage 3A — Skin Tone Baseline",
+  "undertone_status": "NOT READY — Undertone training strictly skipped per governance rules",
+  "seeds": {
+    "python_random_seed": 42,
+    "numpy_random_seed": 42,
+    "pythonhashseed": 42,
+    "estimator_random_state": 42
+  },
+  "environment": {
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy_version": "2.3.5",
+    "pandas_version": "2.3.3",
+    "scikit_learn_version": "1.8.0",
+    "joblib_version": "1.5.2"
+  },
+  "data_sources": {
+    "preprocessing_manifest": "dataset/manifests/skintone_preprocessing_manifest.csv",
+    "roi_features_csv": "dataset/processed/skintone/skin_roi_features.csv",
+    "primary_filter": "skin_roi_status == 'VALID'",
+    "excluded_statuses": [
+      "PARTIAL (evaluated separately only)",
+      "INVALID_NO_SKIN_PIXELS",
+      "INVALID_ORIENTATION",
+      "INVALID_MULTI_FACE"
+    ],
+    "raw_status_counts": {
+      "VALID": 14221,
+      "INVALID_NO_SKIN_PIXELS": 22,
+      "PARTIAL": 18,
+      "INVALID_ORIENTATION": 10,
+      "INVALID_MULTI_FACE": 7
+    },
+    "valid_total_rows": 14221,
+    "split_image_counts": {
+      "train": 10149,
+      "validation": 2037,
+      "test": 2035
+    },
+    "split_class_distribution_images": {
+      "test": {
+        "Light": 1581,
+        "Medium": 433,
+        "Deep": 21
+      },
+      "train": {
+        "Light": 7877,
+        "Medium": 2168,
+        "Deep": 104
+      },
+      "validation": {
+        "Light": 1583,
+        "Medium": 433,
+        "Deep": 21
+      }
+    },
+    "split_class_distribution_person_groups": {
+      "test": {
+        "Light": 103,
+        "Medium": 145,
+        "Deep": 2
+      },
+      "train": {
+        "Light": 598,
+        "Medium": 738,
+        "Deep": 20
+      },
+      "validation": {
+        "Light": 118,
+        "Medium": 149,
+        "Deep": 2
+      }
+    },
+    "group_leakage_verification": {
+      "unique_person_group_train": 1356,
+      "unique_person_group_validation": 269,
+      "unique_person_group_test": 250,
+      "overlap_train_validation": 0,
+      "overlap_train_test": 0,
+      "overlap_validation_test": 0
+    }
+  },
+  "feature_columns_count": 27,
+  "feature_columns": [
+    "R",
+    "G",
+    "B",
+    "H",
+    "S",
+    "V",
+    "L",
+    "a",
+    "b",
+    "ITA",
+    "mad_luma",
+    "chroma_C",
+    "hue_angle_hab",
+    "r_over_g",
+    "b_over_r",
+    "valid_zone_count",
+    "log_valid_pixels",
+    "forehead_L_filled",
+    "left_cheek_L_filled",
+    "right_cheek_L_filled",
+    "jaw_L_filled",
+    "forehead_ITA_filled",
+    "left_cheek_ITA_filled",
+    "right_cheek_ITA_filled",
+    "jaw_ITA_filled",
+    "zone_L_spread",
+    "zone_ITA_spread"
+  ],
+  "models_evaluated": [
+    "logistic_regression",
+    "random_forest",
+    "hist_gradient_boosting"
+  ],
+  "imbalance_strategies_evaluated": [
+    "unweighted",
+    "class_weighted",
+    "person_group_class_weighted",
+    "group_capped_undersample_cw"
+  ],
+  "selection_rule": "Maximize validation Macro-F1 subject to validation Deep recall >= 0.60 (never touching test for selection)",
+  "selected_best_experiment_id": "hist_gradient_boosting__class_weighted",
+  "selected_best_model_path": "models/baseline/skintone/skintone_hist_gradient_boosting_baseline.pkl",
+  "saved_baseline_models": {
+    "logistic_regression": "models/baseline/skintone/skintone_logistic_regression_baseline.pkl",
+    "random_forest": "models/baseline/skintone/skintone_random_forest_baseline.pkl",
+    "hist_gradient_boosting": "models/baseline/skintone/skintone_hist_gradient_boosting_baseline.pkl"
+  },
+  "total_elapsed_seconds": 80.21
+}

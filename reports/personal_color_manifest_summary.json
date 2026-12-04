@@ -1,0 +1,106 @@
+{
+  "total_rows": 7914,
+  "unique_source_groups": 1491,
+  "unique_person_groups": 1485,
+  "person_group_leakage": {
+    "train_groups": 1063,
+    "val_groups": 210,
+    "test_groups": 211,
+    "overlap_train_val": 0,
+    "overlap_train_test": 0,
+    "overlap_val_test": 0
+  },
+  "source_group_leakage": {
+    "train_groups": 1066,
+    "val_groups": 211,
+    "test_groups": 212,
+    "overlap_train_val": 0,
+    "overlap_train_test": 0,
+    "overlap_val_test": 0
+  },
+  "sha256_leakage": {
+    "train_groups": 5538,
+    "val_groups": 1110,
+    "test_groups": 1116,
+    "overlap_train_val": 0,
+    "overlap_train_test": 0,
+    "overlap_val_test": 0
+  },
+  "split_counts": {
+    "train": 5644,
+    "test": 1129,
+    "validation": 1129,
+    "excluded": 12
+  },
+  "class_counts": {
+    "Winter": 2981,
+    "Summer": 1928,
+    "Autumn": 1717,
+    "Spring": 1288
+  },
+  "dataset_counts": {
+    "personal_color_dataset_3": 6770,
+    "personal_color_dataset_2": 613,
+    "personal_color_dataset_1": 531
+  },
+  "quality_status_counts": {
+    "ok": 3458,
+    "flagged_rotated_90": 2975,
+    "flagged_watermark_suspect": 491,
+    "flagged_upside_down": 411,
+    "flagged_low_quality": 341,
+    "flagged_flip_suspect": 180,
+    "flagged_multi_face": 46,
+    "flagged_label_conflict": 12
+  },
+  "person_group_method_counts": {
+    "source_prefix_and_aug_group": 7840,
+    "intra_dataset_hash_merged": 74
+  },
+  "crosstab_split_x_class": {
+    "Autumn": {
+      "excluded": 3,
+      "test": 245,
+      "train": 1224,
+      "validation": 245
+    },
+    "Spring": {
+      "excluded": 0,
+      "test": 185,
+      "train": 920,
+      "validation": 183
+    },
+    "Summer": {
+      "excluded": 0,
+      "test": 275,
+      "train": 1378,
+      "validation": 275
+    },
+    "Winter": {
+      "excluded": 9,
+      "test": 424,
+      "train": 2122,
+      "validation": 426
+    }
+  },
+  "crosstab_split_x_dataset": {
+    "personal_color_dataset_1": {
+      "excluded": 0,
+      "test": 75,
+      "train": 380,
+      "validation": 76
+    },
+    "personal_color_dataset_2": {
+      "excluded": 0,
+      "test": 88,
+      "train": 438,
+      "validation": 87
+    },
+    "personal_color_dataset_3": {
+      "excluded": 12,
+      "test": 966,
+      "train": 4826,
+      "validation": 966
+    }
+  }
+}

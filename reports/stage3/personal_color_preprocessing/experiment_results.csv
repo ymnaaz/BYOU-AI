@@ -1,0 +1,15 @@
+experiment_id,regime,preprocessing,strategy,best_epoch,effective_train_rows,val_native_acc,val_native_bal_acc,val_native_macro_f1,val_native_pg_macro_f1,val_pass_common_macro_f1,train_seconds
+exp_b_pass_review__P1_gray_world_wb__group_capped_sampling_cw,exp_b_pass_review,P1_gray_world_wb,group_capped_sampling_cw,4,1698,0.5904,0.566,0.5585,0.5537,0.5867,182.23
+exp_b_pass_review__P3_wb_plus_contrast__group_capped_sampling_cw,exp_b_pass_review,P3_wb_plus_contrast,group_capped_sampling_cw,4,1698,0.5852,0.5773,0.5667,0.5268,0.5839,204.79
+exp_b_pass_review__P2_mild_contrast__group_capped_sampling_cw,exp_b_pass_review,P2_mild_contrast,group_capped_sampling_cw,4,1698,0.6203,0.5946,0.5858,0.5507,0.5702,232.83
+exp_b_pass_review__P0_baseline__group_capped_sampling_cw,exp_b_pass_review,P0_baseline,group_capped_sampling_cw,6,1698,0.606,0.5729,0.5689,0.5397,0.5603,189.8
+exp_b_pass_review__P3_wb_plus_contrast__group_aware_class_weighted,exp_b_pass_review,P3_wb_plus_contrast,group_aware_class_weighted,5,3861,0.5826,0.5749,0.5635,0.5387,0.5446,431.53
+exp_a_pass_only__P0_baseline__group_aware_class_weighted,exp_a_pass_only,P0_baseline,group_aware_class_weighted,6,1882,0.5534,0.5462,0.5348,0.5205,0.5348,194.01
+exp_b_pass_review__P4_lab_l_norm__group_capped_sampling_cw,exp_b_pass_review,P4_lab_l_norm,group_capped_sampling_cw,8,1698,0.6008,0.5692,0.5664,0.5306,0.5347,223.91
+exp_b_pass_review__P1_gray_world_wb__group_aware_class_weighted,exp_b_pass_review,P1_gray_world_wb,group_aware_class_weighted,6,3861,0.6021,0.5799,0.5797,0.5496,0.532,468.61
+exp_b_pass_review__P4_lab_l_norm__group_aware_class_weighted,exp_b_pass_review,P4_lab_l_norm,group_aware_class_weighted,3,3861,0.5813,0.582,0.5713,0.5126,0.5295,474.15
+exp_b_pass_review__P0_baseline__group_aware_class_weighted,exp_b_pass_review,P0_baseline,group_aware_class_weighted,6,3861,0.5878,0.5685,0.5671,0.5373,0.5259,392.8
+exp_a_pass_only__P2_mild_contrast__group_capped_sampling_cw,exp_a_pass_only,P2_mild_contrast,group_capped_sampling_cw,4,1360,0.5425,0.528,0.5192,0.5174,0.5192,141.2
+exp_b_pass_review__P2_mild_contrast__group_aware_class_weighted,exp_b_pass_review,P2_mild_contrast,group_aware_class_weighted,6,3861,0.5852,0.5584,0.5576,0.5426,0.5124,602.55
+exp_a_pass_only__P0_baseline__group_capped_sampling_cw,exp_a_pass_only,P0_baseline,group_capped_sampling_cw,8,1360,0.5644,0.5173,0.5121,0.4959,0.5121,146.28
+exp_a_pass_only__P2_mild_contrast__group_aware_class_weighted,exp_a_pass_only,P2_mild_contrast,group_aware_class_weighted,7,1882,0.5397,0.5129,0.5118,0.5186,0.5118,181.72
