@@ -97,10 +97,13 @@ class FaceDetector:
             else:
                 self._local.yunet = None
 
-            haar_xml = os.path.join(
-                cv2.data.haarcascades, "haarcascade_frontalface_default.xml"
-            )
-            self._local.haar = cv2.CascadeClassifier(haar_xml)
+            if hasattr(cv2, "CascadeClassifier") and hasattr(cv2, "data"):
+                haar_xml = os.path.join(
+                    cv2.data.haarcascades, "haarcascade_frontalface_default.xml"
+                )
+                self._local.haar = cv2.CascadeClassifier(haar_xml)
+            else:
+                self._local.haar = None
             self._local.ready = True
         return self._local.yunet, self._local.haar
 
