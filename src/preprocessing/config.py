@@ -57,22 +57,57 @@ class QualityGateConfig:
     min_short_side_review: int = 180
 
     # Sharpness (Laplacian variance computed on 128x128 canonical face/central region)
-    blur_fail_threshold: float = 14.0
-    blur_review_threshold: float = 38.0
+    # Empirically calibrated on 120 real PASS samples (min PASS = 38.80)
+    blur_fail_threshold: float = 24.0
+    blur_review_threshold: float = 40.0
 
-    # Brightness (mean luma [0..255]; skin-tone-fair thresholds that do not penalize MST 8-10 Deep skin)
-    brightness_dark_fail: float = 18.0
-    brightness_dark_review: float = 32.0
-    brightness_bright_review: float = 225.0
-    brightness_bright_fail: float = 244.0
+    # Brightness (mean luma [0..255] on face region; fair to Deep skin PASS min=53.91, Light max=188.29)
+    brightness_dark_fail: float = 42.0
+    brightness_dark_review: float = 55.0
+    brightness_dark_review_p95_max: float = 110.0
+    brightness_bright_review: float = 205.0
+    brightness_bright_fail: float = 225.0
 
     # Exposure clipping ratios on face/central region
-    dark_clip_pixel_value: int = 14
-    bright_clip_pixel_value: int = 246
-    dark_clip_review_ratio: float = 0.55
-    dark_clip_fail_ratio: float = 0.80
-    bright_clip_review_ratio: float = 0.38
-    bright_clip_fail_ratio: float = 0.65
+    dark_clip_pixel_value: int = 28
+    bright_clip_pixel_value: int = 238
+    dark_clip_review_ratio: float = 0.35
+    dark_clip_fail_ratio: float = 0.55
+    bright_clip_review_ratio: float = 0.18
+    bright_clip_fail_ratio: float = 0.35
+
+    # Uneven lighting & extreme shadow on face (left vs right half luma asymmetry)
+    # Empirically calibrated: real PASS p90 lr_diff=35.79, p95=56.04
+    uneven_lighting_review_diff: float = 38.0
+    uneven_lighting_fail_diff: float = 62.0
+    uneven_lighting_review_ratio: float = 0.32
+    uneven_lighting_fail_ratio: float = 0.45
+    shadow_pixel_value: int = 35
+    extreme_shadow_side_dark_review: float = 0.40
+    extreme_shadow_side_dark_fail: float = 0.60
+
+    # Color cast bounds on inner face region in OpenCV CIE-Lab (centered a*, b*)
+    # Empirically calibrated: real PASS a* in [5.0, 23.4], b* in [-2.0, 29.9]
+    color_cast_b_blue_review: float = -5.0
+    color_cast_b_blue_fail: float = -10.0
+    color_cast_b_yellow_review: float = 31.0
+    color_cast_b_yellow_fail: float = 38.0
+    color_cast_a_green_review: float = 0.0
+    color_cast_a_green_fail: float = -4.0
+    color_cast_a_red_review: float = 27.0
+    color_cast_a_red_fail: float = 34.0
+
+    # Face completeness (raw_bbox clipping & anatomical margins; hijab-friendly, no hair/ear requirement)
+    # Empirically calibrated: real PASS clipped_area_frac max=0.03
+    face_clip_area_review: float = 0.08
+    face_clip_area_fail: float = 0.18
+    face_clip_side_review: float = 0.08
+    face_clip_side_fail: float = 0.16
+    min_forehead_eye_ratio: float = 0.18
+    min_chin_mouth_ratio: float = 0.14
+    min_cheek_side_ratio: float = 0.10
+    min_face_aspect_ratio: float = 0.45
+    max_face_aspect_ratio: float = 1.45
 
     # Relative face bounding box area (bbox_area / image_area)
     min_face_area_fail: float = 0.020
@@ -116,10 +151,12 @@ class SkinROIConfig:
 
     tile_size: int = 64  # Each of the 4 zones rendered as 64x64 in a 128x128 2x2 audit tile
     jpeg_quality: int = 94
-    min_zone_valid_pixels: int = 25
-    min_zone_valid_fraction: float = 0.18
+    min_zone_valid_pixels: int = 30
+    min_zone_valid_fraction: float = 0.20
     min_valid_zones_for_pass: int = 2
-    min_total_valid_pixels: int = 80
+    min_total_valid_pixels: int = 120
+    max_zone_mad_luma: float = 32.0
+    require_at_least_one_cheek: bool = True
 
     # Broadband human skin chromatic bounds (inclusive across MST 1..10 Light to Deep)
     y_min: float = 16.0

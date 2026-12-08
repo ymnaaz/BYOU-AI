@@ -80,7 +80,7 @@ class SkinROIResult:
 
     @property
     def is_usable(self) -> bool:
-        return self.skin_roi_status in ("VALID", "PARTIAL")
+        return self.skin_roi_status == "VALID"
 
     def flat_feature_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -368,20 +368,35 @@ class SkinROIExtractor:
                 trimmed, med_rgb, mad_l, lab, ita = self._trim_and_summarize_pixels(
                     raw_skin_px
                 )
-                pooled_trimmed_chunks.append(trimmed)
-                zones_out[zname] = ZoneMetrics(
-                    zone_name=zname,
-                    valid=True,
-                    reason="ok",
-                    bbox_xywh=(zx, zy, zw, zh),
-                    total_pixels=tot_px,
-                    valid_skin_pixels=val_px,
-                    valid_fraction=val_frac,
-                    median_rgb=med_rgb,
-                    mad_luma=mad_l,
-                    lab=lab,
-                    ita=ita,
-                )
+                if mad_l > self.config.max_zone_mad_luma:
+                    zones_out[zname] = ZoneMetrics(
+                        zone_name=zname,
+                        valid=False,
+                        reason="high_luma_variance_or_shadow",
+                        bbox_xywh=(zx, zy, zw, zh),
+                        total_pixels=tot_px,
+                        valid_skin_pixels=val_px,
+                        valid_fraction=val_frac,
+                        median_rgb=med_rgb,
+                        mad_luma=mad_l,
+                        lab=lab,
+                        ita=ita,
+                    )
+                else:
+                    pooled_trimmed_chunks.append(trimmed)
+                    zones_out[zname] = ZoneMetrics(
+                        zone_name=zname,
+                        valid=True,
+                        reason="ok",
+                        bbox_xywh=(zx, zy, zw, zh),
+                        total_pixels=tot_px,
+                        valid_skin_pixels=val_px,
+                        valid_fraction=val_frac,
+                        median_rgb=med_rgb,
+                        mad_luma=mad_l,
+                        lab=lab,
+                        ita=ita,
+                    )
             else:
                 reason = (
                     "tiny_box_or_profile_occluded"
@@ -435,13 +450,24 @@ class SkinROIExtractor:
         bi = int(np.clip(round(overall_rgb[2]), 0, 255))
         hex_str = f"#{ri:02x}{gi:02x}{bi:02x}"
 
+        has_cheek_zone = (
+            (zones_out.get("left_cheek") is not None and zones_out["left_cheek"].valid)
+            or (zones_out.get("right_cheek") is not None and zones_out["right_cheek"].valid)
+        )
+        zone_distribution_ok = (
+            (not self.config.require_at_least_one_cheek)
+            or has_cheek_zone
+            or valid_cnt >= 3
+        )
+
         if (
             valid_cnt >= self.config.min_valid_zones_for_pass
             and total_valid_px >= self.config.min_total_valid_pixels
+            and zone_distribution_ok
         ):
             roi_status = "VALID"
-        elif valid_cnt >= 1 and total_valid_px >= 35:
-            roi_status = "PARTIAL"
+        elif valid_cnt >= 1:
+            roi_status = "INSUFFICIENT_SKIN_ZONES"
         else:
             roi_status = "INVALID_NO_SKIN_PIXELS"
 

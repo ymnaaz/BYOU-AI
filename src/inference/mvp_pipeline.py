@@ -62,35 +62,78 @@ PERSONAL_COLOR_MODEL_PATH = (
 MODEL_STATUS_TAG = "EXPERIMENTAL MVP — PENDING FINAL VALIDATION"
 
 REASON_MESSAGES_ID: dict[str, str] = {
+    # Face detection & orientation
     "no_face": "Wajah tidak terdeteksi. Pastikan satu wajah terlihat jelas menghadap kamera.",
+    "FACE_NOT_DETECTED": "Wajah tidak terdeteksi. Pastikan satu wajah terlihat jelas menghadap kamera.",
     "multi_face": "Terdeteksi lebih dari satu wajah. Gunakan foto dengan satu wajah saja.",
+    "MULTIPLE_FACES": "Terdeteksi lebih dari satu wajah. Gunakan foto dengan satu wajah saja.",
     "low_face_confidence_fail": "Wajah tidak terdeteksi dengan jelas. Perbaiki posisi wajah dan pencahayaan.",
+    "low_face_confidence": "Wajah belum terdeteksi dengan cukup jelas. Arahkan wajah menghadap kamera.",
     "orientation_uncertain": "Orientasi wajah tidak dapat dipastikan. Pastikan posisi kepala tegak.",
+    "high_head_roll": "Posisi kepala agak miring; disarankan menegakkan posisi wajah.",
+    # Face completeness & framing
+    "incomplete_face": "Seluruh bagian wajah belum terlihat lengkap. Pastikan dahi, mata, hidung, pipi, mulut, dan dagu masuk dalam frame.",
+    "INCOMPLETE_FACE": "Seluruh bagian wajah belum terlihat lengkap. Pastikan dahi, mata, hidung, pipi, mulut, dan dagu masuk dalam frame.",
+    "extreme_crop_truncated_landmarks": "Sebagian wajah terpotong keluar dari frame. Jauhkan kamera agar seluruh wajah terlihat.",
+    "face_partially_clipped": "Sebagian tepi wajah terpotong. Jauhkan kamera sedikit agar seluruh wajah terlihat utuh.",
+    "extreme_tight_crop": "Jarak wajah terlalu dekat dengan tepi frame. Jauhkan sedikit kamera dari wajah.",
+    "tiny_face_fail": "Wajah terlalu kecil di dalam foto. Dekatkan kamera ke wajah.",
+    "small_face": "Ukuran wajah agak kecil pada frame; disarankan mendekatkan kamera.",
+    # Lighting, shadow & color cast
+    "underexposed_fail": "Pencahayaan terlalu gelap. Silakan pindah ke tempat yang lebih terang.",
+    "underexposed": "Pencahayaan terlalu gelap untuk analisis warna kulit. Pindah ke area yang lebih terang.",
+    "LOW_LIGHT": "Pencahayaan terlalu gelap. Silakan pindah ke tempat yang lebih terang.",
+    "overexposed_fail": "Foto terlalu terang. Hindari cahaya yang langsung mengenai wajah.",
+    "overexposed": "Foto terlalu terang sehingga warna kulit tidak akurat. Kurangi cahaya langsung pada wajah.",
+    "OVEREXPOSED": "Foto terlalu terang. Hindari cahaya yang langsung mengenai wajah.",
+    "uneven_lighting_fail": "Pencahayaan wajah sangat tidak merata. Gunakan pencahayaan yang merata dari depan wajah.",
+    "uneven_lighting": "Pencahayaan wajah belum merata. Arahkan wajah menghadap sumber cahaya yang merata.",
+    "UNEQUAL_LIGHTING": "Pencahayaan wajah belum merata. Arahkan wajah menghadap sumber cahaya yang merata.",
+    "extreme_shadow_fail": "Terdapat bayangan ekstrem pada sebagian wajah. Pindah ke tempat dengan pencahayaan merata.",
+    "extreme_shadow": "Terdapat bayangan kuat pada area wajah yang dapat memengaruhi akurasi warna kulit.",
+    "EXTREME_SHADOW": "Terdapat bayangan ekstrem pada area wajah. Pindah ke tempat dengan pencahayaan merata.",
+    "color_cast_fail": "Warna pencahayaan terlalu dominan (kuning, biru, atau warna lampu ekstrem). Gunakan cahaya alami/netral.",
+    "color_cast": "Warna pencahayaan kurang netral sehingga dapat mengubah warna kulit. Gunakan cahaya alami.",
+    "COLOR_CAST": "Warna pencahayaan terlalu dominan. Gunakan pencahayaan alami yang netral.",
+    # Sharpness & resolution
+    "severe_blur": "Foto terlalu buram. Tahan kamera dengan stabil dan pastikan fokus pada wajah.",
+    "blurry": "Foto kurang tajam/buram. Tahan kamera dengan stabil dan pastikan fokus pada wajah.",
+    "BLURRY_IMAGE": "Foto terlalu buram. Tahan kamera dengan stabil dan pastikan fokus pada wajah.",
     "low_resolution_fail": "Resolusi foto terlalu rendah. Gunakan foto yang lebih tajam.",
-    "blur_fail": "Foto terlalu buram. Tahan kamera dengan stabil dan pastikan fokus pada wajah.",
-    "too_dark_fail": "Foto terlalu gelap. Pindah ke area dengan pencahayaan lebih terang dan merata.",
-    "too_bright_fail": "Foto terlalu terang (overexposed). Hindari cahaya langsung yang menyilaukan wajah.",
-    "dark_clip_fail": "Area wajah terlalu gelap/tertutup bayangan berat.",
-    "bright_clip_fail": "Area wajah terlalu terang sehingga warna kulit tidak terbaca.",
-    "face_too_small_fail": "Wajah terlalu kecil di dalam foto. Dekatkan kamera ke wajah.",
-    "black_border_fail": "Foto memiliki bingkai hitam berlebihan.",
-    "watermark_on_face_fail": "Terdapat teks atau watermark menutupi area wajah.",
-    "watermark_heavy_fail": "Terdapat watermark berat pada gambar.",
+    "low_resolution": "Resolusi foto agak rendah; hasil analisis mungkin kurang optimal.",
+    # Artifacts & file errors
+    "severe_black_border": "Foto memiliki bingkai hitam berlebihan.",
+    "black_border": "Terdapat sedikit bingkai hitam pada tepi gambar.",
+    "severe_watermark_artifact": "Terdapat teks atau watermark berat pada gambar.",
+    "watermark_near_face": "Terdapat teks atau watermark yang menutupi area wajah.",
+    "watermark_or_text_artifact": "Terdeteksi teks atau watermark pada sudut gambar.",
     "corrupt_or_unreadable": "File gambar rusak atau tidak dapat dibaca.",
-    # Review warnings (non-blocking)
-    "low_resolution": "Resolusi foto agak rendah; hasil mungkin kurang stabil.",
-    "blur_review": "Foto sedikit buram; disarankan mengambil foto lebih tajam.",
-    "too_dark_review": "Pencahayaan agak gelap.",
-    "too_bright_review": "Pencahayaan agak terang.",
-    "dark_clip_review": "Sebagian area wajah cukup gelap.",
-    "bright_clip_review": "Sebagian area wajah cukup terang.",
-    "face_too_small_review": "Ukuran wajah agak kecil pada frame.",
-    "low_face_confidence_review": "Keyakinan deteksi wajah sedang.",
-    "extreme_tight_crop": "Crop wajah terlalu ketat.",
-    "black_border_review": "Terdapat sedikit bingkai hitam pada tepi gambar.",
-    "watermark_review": "Terdeteksi potensi teks/watermark pada sudut gambar.",
-    "residual_roll_review": "Posisi kepala sedikit miring.",
+    "skin_roi_invalid": "Area kulit wajah yang terlihat belum mencukupi untuk analisis warna kulit. Pastikan pencahayaan merata dan area wajah terlihat jelas.",
 }
+
+# REVIEW flags that compromise Skin Tone / Personal Color reliability and MUST block inference
+BLOCKING_REVIEW_REASONS: frozenset[str] = frozenset(
+    {
+        "underexposed",
+        "overexposed",
+        "uneven_lighting",
+        "extreme_shadow",
+        "color_cast",
+        "blurry",
+        "face_partially_clipped",
+        "extreme_tight_crop",
+        "low_face_confidence",
+        "watermark_near_face",
+    }
+)
+
+
+def _translate_reason(reason_code: str) -> str:
+    """Translate internal quality flag to user-friendly Indonesian message (never raw technical codes)."""
+    return REASON_MESSAGES_ID.get(
+        reason_code,
+        "Kualitas foto belum memenuhi standar analisis. Pastikan wajah terlihat lengkap dengan pencahayaan merata.",
+    )
 
 
 def _decode_bytes_to_bgr(image_bytes: bytes) -> tuple[np.ndarray | None, bool, str]:
@@ -283,21 +326,46 @@ class BYOUMVPInferenceEngine:
             }
             orient_info = orient_res.to_dict()
 
-            # 2. Quality Gate (Stage 2)
+            # 2. Quality Gate (Stage 2 enhanced: completeness, lighting, shadow, color cast, blur)
             q_rep = self.quality_checker.evaluate(orient_res, is_pre_cropped_dataset=False)
-            fail_msgs = [REASON_MESSAGES_ID.get(r, r) for r in q_rep.fail_reasons]
-            warn_msgs = [REASON_MESSAGES_ID.get(r, r) for r in q_rep.review_reasons]
+            blocking_reviews = [r for r in q_rep.review_reasons if r in BLOCKING_REVIEW_REASONS]
+            is_blocking_review = q_rep.quality_status == "REVIEW" and (
+                len(blocking_reviews) > 0 or len(q_rep.review_reasons) >= 2
+            )
+
+            fail_msgs = [_translate_reason(r) for r in q_rep.fail_reasons]
+            blocking_review_msgs = [_translate_reason(r) for r in (blocking_reviews or q_rep.review_reasons)]
+            warn_msgs = [_translate_reason(r) for r in q_rep.review_reasons]
+
+            effective_reasons = (
+                q_rep.fail_reasons
+                if q_rep.quality_status == "FAIL"
+                else (blocking_reviews if is_blocking_review else q_rep.review_reasons)
+            )
+            effective_msgs = (
+                fail_msgs
+                if q_rep.quality_status == "FAIL"
+                else (blocking_review_msgs if is_blocking_review else warn_msgs)
+            )
+
             quality_info = {
                 "status": q_rep.quality_status.lower(),
-                "reasons": q_rep.fail_reasons if q_rep.quality_status == "FAIL" else q_rep.review_reasons,
-                "reason_messages": fail_msgs if q_rep.quality_status == "FAIL" else warn_msgs,
+                "reasons": effective_reasons,
+                "reason_messages": effective_msgs,
                 "warnings": warn_msgs,
                 "blur_score": round(float(q_rep.blur_score), 2),
                 "brightness": round(float(q_rep.brightness), 2),
                 "face_area_ratio": round(float(q_rep.face_area_ratio), 4),
+                "left_right_luma_diff": round(float(q_rep.left_right_luma_diff), 2),
+                "shadow_side_ratio": round(float(q_rep.shadow_side_ratio), 4),
+                "color_cast_a": round(float(q_rep.color_cast_a), 2),
+                "color_cast_b": round(float(q_rep.color_cast_b), 2),
+                "face_complete": bool(q_rep.face_complete),
+                "face_clipped_ratio": round(float(q_rep.face_clipped_ratio), 4),
+                "missing_face_parts": list(q_rep.missing_face_parts),
             }
 
-            # Explicit stop conditions (NO fallback, NO fabricated predictions)
+            # Explicit stop conditions BEFORE calling ANY classification model
             if det.face_count == 0:
                 return self._reject_response(
                     status="no_face",
@@ -322,8 +390,12 @@ class BYOUMVPInferenceEngine:
                     orientation_info=orient_info,
                     quality_info=quality_info,
                 )
-            if q_rep.quality_status == "FAIL":
-                primary_msg = fail_msgs[0] if fail_msgs else "Kualitas foto tidak memenuhi syarat analisis."
+            if q_rep.quality_status == "FAIL" or is_blocking_review:
+                primary_msg = (
+                    effective_msgs[0]
+                    if effective_msgs
+                    else "Kualitas foto belum memenuhi syarat analisis."
+                )
                 return self._reject_response(
                     status="quality_failed",
                     message=primary_msg,
@@ -332,17 +404,28 @@ class BYOUMVPInferenceEngine:
                     quality_info=quality_info,
                 )
 
-            # 3. Skin ROI Extraction -> 27 Features -> Stage 3A Skin Tone Inference
+            # 3. Pre-inference Extraction Gate: Skin ROI & Face Crop MUST BOTH succeed before calling models
             roi_res = self.skin_roi_extractor.extract(orient_res, build_tile=False)
             if not roi_res.is_usable:
                 return self._reject_response(
                     status="skin_roi_invalid",
-                    message="Area kulit wajah tidak cukup terlihat untuk analisis warna kulit. Pastikan pencahayaan merata dan wajah tidak tertutup.",
+                    message=REASON_MESSAGES_ID["skin_roi_invalid"],
                     face_info=face_info,
                     orientation_info=orient_info,
                     quality_info=quality_info,
                 )
 
+            crop_res = self.face_cropper.extract(orient_res)
+            if not crop_res.success or crop_res.crop_bgr is None:
+                return self._reject_response(
+                    status="face_crop_failed",
+                    message="Area wajah tidak dapat diproses untuk analisis warna personal. Silakan ambil foto ulang.",
+                    face_info=face_info,
+                    orientation_info=orient_info,
+                    quality_info=quality_info,
+                )
+
+            # 4. Stage 3A Skin Tone Inference (27 features)
             roi_flat = roi_res.flat_feature_dict()
             x_st = _build_skintone_feature_vector(roi_flat, self.skintone_feature_columns)
             st_probs_raw = self.skintone_estimator.predict_proba(x_st)[0]
@@ -355,17 +438,7 @@ class BYOUMVPInferenceEngine:
             st_label = max(st_prob_map, key=st_prob_map.get)
             st_conf = st_prob_map[st_label]
 
-            # 4. Contextual Face Crop (256x256) -> Stage 3B Personal Color Inference
-            crop_res = self.face_cropper.extract(orient_res)
-            if not crop_res.success or crop_res.crop_bgr is None:
-                return self._reject_response(
-                    status="face_crop_failed",
-                    message=f"Gagal memotong area wajah ({crop_res.crop_status}).",
-                    face_info=face_info,
-                    orientation_info=orient_info,
-                    quality_info=quality_info,
-                )
-
+            # 5. Stage 3B Personal Color Inference (256x256 contextual crop)
             crop_rgb = cv2.cvtColor(crop_res.crop_bgr, cv2.COLOR_BGR2RGB)
             crop_pil = Image.fromarray(crop_rgb, mode="RGB")
             x_pc = self.pc_transform(crop_pil).unsqueeze(0)
