@@ -318,23 +318,38 @@ class QualityChecker:
             roi_gray = gray
 
         brightness = float(roi_gray.mean())
+        p10_luma = float(np.percentile(roi_gray, 10.0))
         p95_luma = float(np.percentile(roi_gray, 95.0))
+        dynamic_range = p95_luma - p10_luma
         dark_clip = float(np.mean(roi_gray < self.config.dark_clip_pixel_value))
         bright_clip = float(np.mean(roi_gray > self.config.bright_clip_pixel_value))
 
         fail_flags: list[str] = []
         review_flags: list[str] = []
 
-        # 1. Underexposure
+        # 1. Skin-tone-fair Underexposure detection:
+        # Separates low skin reflectance (Deep skin MST 8-10) from true underexposure by checking
+        # true sensor black clipping (<12), facial highlight (p95), and facial dynamic range (p95 - p10).
         if (
             brightness < self.config.brightness_dark_fail
             or dark_clip >= self.config.dark_clip_fail_ratio
+            or (
+                brightness < self.config.brightness_low_exposure_fail
+                and (
+                    p95_luma < self.config.face_p95_dark_fail
+                    or dynamic_range < self.config.face_dynamic_range_dark_fail
+                )
+            )
         ):
             fail_flags.append("underexposed_fail")
         elif (
-            brightness < self.config.brightness_dark_review
-            and p95_luma < self.config.brightness_dark_review_p95_max
-        ) or dark_clip >= self.config.dark_clip_review_ratio:
+            dark_clip >= self.config.dark_clip_review_ratio
+            or (
+                brightness < self.config.brightness_dark_review
+                and p95_luma < self.config.face_p95_dark_review
+                and dynamic_range < self.config.face_dynamic_range_dark_review
+            )
+        ):
             review_flags.append("underexposed")
 
         # 2. Overexposure

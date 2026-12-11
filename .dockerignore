@@ -1,0 +1,26 @@
+# Exclude local virtual environments, secrets, datasets, reports, tests, and VCS files from Docker build
+.git/
+.gitignore
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+
+dataset/
+mst-e_data/
+images/
+reports/
+docs/
+tests/
+scripts/
+
+# Exclude large experimental training checkpoints not needed for cloud runtime
+# (Stage 3A-v2 + Stage 3A fallback .pkl and YuNet .onnx are copied explicitly in Dockerfile)
+models/baseline/personal_color/
+models/experiments/stage3c*/
+models/experiments/stage3d*/
+models/experiments/stage3e*/

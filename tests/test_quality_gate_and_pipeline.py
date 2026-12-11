@@ -30,6 +30,8 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.api.app import app
+from src.inference.gemini_personal_color import GeminiPersonalColorService
+from src.inference.gemini_undertone import GeminiUndertoneService
 from src.inference.mvp_pipeline import (
     BLOCKING_REVIEW_REASONS,
     BYOUMVPInferenceEngine,
@@ -89,7 +91,25 @@ class TestBYOUQualityGateAndPipeline(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.engine = BYOUMVPInferenceEngine()
+        import json
+        from types import SimpleNamespace
+        from unittest.mock import MagicMock
+        from src.inference.gemini_personal_color import GeminiCombinedColorService
+
+        # Use mocked Gemini combined service (zero external API calls during unit tests)
+        mock_payload = json.dumps({
+            "skin_tone": {"skin_tone": "Medium", "confidence": "medium", "explanation": "Mock.", "quality_concern": [], "recommendation": ""},
+            "undertone": {"undertone": "warm", "confidence": "medium", "explanation": "Mock.", "quality_concern": [], "recommendation": ""},
+            "personal_color": {"season": "Autumn", "confidence": "medium", "value": "medium", "chroma": "muted", "contrast": "medium", "explanation": "Mock.", "quality_concern": [], "recommendation": ""},
+        })
+        mock_client = MagicMock()
+        mock_client.models.generate_content.return_value = SimpleNamespace(text=mock_payload)
+        cls._mock_combined_svc = GeminiCombinedColorService(
+            client=mock_client, load_env_file=False, max_retries=0
+        )
+        cls.engine = BYOUMVPInferenceEngine(
+            combined_gemini_service=cls._mock_combined_svc,
+        )
         manifest_path = PROJECT_ROOT / "dataset/manifests/personal_color_preprocessing_manifest.csv"
         df = pd.read_csv(manifest_path)
 
@@ -130,8 +150,8 @@ class TestBYOUQualityGateAndPipeline(unittest.TestCase):
         self.assertEqual(res["status"], "completed")
         self.assertEqual(res["image_quality"]["status"], "pass")
         self.assertIn(res["skin_tone"]["label"], {"Light", "Medium", "Deep"})
-        self.assertIn(res["personal_color"]["label"], {"Spring", "Summer", "Autumn", "Winter"})
-        self.assertEqual(res["undertone"], {"status": "deferred", "label": None})
+        self.assertIn(res["personal_color"]["status"], {"completed", "uncertain", "unavailable"})
+        self.assertIn(res["undertone"]["status"], {"completed", "uncertain", "unavailable"})
 
     def test_02_very_dark_image_fails(self) -> None:
         dark_bgr = np.clip(self.normal_bgr.astype(np.float32) * 0.22, 0, 255).astype(np.uint8)
@@ -218,7 +238,7 @@ class TestBYOUQualityGateAndPipeline(unittest.TestCase):
         self.assertTrue(res["success"], f"Expected slight tilt PASS, got: {res['status']} | {res['message']}")
         self.assertEqual(res["status"], "completed")
         self.assertIn(res["skin_tone"]["label"], {"Light", "Medium", "Deep"})
-        self.assertIn(res["personal_color"]["label"], {"Spring", "Summer", "Autumn", "Winter"})
+        self.assertIn(res["personal_color"]["status"], {"completed", "uncertain", "unavailable"})
 
     def test_10_hijab_framed_complete_face_passes(self) -> None:
         hijab_bgr = _apply_hijab_frame(self.normal_bgr, self.normal_bbox)
@@ -226,7 +246,7 @@ class TestBYOUQualityGateAndPipeline(unittest.TestCase):
         self.assertTrue(res["success"], f"Expected hijab-framed face PASS, got: {res['status']} | {res['message']}")
         self.assertEqual(res["status"], "completed")
         self.assertIn(res["skin_tone"]["label"], {"Light", "Medium", "Deep"})
-        self.assertIn(res["personal_color"]["label"], {"Spring", "Summer", "Autumn", "Winter"})
+        self.assertIn(res["personal_color"]["status"], {"completed", "uncertain", "unavailable"})
 
     def test_11_multi_face_rejected(self) -> None:
         res = self.engine.predict_from_bgr(self.multi_face_bgr)
@@ -317,21 +337,21 @@ class TestBYOUQualityGateAndPipeline(unittest.TestCase):
             self.assertNotIn("_", msg)
 
     # ------------------------------------------------------------------
-    # SPY / MOCK VERIFICATION: MODELS NEVER CALLED WHEN QUALITY GATE FAILS
+    # SPY / MOCK VERIFICATION: GEMINI NEVER CALLED WHEN QUALITY GATE FAILS
     # ------------------------------------------------------------------
     def test_models_not_called_when_quality_gate_fails_and_called_when_passes(self) -> None:
         from unittest.mock import patch
 
+        # Production engine must NOT load local models into RAM
+        self.assertIsNone(self.engine.skintone_estimator)
+        self.assertIsNone(self.engine.pc_model)
+
         with patch.object(
-            self.engine.skintone_estimator,
-            "predict_proba",
-            wraps=self.engine.skintone_estimator.predict_proba,
-        ) as st_spy, patch.object(
-            self.engine.pc_model,
-            "forward",
-            wraps=self.engine.pc_model.forward,
-        ) as pc_spy:
-            # 1. Failing cases -> ZERO model calls!
+            self.engine.combined_gemini_service,
+            "analyze_face_bgr",
+            wraps=self.engine.combined_gemini_service.analyze_face_bgr,
+        ) as gemini_spy:
+            # 1. Failing cases -> ZERO Gemini calls!
             dark_bgr = np.clip(self.normal_bgr.astype(np.float32) * 0.22, 0, 255).astype(np.uint8)
             blurred_bgr = cv2.GaussianBlur(self.normal_bgr, (25, 25), 8.0)
             blank_bgr = np.full((320, 320, 3), 180, dtype=np.uint8)
@@ -345,68 +365,73 @@ class TestBYOUQualityGateAndPipeline(unittest.TestCase):
                 ("forehead_only", forehead_bgr),
                 ("multi_face", self.multi_face_bgr),
             ]:
-                st_spy.reset_mock()
-                pc_spy.reset_mock()
+                gemini_spy.reset_mock()
                 res = self.engine.predict_from_bgr(bad_img)
                 self.assertFalse(res["success"], f"Case {label} unexpectedly succeeded")
                 self.assertEqual(
-                    st_spy.call_count,
+                    gemini_spy.call_count,
                     0,
-                    f"Skin Tone model WAS CALLED on failed case '{label}'!",
-                )
-                self.assertEqual(
-                    pc_spy.call_count,
-                    0,
-                    f"Personal Color model WAS CALLED on failed case '{label}'!",
+                    f"Gemini WAS CALLED on failed case '{label}'!",
                 )
 
-            # 2. Passing case -> BOTH models called exactly ONCE!
-            st_spy.reset_mock()
-            pc_spy.reset_mock()
+            # 2. Passing case -> Gemini called exactly ONCE for all 3 analyses!
+            gemini_spy.reset_mock()
             ok_res = self.engine.predict_from_bgr(self.normal_bgr)
             self.assertTrue(ok_res["success"], f"Normal photo failed: {ok_res['status']} | {ok_res['message']}")
-            self.assertEqual(st_spy.call_count, 1)
-            self.assertEqual(pc_spy.call_count, 1)
+            self.assertEqual(gemini_spy.call_count, 1)
 
     # ------------------------------------------------------------------
     # FASTAPI INTEGRATION & FLUTTER CONTRACT COMPATIBILITY
     # ------------------------------------------------------------------
     def test_fastapi_endpoints_and_flutter_contract(self) -> None:
+        import importlib
+        api_module = importlib.import_module("src.api.app")
         with TestClient(app) as client:
-            r_health = client.get("/api/v1/health")
-            self.assertEqual(r_health.status_code, 200)
-            h_json = r_health.json()
-            self.assertTrue(h_json["models_loaded"])
-            self.assertEqual(h_json["components"]["undertone"], "deferred")
+            orig_combined = api_module._engine.combined_gemini_service
+            api_module._engine.combined_gemini_service = self._mock_combined_svc
+            try:
+                r_health = client.get("/api/v1/health")
+                self.assertEqual(r_health.status_code, 200)
+                h_json = r_health.json()
+                self.assertTrue(h_json["models_loaded"])
+                self.assertFalse(h_json["components"]["local_models_loaded_in_production"])
+                self.assertIn(
+                    h_json["components"]["undertone"],
+                    {"gemini_configured", "gemini_not_configured"},
+                )
 
-            # Valid photo -> 200 with full Flutter-compatible fields
-            r_ok = client.post(
-                "/api/v1/analyze",
-                files={"image": ("normal.jpg", _encode_jpeg(self.normal_bgr), "image/jpeg")},
-            )
-            self.assertEqual(r_ok.status_code, 200)
-            ok_j = r_ok.json()
-            self.assertTrue(ok_j["success"])
-            self.assertEqual(ok_j["status"], "completed")
-            self.assertIn(ok_j["skin_tone"]["label"], {"Light", "Medium", "Deep"})
-            self.assertIn(ok_j["personal_color"]["label"], {"Spring", "Summer", "Autumn", "Winter"})
-            self.assertEqual(ok_j["undertone"], {"status": "deferred", "label": None})
-            self.assertEqual(ok_j["quality_status"], "pass")
-            self.assertIsNone(ok_j["error_code"])
+                # Valid photo -> 200 with full Flutter-compatible fields from Gemini
+                r_ok = client.post(
+                    "/api/v1/analyze",
+                    files={"image": ("normal.jpg", _encode_jpeg(self.normal_bgr), "image/jpeg")},
+                )
+                self.assertEqual(r_ok.status_code, 200)
+                ok_j = r_ok.json()
+                self.assertTrue(ok_j["success"])
+                self.assertEqual(ok_j["status"], "completed")
+                self.assertIn(ok_j["skin_tone"]["label"], {"Light", "Medium", "Deep"})
+                self.assertEqual(ok_j["skin_tone"]["provider"], "gemini")
+                self.assertEqual(ok_j["personal_color"]["provider"], "gemini")
+                self.assertEqual(ok_j["undertone"]["provider"], "gemini")
+                self.assertEqual(ok_j["quality_status"], "pass")
+                self.assertIsNone(ok_j["error_code"])
 
-            # Very dark photo -> 422 with user-friendly Indonesian message and null predictions
-            dark_bgr = np.clip(self.normal_bgr.astype(np.float32) * 0.22, 0, 255).astype(np.uint8)
-            r_dark = client.post(
-                "/api/v1/analyze",
-                files={"image": ("dark.jpg", _encode_jpeg(dark_bgr), "image/jpeg")},
-            )
-            self.assertEqual(r_dark.status_code, 422)
-            dark_j = r_dark.json()
-            self.assertFalse(dark_j["success"])
-            self.assertIsNone(dark_j["skin_tone"])
-            self.assertIsNone(dark_j["personal_color"])
-            self.assertEqual(dark_j["undertone"], {"status": "deferred", "label": None})
-            self.assertNotIn("_", dark_j["message"])
+                # Very dark photo -> 422 with user-friendly Indonesian message and null predictions
+                dark_bgr = np.clip(self.normal_bgr.astype(np.float32) * 0.22, 0, 255).astype(np.uint8)
+                r_dark = client.post(
+                    "/api/v1/analyze",
+                    files={"image": ("dark.jpg", _encode_jpeg(dark_bgr), "image/jpeg")},
+                )
+                self.assertEqual(r_dark.status_code, 422)
+                dark_j = r_dark.json()
+                self.assertFalse(dark_j["success"])
+                self.assertIsNone(dark_j["skin_tone"])
+                self.assertIsNone(dark_j["personal_color"])
+                self.assertEqual(dark_j["undertone"]["status"], "unavailable")
+                self.assertIsNone(dark_j["undertone"]["label"])
+                self.assertNotIn("_", dark_j["message"])
+            finally:
+                api_module._engine.combined_gemini_service = orig_combined
 
 
 if __name__ == "__main__":

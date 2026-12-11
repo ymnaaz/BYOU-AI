@@ -1,17 +1,22 @@
-"""Single Image MVP Inference Engine (`src/inference/mvp_pipeline.py`).
+"""Single Image Inference Engine (`src/inference/mvp_pipeline.py`).
 
-Connects Stage 2 preprocessing modules (unmodified) with official checkpoints:
+Connects Stage 2 local computer-vision preprocessing with Google Gemini Vision API:
 - Face Detection & Orientation: Stage 2 YuNet (`FaceDetector`, `OrientationCanonicalizer`)
 - Quality Gate: Stage 2 (`QualityChecker`)
 - Face Crop (256x256 contextual): Stage 2 (`FaceCropper`)
-- Skin ROI (4-zone): Stage 2 (`SkinROIExtractor`)
-- Skin Tone (Stage 3A official): `models/baseline/skintone/skintone_hist_gradient_boosting_baseline.pkl`
-- Personal Color (Stage 3B official): `models/baseline/personal_color/personal_color_mobilenet_baseline.pth`
-- Undertone: STRICTLY DEFERRED (`{"status": "deferred", "label": None}`).
+- Skin ROI (4-zone): Stage 2 (`SkinROIExtractor`, used for Quality Gate & visual hex swatch)
+- Skin Tone (`Light | Medium | Deep | Uncertain`): Google Gemini Vision API
+- Undertone (`warm | cool | neutral | uncertain`): Google Gemini Vision API
+- Personal Color (`Spring | Summer | Autumn | Winter | Uncertain`): Google Gemini Vision API
+
+Archived local experimental checkpoints (preserved on disk, NOT loaded or called in production):
+- Skin Tone Stage 3A baseline: `models/baseline/skintone/skintone_hist_gradient_boosting_baseline.pkl`
+- Skin Tone Stage 3A-v2: `models/experiments/stage3a_v2/skintone_stage3a_v2_candidate.pkl`
+- Personal Color Stage 3B CNN: `models/baseline/personal_color/personal_color_mobilenet_baseline.pth`
 
 Governance guarantees:
-- Zero fallback / dummy predictions when face detection, quality gate, or inference fails.
-- Model status tagged as `EXPERIMENTAL MVP — PENDING FINAL VALIDATION`.
+- Zero fallback / dummy predictions when face detection, quality gate, or Gemini fails.
+- Single structured multimodal Gemini request for all 3 analyses with independent validation.
 """
 
 from __future__ import annotations
@@ -25,10 +30,17 @@ from typing import Any
 import cv2
 import joblib
 import numpy as np
-import torch
-import torch.nn as nn
 from PIL import Image, ImageOps
-from torchvision import models, transforms
+
+try:
+    import torch
+    import torch.nn as nn
+    from torchvision import models, transforms
+except ImportError:  # pragma: no cover - lightweight cloud container without PyTorch
+    torch = None
+    nn = None
+    models = None
+    transforms = None
 
 if __package__:
     from ..preprocessing import (
@@ -40,6 +52,11 @@ if __package__:
         SkinROIExtractor,
     )
     from ..project_paths import MODELS_DIR
+    from .gemini_personal_color import (
+        GeminiCombinedColorService,
+        GeminiPersonalColorService,
+    )
+    from .gemini_undertone import GeminiUndertoneService
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
     from src.preprocessing import (
@@ -51,10 +68,20 @@ else:
         SkinROIExtractor,
     )
     from src.project_paths import MODELS_DIR
+    from src.inference.gemini_personal_color import (
+        GeminiCombinedColorService,
+        GeminiPersonalColorService,
+    )
+    from src.inference.gemini_undertone import GeminiUndertoneService
 
-SKINTONE_MODEL_PATH = (
+SKINTONE_STAGE3A_FALLBACK_PATH = (
     MODELS_DIR / "baseline" / "skintone" / "skintone_hist_gradient_boosting_baseline.pkl"
 )
+SKINTONE_STAGE3A_V2_PATH = (
+    MODELS_DIR / "experiments" / "stage3a_v2" / "skintone_stage3a_v2_candidate.pkl"
+)
+# Active primary Skin Tone model for application testing (Stage 3A preserved as rollback fallback)
+SKINTONE_MODEL_PATH = SKINTONE_STAGE3A_V2_PATH
 PERSONAL_COLOR_MODEL_PATH = (
     MODELS_DIR / "baseline" / "personal_color" / "personal_color_mobilenet_baseline.pth"
 )
@@ -217,9 +244,27 @@ class BYOUMVPInferenceEngine:
         self,
         skintone_model_path: Path = SKINTONE_MODEL_PATH,
         personal_color_model_path: Path = PERSONAL_COLOR_MODEL_PATH,
+        undertone_service: GeminiUndertoneService | None = None,
+        personal_color_service: GeminiPersonalColorService | None = None,
+        combined_gemini_service: GeminiCombinedColorService | None = None,
     ) -> None:
         self.skintone_model_path = Path(skintone_model_path)
         self.personal_color_model_path = Path(personal_color_model_path)
+        self._explicit_separate_gemini = (
+            undertone_service is not None or personal_color_service is not None
+        )
+        self.undertone_service = undertone_service or GeminiUndertoneService()
+        self.personal_color_service = (
+            personal_color_service or GeminiPersonalColorService()
+        )
+        self._default_ut_service = self.undertone_service
+        self._default_pc_service = self.personal_color_service
+        self.combined_gemini_service = (
+            combined_gemini_service
+            if combined_gemini_service is not None
+            else (None if self._explicit_separate_gemini else GeminiCombinedColorService())
+        )
+        self.use_combined_gemini_request: bool = self.combined_gemini_service is not None
 
         # Stage 2 preprocessing modules (unmodified)
         cfg = DEFAULT_PREPROCESSING_CONFIG
@@ -229,37 +274,22 @@ class BYOUMVPInferenceEngine:
         self.face_cropper = FaceCropper(cfg.face_crop)
         self.skin_roi_extractor = SkinROIExtractor(cfg.skin_roi)
 
-        # Load official Stage 3A Skin Tone checkpoint
-        if not self.skintone_model_path.is_file():
-            raise FileNotFoundError(f"Official Stage 3A checkpoint not found: {self.skintone_model_path}")
-        st_bundle = joblib.load(self.skintone_model_path)
-        self.skintone_estimator = st_bundle["estimator"]
-        self.skintone_classes: list[str] = list(st_bundle["classes"])
-        self.skintone_feature_columns: list[str] = list(st_bundle["feature_columns"])
-        self.skintone_experiment_id: str = str(st_bundle.get("experiment_id", "stage3a_hgb"))
+        # Local experimental models are preserved on disk as archives and NOT loaded into RAM
+        # or executed in production inference (all 3 analyses now use Google Gemini Vision API).
+        self.skintone_estimator = None
+        self.skintone_classes: list[str] = ["Light", "Medium", "Deep", "Uncertain"]
+        self.skintone_feature_columns: list[str] = []
+        self.skintone_experiment_id: str = f"gemini:{self.personal_color_service.model_name}"
 
-        # Load official Stage 3B Personal Color checkpoint
-        if not self.personal_color_model_path.is_file():
-            raise FileNotFoundError(f"Official Stage 3B checkpoint not found: {self.personal_color_model_path}")
-        pc_bundle = torch.load(self.personal_color_model_path, map_location="cpu", weights_only=False)
-        self.pc_classes: list[str] = list(pc_bundle["classes"])
-        self.pc_image_size: int = int(pc_bundle["image_size"])
-        self.pc_norm: dict[str, list[float]] = pc_bundle["normalization"]
-        self.pc_experiment_id: str = str(pc_bundle.get("experiment_id", "stage3b_mobilenet_v3_small"))
-
-        net = models.mobilenet_v3_small(weights=None)
-        net.classifier[3] = nn.Linear(net.classifier[3].in_features, len(self.pc_classes))
-        net.load_state_dict(pc_bundle["state_dict"], strict=True)
-        net.eval()
-        self.pc_model: nn.Module = net
-
-        self.pc_transform = transforms.Compose(
-            [
-                transforms.Resize((self.pc_image_size, self.pc_image_size)),
-                transforms.ToTensor(),
-                transforms.Normalize(mean=self.pc_norm["mean"], std=self.pc_norm["std"]),
-            ]
-        )
+        self.pc_classes: list[str] = ["Spring", "Summer", "Autumn", "Winter", "Uncertain"]
+        self.pc_image_size: int = 256
+        self.pc_norm: dict[str, list[float]] = {
+            "mean": [0.485, 0.456, 0.406],
+            "std": [0.229, 0.224, 0.225],
+        }
+        self.pc_experiment_id: str = f"gemini:{self.personal_color_service.model_name}"
+        self.pc_model = None
+        self.pc_transform = None
 
     def _reject_response(
         self,
@@ -280,7 +310,12 @@ class BYOUMVPInferenceEngine:
             "quality_warning": [],
             "skin_tone": None,
             "personal_color": None,
-            "undertone": {"status": "deferred", "label": None},
+            "undertone": {
+                "status": "unavailable",
+                "label": None,
+                "confidence": None,
+                "explanation": None,
+            },
         }
 
     def predict_from_bytes(self, image_bytes: bytes) -> dict[str, Any]:
@@ -425,37 +460,156 @@ class BYOUMVPInferenceEngine:
                     quality_info=quality_info,
                 )
 
-            # 4. Stage 3A Skin Tone Inference (27 features)
-            roi_flat = roi_res.flat_feature_dict()
-            x_st = _build_skintone_feature_vector(roi_flat, self.skintone_feature_columns)
-            st_probs_raw = self.skintone_estimator.predict_proba(x_st)[0]
-            est_classes = [str(c) for c in self.skintone_estimator.classes_]
-            st_prob_map = {
-                cls_name: round(float(st_probs_raw[est_classes.index(cls_name)]), 4)
-                for cls_name in self.skintone_classes
-                if cls_name in est_classes
+            # 4, 5 & 6. Skin Tone + Undertone + Personal Color via Google Gemini Vision API
+            # Production uses 1 combined structured multimodal request with independent validation
+            # and limited exponential-backoff retry. Local models are NOT called in production.
+            should_use_combined = (
+                self.use_combined_gemini_request
+                and self.combined_gemini_service is not None
+                and self.undertone_service is self._default_ut_service
+                and self.personal_color_service is self._default_pc_service
+            )
+            if should_use_combined:
+                try:
+                    st_res, undertone_res, pc_res = (
+                        self.combined_gemini_service.analyze_face_bgr(crop_res.crop_bgr)
+                    )
+                except Exception:
+                    model_name = self.combined_gemini_service.model_name
+                    st_res = {
+                        "status": "unavailable",
+                        "label": None,
+                        "confidence": None,
+                        "confidence_level": None,
+                        "probabilities": None,
+                        "explanation": "Analisis Skin Tone sementara tidak tersedia.",
+                        "quality_concern": [],
+                        "recommendation": "",
+                        "provider": "gemini",
+                        "model": model_name,
+                        "model_id": f"gemini:{model_name}",
+                        "error_code": "unexpected_error",
+                        "latency_ms": None,
+                    }
+                    undertone_res = {
+                        "status": "unavailable",
+                        "label": None,
+                        "confidence": None,
+                        "explanation": "Analisis Undertone sementara tidak tersedia.",
+                        "quality_concern": [],
+                        "recommendation": "",
+                        "provider": "gemini",
+                        "model": model_name,
+                        "error_code": "unexpected_error",
+                        "latency_ms": None,
+                    }
+                    pc_res = {
+                        "status": "unavailable",
+                        "label": None,
+                        "confidence": None,
+                        "confidence_level": None,
+                        "probabilities": None,
+                        "attributes": None,
+                        "explanation": "Analisis Personal Color sementara tidak tersedia.",
+                        "quality_concern": [],
+                        "recommendation": "",
+                        "provider": "gemini",
+                        "model": model_name,
+                        "model_id": f"gemini:{model_name}",
+                        "error_code": "unexpected_error",
+                        "latency_ms": None,
+                    }
+            else:
+                model_name = self.personal_color_service.model_name
+                st_res = {
+                    "status": "unavailable",
+                    "label": None,
+                    "confidence": None,
+                    "confidence_level": None,
+                    "probabilities": None,
+                    "explanation": "Analisis Skin Tone menggunakan layanan Gemini gabungan.",
+                    "quality_concern": [],
+                    "recommendation": "",
+                    "provider": "gemini",
+                    "model": model_name,
+                    "model_id": f"gemini:{model_name}",
+                    "error_code": "service_not_configured",
+                    "latency_ms": None,
+                }
+                try:
+                    undertone_res = self.undertone_service.analyze_face_bgr(crop_res.crop_bgr)
+                except Exception:
+                    undertone_res = {
+                        "status": "unavailable",
+                        "label": None,
+                        "confidence": None,
+                        "explanation": "Analisis Undertone sementara tidak tersedia.",
+                        "quality_concern": [],
+                        "recommendation": "",
+                        "provider": "gemini",
+                        "model": self.undertone_service.model_name,
+                        "error_code": "unexpected_error",
+                        "latency_ms": None,
+                    }
+
+                try:
+                    pc_res = self.personal_color_service.analyze_face_bgr(crop_res.crop_bgr)
+                except Exception:
+                    pc_res = {
+                        "status": "unavailable",
+                        "label": None,
+                        "confidence": None,
+                        "confidence_level": None,
+                        "probabilities": None,
+                        "attributes": None,
+                        "explanation": "Analisis Personal Color sementara tidak tersedia.",
+                        "quality_concern": [],
+                        "recommendation": "",
+                        "provider": "gemini",
+                        "model": self.personal_color_service.model_name,
+                        "model_id": f"gemini:{self.personal_color_service.model_name}",
+                        "error_code": "unexpected_error",
+                        "latency_ms": None,
+                    }
+
+            # Attach visual Skin ROI swatch metadata (hex/roi_status/valid_zones) for Flutter UI
+            # without altering the Gemini-produced Skin Tone classification label.
+            st_res = {
+                **st_res,
+                "hex": roi_res.hex_str,
+                "roi_status": roi_res.skin_roi_status,
+                "valid_zones": int(roi_res.valid_zone_count),
             }
-            st_label = max(st_prob_map, key=st_prob_map.get)
-            st_conf = st_prob_map[st_label]
 
-            # 5. Stage 3B Personal Color Inference (256x256 contextual crop)
-            crop_rgb = cv2.cvtColor(crop_res.crop_bgr, cv2.COLOR_BGR2RGB)
-            crop_pil = Image.fromarray(crop_rgb, mode="RGB")
-            x_pc = self.pc_transform(crop_pil).unsqueeze(0)
-            with torch.no_grad():
-                logits = self.pc_model(x_pc)
-                pc_probs = torch.softmax(logits, dim=1)[0].cpu().numpy()
-
-            if not np.isfinite(pc_probs).all():
-                raise RuntimeError("Personal Color model returned non-finite probabilities.")
-
-            pc_prob_map = {
-                self.pc_classes[i]: round(float(pc_probs[i]), 4)
-                for i in range(len(self.pc_classes))
-            }
-            pc_idx = int(np.argmax(pc_probs))
-            pc_label = self.pc_classes[pc_idx]
-            pc_conf = round(float(pc_probs[pc_idx]), 4)
+            all_unavailable = (
+                st_res.get("status") == "unavailable"
+                and undertone_res.get("status") == "unavailable"
+                and pc_res.get("status") == "unavailable"
+            )
+            if all_unavailable:
+                err_code = (
+                    st_res.get("error_code")
+                    or undertone_res.get("error_code")
+                    or pc_res.get("error_code")
+                    or "gemini_unavailable"
+                )
+                return {
+                    "success": False,
+                    "status": "gemini_unavailable",
+                    "error_code": err_code,
+                    "model_status": MODEL_STATUS_TAG,
+                    "message": (
+                        st_res.get("explanation")
+                        or "Layanan analisis AI (Gemini) sementara tidak tersedia. Silakan coba lagi beberapa saat lagi."
+                    ),
+                    "face_detection": face_info,
+                    "orientation": orient_info,
+                    "image_quality": quality_info,
+                    "quality_warning": warn_msgs,
+                    "skin_tone": st_res,
+                    "personal_color": pc_res,
+                    "undertone": undertone_res,
+                }
 
             return {
                 "success": True,
@@ -466,25 +620,9 @@ class BYOUMVPInferenceEngine:
                 "orientation": orient_info,
                 "image_quality": quality_info,
                 "quality_warning": warn_msgs,
-                "skin_tone": {
-                    "label": st_label,
-                    "confidence": st_conf,
-                    "probabilities": st_prob_map,
-                    "hex": roi_res.hex_str,
-                    "roi_status": roi_res.skin_roi_status,
-                    "valid_zones": int(roi_res.valid_zone_count),
-                    "model_id": self.skintone_experiment_id,
-                },
-                "personal_color": {
-                    "label": pc_label,
-                    "confidence": pc_conf,
-                    "probabilities": pc_prob_map,
-                    "model_id": self.pc_experiment_id,
-                },
-                "undertone": {
-                    "status": "deferred",
-                    "label": None,
-                },
+                "skin_tone": st_res,
+                "personal_color": pc_res,
+                "undertone": undertone_res,
             }
         except Exception as exc:
             return self._reject_response(

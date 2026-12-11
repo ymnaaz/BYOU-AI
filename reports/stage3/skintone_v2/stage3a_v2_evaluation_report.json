@@ -1,0 +1,1144 @@
+{
+  "curation": {
+    "mandiri_total_scanned": 206,
+    "mandiri_included": 73,
+    "mandiri_included_by_class": {
+      "Deep": 49,
+      "Medium": 23,
+      "Light": 1
+    },
+    "mandiri_excluded": 133,
+    "mandiri_excluded_reasons": {
+      "needs_manual_review_quality": 62,
+      "quality_fail": 45,
+      "needs_manual_review_label_borderline_L=48.4": 1,
+      "needs_manual_review_label_borderline_L=42.8": 1,
+      "needs_manual_review_label_borderline_L=39.0": 1,
+      "needs_manual_review_label_borderline_L=36.5": 1,
+      "needs_manual_review_label_borderline_L=43.5": 1,
+      "needs_manual_review_label_borderline_L=49.0": 1,
+      "needs_manual_review_label_borderline_L=42.6": 1,
+      "needs_manual_review_label_borderline_L=54.3": 1,
+      "needs_manual_review_label_borderline_L=46.1": 1,
+      "needs_manual_review_label_borderline_L=51.2": 1,
+      "needs_manual_review_label_borderline_L=39.8": 1,
+      "needs_manual_review_label_borderline_L=43.3": 1,
+      "needs_manual_review_label_borderline_L=40.8": 1,
+      "needs_manual_review_label_borderline_L=39.2": 1,
+      "needs_manual_review_label_borderline_L=36.0": 1,
+      "needs_manual_review_label_borderline_L=37.8": 1,
+      "needs_manual_review_label_borderline_L=45.8": 1,
+      "needs_manual_review_label_borderline_L=36.4": 1,
+      "needs_manual_review_label_borderline_L=67.4": 1,
+      "needs_manual_review_label_borderline_L=61.1": 1,
+      "ai_generated_suspect": 1,
+      "needs_manual_review_label_borderline_L=61.8": 1,
+      "needs_manual_review_label_borderline_L=71.0": 1,
+      "needs_manual_review_label_borderline_L=60.4": 1,
+      "needs_manual_review_label_borderline_L=33.5": 1,
+      "near_duplicate_of": 1
+    },
+    "mandiri_person_group_policy": "person_group_unknown (identities unverified; placed in TRAIN ONLY to guarantee zero leakage to val/test)"
+  },
+  "train_distribution_before": {
+    "Light": 7569,
+    "Medium": 2025,
+    "Deep": 102
+  },
+  "train_distribution_after": {
+    "Light": 7570,
+    "Medium": 2048,
+    "Deep": 151
+  },
+  "stage3a_production_baseline": {
+    "experiment_id": "hist_gradient_boosting__class_weighted",
+    "validation": {
+      "split": "validation",
+      "n_samples": 1972,
+      "accuracy": 0.7399,
+      "balanced_accuracy": 0.6977,
+      "macro_f1": 0.6975,
+      "per_class": {
+        "Light": {
+          "precision": 0.8648,
+          "recall": 0.7935,
+          "f1": 0.8276,
+          "support": 1540,
+          "unique_person_groups": 118
+        },
+        "Medium": {
+          "precision": 0.4093,
+          "recall": 0.5377,
+          "f1": 0.4648,
+          "support": 411,
+          "unique_person_groups": 134
+        },
+        "Deep": {
+          "precision": 0.8421,
+          "recall": 0.7619,
+          "f1": 0.8,
+          "support": 21,
+          "unique_person_groups": 2
+        }
+      },
+      "confusion_matrix_labels": [
+        "Light",
+        "Medium",
+        "Deep"
+      ],
+      "confusion_matrix": [
+        [
+          1222,
+          317,
+          1
+        ],
+        [
+          188,
+          221,
+          2
+        ],
+        [
+          3,
+          2,
+          16
+        ]
+      ],
+      "key_errors": {
+        "Light_to_Medium": 317,
+        "Light_to_Deep": 1,
+        "Medium_to_Light": 188,
+        "Medium_to_Deep": 2,
+        "Deep_to_Light": 3,
+        "Deep_to_Medium": 2
+      },
+      "by_source_subdataset": {
+        "Brazilian Faces": {
+          "n": 358,
+          "accuracy": 0.6117,
+          "macro_f1": 0.4046
+        },
+        "Faces 94": {
+          "n": 460,
+          "accuracy": 0.9283,
+          "macro_f1": 0.6171
+        },
+        "Faces 95": {
+          "n": 184,
+          "accuracy": 0.8478,
+          "macro_f1": 0.4596
+        },
+        "FairFace": {
+          "n": 131,
+          "accuracy": 0.6412,
+          "macro_f1": 0.3251
+        },
+        "LFW": {
+          "n": 839,
+          "accuracy": 0.683,
+          "macro_f1": 0.3479
+        }
+      }
+    },
+    "test": {
+      "split": "test",
+      "n_samples": 1907,
+      "accuracy": 0.7819,
+      "balanced_accuracy": 0.8209,
+      "macro_f1": 0.7037,
+      "per_class": {
+        "Light": {
+          "precision": 0.9146,
+          "recall": 0.8104,
+          "f1": 0.8593,
+          "support": 1519,
+          "unique_person_groups": 99
+        },
+        "Medium": {
+          "precision": 0.4571,
+          "recall": 0.6522,
+          "f1": 0.5375,
+          "support": 368,
+          "unique_person_groups": 123
+        },
+        "Deep": {
+          "precision": 0.5556,
+          "recall": 1.0,
+          "f1": 0.7143,
+          "support": 20,
+          "unique_person_groups": 1
+        }
+      },
+      "confusion_matrix_labels": [
+        "Light",
+        "Medium",
+        "Deep"
+      ],
+      "confusion_matrix": [
+        [
+          1231,
+          285,
+          3
+        ],
+        [
+          115,
+          240,
+          13
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "key_errors": {
+        "Light_to_Medium": 285,
+        "Light_to_Deep": 3,
+        "Medium_to_Light": 115,
+        "Medium_to_Deep": 13,
+        "Deep_to_Light": 0,
+        "Deep_to_Medium": 0
+      },
+      "by_source_subdataset": {
+        "Brazilian Faces": {
+          "n": 362,
+          "accuracy": 0.721,
+          "macro_f1": 0.4756
+        },
+        "Faces 94": {
+          "n": 400,
+          "accuracy": 0.875,
+          "macro_f1": 0.6299
+        },
+        "Faces 95": {
+          "n": 40,
+          "accuracy": 0.925,
+          "macro_f1": 0.3203
+        },
+        "FairFace": {
+          "n": 118,
+          "accuracy": 0.7119,
+          "macro_f1": 0.3606
+        },
+        "LFW": {
+          "n": 987,
+          "accuracy": 0.769,
+          "macro_f1": 0.3941
+        }
+      }
+    }
+  },
+  "stage3a_v2_strategies": {
+    "v2_class_weighted": {
+      "effective_train_size": 9769,
+      "effective_train_class_dist": {
+        "Light": 7570,
+        "Medium": 2048,
+        "Deep": 151
+      },
+      "validation": {
+        "split": "validation",
+        "n_samples": 1972,
+        "accuracy": 0.7601,
+        "balanced_accuracy": 0.6784,
+        "macro_f1": 0.6675,
+        "per_class": {
+          "Light": {
+            "precision": 0.8478,
+            "recall": 0.85,
+            "f1": 0.8489,
+            "support": 1540,
+            "unique_person_groups": 118
+          },
+          "Medium": {
+            "precision": 0.4296,
+            "recall": 0.4234,
+            "f1": 0.4265,
+            "support": 411,
+            "unique_person_groups": 134
+          },
+          "Deep": {
+            "precision": 0.6957,
+            "recall": 0.7619,
+            "f1": 0.7273,
+            "support": 21,
+            "unique_person_groups": 2
+          }
+        },
+        "confusion_matrix_labels": [
+          "Light",
+          "Medium",
+          "Deep"
+        ],
+        "confusion_matrix": [
+          [
+            1309,
+            230,
+            1
+          ],
+          [
+            231,
+            174,
+            6
+          ],
+          [
+            4,
+            1,
+            16
+          ]
+        ],
+        "key_errors": {
+          "Light_to_Medium": 230,
+          "Light_to_Deep": 1,
+          "Medium_to_Light": 231,
+          "Medium_to_Deep": 6,
+          "Deep_to_Light": 4,
+          "Deep_to_Medium": 1
+        },
+        "by_source_subdataset": {
+          "Brazilian Faces": {
+            "n": 358,
+            "accuracy": 0.6955,
+            "macro_f1": 0.449
+          },
+          "Faces 94": {
+            "n": 460,
+            "accuracy": 0.9261,
+            "macro_f1": 0.6164
+          },
+          "Faces 95": {
+            "n": 184,
+            "accuracy": 0.837,
+            "macro_f1": 0.4391
+          },
+          "FairFace": {
+            "n": 131,
+            "accuracy": 0.4885,
+            "macro_f1": 0.2752
+          },
+          "LFW": {
+            "n": 839,
+            "accuracy": 0.7223,
+            "macro_f1": 0.3457
+          }
+        }
+      },
+      "test": {
+        "split": "test",
+        "n_samples": 1907,
+        "accuracy": 0.806,
+        "balanced_accuracy": 0.8021,
+        "macro_f1": 0.6788,
+        "per_class": {
+          "Light": {
+            "precision": 0.8985,
+            "recall": 0.8683,
+            "f1": 0.8832,
+            "support": 1519,
+            "unique_person_groups": 99
+          },
+          "Medium": {
+            "precision": 0.5,
+            "recall": 0.538,
+            "f1": 0.5183,
+            "support": 368,
+            "unique_person_groups": 123
+          },
+          "Deep": {
+            "precision": 0.4651,
+            "recall": 1.0,
+            "f1": 0.6349,
+            "support": 20,
+            "unique_person_groups": 1
+          }
+        },
+        "confusion_matrix_labels": [
+          "Light",
+          "Medium",
+          "Deep"
+        ],
+        "confusion_matrix": [
+          [
+            1319,
+            198,
+            2
+          ],
+          [
+            149,
+            198,
+            21
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "key_errors": {
+          "Light_to_Medium": 198,
+          "Light_to_Deep": 2,
+          "Medium_to_Light": 149,
+          "Medium_to_Deep": 21,
+          "Deep_to_Light": 0,
+          "Deep_to_Medium": 0
+        },
+        "by_source_subdataset": {
+          "Brazilian Faces": {
+            "n": 362,
+            "accuracy": 0.7956,
+            "macro_f1": 0.516
+          },
+          "Faces 94": {
+            "n": 400,
+            "accuracy": 0.8625,
+            "macro_f1": 0.5314
+          },
+          "Faces 95": {
+            "n": 40,
+            "accuracy": 0.925,
+            "macro_f1": 0.3203
+          },
+          "FairFace": {
+            "n": 118,
+            "accuracy": 0.6864,
+            "macro_f1": 0.3685
+          },
+          "LFW": {
+            "n": 987,
+            "accuracy": 0.7964,
+            "macro_f1": 0.3836
+          }
+        }
+      }
+    },
+    "v2_group_capped_undersample_cw": {
+      "effective_train_size": 3838,
+      "effective_train_class_dist": {
+        "Light": 2597,
+        "Medium": 1090,
+        "Deep": 151
+      },
+      "validation": {
+        "split": "validation",
+        "n_samples": 1972,
+        "accuracy": 0.7819,
+        "balanced_accuracy": 0.7099,
+        "macro_f1": 0.6893,
+        "per_class": {
+          "Light": {
+            "precision": 0.8579,
+            "recall": 0.8701,
+            "f1": 0.864,
+            "support": 1540,
+            "unique_person_groups": 118
+          },
+          "Medium": {
+            "precision": 0.4805,
+            "recall": 0.4501,
+            "f1": 0.4648,
+            "support": 411,
+            "unique_person_groups": 134
+          },
+          "Deep": {
+            "precision": 0.68,
+            "recall": 0.8095,
+            "f1": 0.7391,
+            "support": 21,
+            "unique_person_groups": 2
+          }
+        },
+        "confusion_matrix_labels": [
+          "Light",
+          "Medium",
+          "Deep"
+        ],
+        "confusion_matrix": [
+          [
+            1340,
+            199,
+            1
+          ],
+          [
+            219,
+            185,
+            7
+          ],
+          [
+            3,
+            1,
+            17
+          ]
+        ],
+        "key_errors": {
+          "Light_to_Medium": 199,
+          "Light_to_Deep": 1,
+          "Medium_to_Light": 219,
+          "Medium_to_Deep": 7,
+          "Deep_to_Light": 3,
+          "Deep_to_Medium": 1
+        },
+        "by_source_subdataset": {
+          "Brazilian Faces": {
+            "n": 358,
+            "accuracy": 0.6899,
+            "macro_f1": 0.4388
+          },
+          "Faces 94": {
+            "n": 460,
+            "accuracy": 0.9457,
+            "macro_f1": 0.63
+          },
+          "Faces 95": {
+            "n": 184,
+            "accuracy": 0.8641,
+            "macro_f1": 0.4935
+          },
+          "FairFace": {
+            "n": 131,
+            "accuracy": 0.5496,
+            "macro_f1": 0.2819
+          },
+          "LFW": {
+            "n": 839,
+            "accuracy": 0.7497,
+            "macro_f1": 0.3652
+          }
+        }
+      },
+      "test": {
+        "split": "test",
+        "n_samples": 1907,
+        "accuracy": 0.8102,
+        "balanced_accuracy": 0.8046,
+        "macro_f1": 0.67,
+        "per_class": {
+          "Light": {
+            "precision": 0.9008,
+            "recall": 0.8729,
+            "f1": 0.8867,
+            "support": 1519,
+            "unique_person_groups": 99
+          },
+          "Medium": {
+            "precision": 0.5129,
+            "recall": 0.5408,
+            "f1": 0.5265,
+            "support": 368,
+            "unique_person_groups": 123
+          },
+          "Deep": {
+            "precision": 0.4255,
+            "recall": 1.0,
+            "f1": 0.597,
+            "support": 20,
+            "unique_person_groups": 1
+          }
+        },
+        "confusion_matrix_labels": [
+          "Light",
+          "Medium",
+          "Deep"
+        ],
+        "confusion_matrix": [
+          [
+            1326,
+            189,
+            4
+          ],
+          [
+            146,
+            199,
+            23
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "key_errors": {
+          "Light_to_Medium": 189,
+          "Light_to_Deep": 4,
+          "Medium_to_Light": 146,
+          "Medium_to_Deep": 23,
+          "Deep_to_Light": 0,
+          "Deep_to_Medium": 0
+        },
+        "by_source_subdataset": {
+          "Brazilian Faces": {
+            "n": 362,
+            "accuracy": 0.8094,
+            "macro_f1": 0.5204
+          },
+          "Faces 94": {
+            "n": 400,
+            "accuracy": 0.8575,
+            "macro_f1": 0.5236
+          },
+          "Faces 95": {
+            "n": 40,
+            "accuracy": 0.95,
+            "macro_f1": 0.3248
+          },
+          "FairFace": {
+            "n": 118,
+            "accuracy": 0.7203,
+            "macro_f1": 0.3905
+          },
+          "LFW": {
+            "n": 987,
+            "accuracy": 0.7964,
+            "macro_f1": 0.3903
+          }
+        }
+      }
+    },
+    "v2_person_group_class_weighted": {
+      "effective_train_size": 9769,
+      "effective_train_class_dist": {
+        "Light": 7570,
+        "Medium": 2048,
+        "Deep": 151
+      },
+      "validation": {
+        "split": "validation",
+        "n_samples": 1972,
+        "accuracy": 0.7825,
+        "balanced_accuracy": 0.687,
+        "macro_f1": 0.6824,
+        "per_class": {
+          "Light": {
+            "precision": 0.8399,
+            "recall": 0.8961,
+            "f1": 0.8671,
+            "support": 1540,
+            "unique_person_groups": 118
+          },
+          "Medium": {
+            "precision": 0.4771,
+            "recall": 0.3552,
+            "f1": 0.4073,
+            "support": 411,
+            "unique_person_groups": 134
+          },
+          "Deep": {
+            "precision": 0.7391,
+            "recall": 0.8095,
+            "f1": 0.7727,
+            "support": 21,
+            "unique_person_groups": 2
+          }
+        },
+        "confusion_matrix_labels": [
+          "Light",
+          "Medium",
+          "Deep"
+        ],
+        "confusion_matrix": [
+          [
+            1380,
+            159,
+            1
+          ],
+          [
+            260,
+            146,
+            5
+          ],
+          [
+            3,
+            1,
+            17
+          ]
+        ],
+        "key_errors": {
+          "Light_to_Medium": 159,
+          "Light_to_Deep": 1,
+          "Medium_to_Light": 260,
+          "Medium_to_Deep": 5,
+          "Deep_to_Light": 3,
+          "Deep_to_Medium": 1
+        },
+        "by_source_subdataset": {
+          "Brazilian Faces": {
+            "n": 358,
+            "accuracy": 0.6704,
+            "macro_f1": 0.4016
+          },
+          "Faces 94": {
+            "n": 460,
+            "accuracy": 0.9457,
+            "macro_f1": 0.63
+          },
+          "Faces 95": {
+            "n": 184,
+            "accuracy": 0.8533,
+            "macro_f1": 0.4722
+          },
+          "FairFace": {
+            "n": 131,
+            "accuracy": 0.542,
+            "macro_f1": 0.2979
+          },
+          "LFW": {
+            "n": 839,
+            "accuracy": 0.7628,
+            "macro_f1": 0.352
+          }
+        }
+      },
+      "test": {
+        "split": "test",
+        "n_samples": 1907,
+        "accuracy": 0.8233,
+        "balanced_accuracy": 0.7881,
+        "macro_f1": 0.674,
+        "per_class": {
+          "Light": {
+            "precision": 0.8854,
+            "recall": 0.9105,
+            "f1": 0.8978,
+            "support": 1519,
+            "unique_person_groups": 99
+          },
+          "Medium": {
+            "precision": 0.5548,
+            "recall": 0.4538,
+            "f1": 0.4993,
+            "support": 368,
+            "unique_person_groups": 123
+          },
+          "Deep": {
+            "precision": 0.4545,
+            "recall": 1.0,
+            "f1": 0.625,
+            "support": 20,
+            "unique_person_groups": 1
+          }
+        },
+        "confusion_matrix_labels": [
+          "Light",
+          "Medium",
+          "Deep"
+        ],
+        "confusion_matrix": [
+          [
+            1383,
+            134,
+            2
+          ],
+          [
+            179,
+            167,
+            22
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "key_errors": {
+          "Light_to_Medium": 134,
+          "Light_to_Deep": 2,
+          "Medium_to_Light": 179,
+          "Medium_to_Deep": 22,
+          "Deep_to_Light": 0,
+          "Deep_to_Medium": 0
+        },
+        "by_source_subdataset": {
+          "Brazilian Faces": {
+            "n": 362,
+            "accuracy": 0.826,
+            "macro_f1": 0.5217
+          },
+          "Faces 94": {
+            "n": 400,
+            "accuracy": 0.8575,
+            "macro_f1": 0.5303
+          },
+          "Faces 95": {
+            "n": 40,
+            "accuracy": 0.925,
+            "macro_f1": 0.3203
+          },
+          "FairFace": {
+            "n": 118,
+            "accuracy": 0.6271,
+            "macro_f1": 0.3328
+          },
+          "LFW": {
+            "n": 987,
+            "accuracy": 0.8278,
+            "macro_f1": 0.3919
+          }
+        }
+      }
+    },
+    "v2_combined_cap_pg_cw": {
+      "effective_train_size": 3432,
+      "effective_train_class_dist": {
+        "Light": 2102,
+        "Medium": 1179,
+        "Deep": 151
+      },
+      "validation": {
+        "split": "validation",
+        "n_samples": 1972,
+        "accuracy": 0.7622,
+        "balanced_accuracy": 0.7086,
+        "macro_f1": 0.6627,
+        "per_class": {
+          "Light": {
+            "precision": 0.8622,
+            "recall": 0.837,
+            "f1": 0.8494,
+            "support": 1540,
+            "unique_person_groups": 118
+          },
+          "Medium": {
+            "precision": 0.4397,
+            "recall": 0.4793,
+            "f1": 0.4587,
+            "support": 411,
+            "unique_person_groups": 134
+          },
+          "Deep": {
+            "precision": 0.5862,
+            "recall": 0.8095,
+            "f1": 0.68,
+            "support": 21,
+            "unique_person_groups": 2
+          }
+        },
+        "confusion_matrix_labels": [
+          "Light",
+          "Medium",
+          "Deep"
+        ],
+        "confusion_matrix": [
+          [
+            1289,
+            250,
+            1
+          ],
+          [
+            203,
+            197,
+            11
+          ],
+          [
+            3,
+            1,
+            17
+          ]
+        ],
+        "key_errors": {
+          "Light_to_Medium": 250,
+          "Light_to_Deep": 1,
+          "Medium_to_Light": 203,
+          "Medium_to_Deep": 11,
+          "Deep_to_Light": 3,
+          "Deep_to_Medium": 1
+        },
+        "by_source_subdataset": {
+          "Brazilian Faces": {
+            "n": 358,
+            "accuracy": 0.6788,
+            "macro_f1": 0.4363
+          },
+          "Faces 94": {
+            "n": 460,
+            "accuracy": 0.9261,
+            "macro_f1": 0.6263
+          },
+          "Faces 95": {
+            "n": 184,
+            "accuracy": 0.8696,
+            "macro_f1": 0.5063
+          },
+          "FairFace": {
+            "n": 131,
+            "accuracy": 0.5496,
+            "macro_f1": 0.2901
+          },
+          "LFW": {
+            "n": 839,
+            "accuracy": 0.7175,
+            "macro_f1": 0.3612
+          }
+        }
+      },
+      "test": {
+        "split": "test",
+        "n_samples": 1907,
+        "accuracy": 0.7992,
+        "balanced_accuracy": 0.8055,
+        "macro_f1": 0.6717,
+        "per_class": {
+          "Light": {
+            "precision": 0.9026,
+            "recall": 0.8539,
+            "f1": 0.8775,
+            "support": 1519,
+            "unique_person_groups": 99
+          },
+          "Medium": {
+            "precision": 0.4871,
+            "recall": 0.5625,
+            "f1": 0.5221,
+            "support": 368,
+            "unique_person_groups": 123
+          },
+          "Deep": {
+            "precision": 0.4444,
+            "recall": 1.0,
+            "f1": 0.6154,
+            "support": 20,
+            "unique_person_groups": 1
+          }
+        },
+        "confusion_matrix_labels": [
+          "Light",
+          "Medium",
+          "Deep"
+        ],
+        "confusion_matrix": [
+          [
+            1297,
+            218,
+            4
+          ],
+          [
+            140,
+            207,
+            21
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "key_errors": {
+          "Light_to_Medium": 218,
+          "Light_to_Deep": 4,
+          "Medium_to_Light": 140,
+          "Medium_to_Deep": 21,
+          "Deep_to_Light": 0,
+          "Deep_to_Medium": 0
+        },
+        "by_source_subdataset": {
+          "Brazilian Faces": {
+            "n": 362,
+            "accuracy": 0.7928,
+            "macro_f1": 0.5142
+          },
+          "Faces 94": {
+            "n": 400,
+            "accuracy": 0.86,
+            "macro_f1": 0.5241
+          },
+          "Faces 95": {
+            "n": 40,
+            "accuracy": 0.925,
+            "macro_f1": 0.3203
+          },
+          "FairFace": {
+            "n": 118,
+            "accuracy": 0.7034,
+            "macro_f1": 0.3662
+          },
+          "LFW": {
+            "n": 987,
+            "accuracy": 0.7832,
+            "macro_f1": 0.3878
+          }
+        }
+      }
+    },
+    "v2_group_capped_calibrated": {
+      "effective_train_size": 3838,
+      "effective_train_class_dist": {
+        "Light": 2597,
+        "Medium": 1090,
+        "Deep": 151
+      },
+      "validation": {
+        "split": "validation",
+        "n_samples": 1972,
+        "accuracy": 0.7409,
+        "balanced_accuracy": 0.7566,
+        "macro_f1": 0.6013,
+        "per_class": {
+          "Light": {
+            "precision": 0.8758,
+            "recall": 0.7968,
+            "f1": 0.8344,
+            "support": 1540,
+            "unique_person_groups": 118
+          },
+          "Medium": {
+            "precision": 0.4172,
+            "recall": 0.5207,
+            "f1": 0.4632,
+            "support": 411,
+            "unique_person_groups": 134
+          },
+          "Deep": {
+            "precision": 0.3448,
+            "recall": 0.9524,
+            "f1": 0.5063,
+            "support": 21,
+            "unique_person_groups": 2
+          }
+        },
+        "confusion_matrix_labels": [
+          "Light",
+          "Medium",
+          "Deep"
+        ],
+        "confusion_matrix": [
+          [
+            1227,
+            298,
+            15
+          ],
+          [
+            174,
+            214,
+            23
+          ],
+          [
+            0,
+            1,
+            20
+          ]
+        ],
+        "key_errors": {
+          "Light_to_Medium": 298,
+          "Light_to_Deep": 15,
+          "Medium_to_Light": 174,
+          "Medium_to_Deep": 23,
+          "Deep_to_Light": 0,
+          "Deep_to_Medium": 1
+        },
+        "by_source_subdataset": {
+          "Brazilian Faces": {
+            "n": 358,
+            "accuracy": 0.6257,
+            "macro_f1": 0.4108
+          },
+          "Faces 94": {
+            "n": 460,
+            "accuracy": 0.9174,
+            "macro_f1": 0.585
+          },
+          "Faces 95": {
+            "n": 184,
+            "accuracy": 0.8315,
+            "macro_f1": 0.4424
+          },
+          "FairFace": {
+            "n": 131,
+            "accuracy": 0.6107,
+            "macro_f1": 0.3169
+          },
+          "LFW": {
+            "n": 839,
+            "accuracy": 0.6937,
+            "macro_f1": 0.3636
+          }
+        }
+      },
+      "test": {
+        "split": "test",
+        "n_samples": 1907,
+        "accuracy": 0.7777,
+        "balanced_accuracy": 0.804,
+        "macro_f1": 0.6169,
+        "per_class": {
+          "Light": {
+            "precision": 0.9108,
+            "recall": 0.8196,
+            "f1": 0.8628,
+            "support": 1519,
+            "unique_person_groups": 99
+          },
+          "Medium": {
+            "precision": 0.4589,
+            "recall": 0.5924,
+            "f1": 0.5172,
+            "support": 368,
+            "unique_person_groups": 123
+          },
+          "Deep": {
+            "precision": 0.3077,
+            "recall": 1.0,
+            "f1": 0.4706,
+            "support": 20,
+            "unique_person_groups": 1
+          }
+        },
+        "confusion_matrix_labels": [
+          "Light",
+          "Medium",
+          "Deep"
+        ],
+        "confusion_matrix": [
+          [
+            1245,
+            257,
+            17
+          ],
+          [
+            122,
+            218,
+            28
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "key_errors": {
+          "Light_to_Medium": 257,
+          "Light_to_Deep": 17,
+          "Medium_to_Light": 122,
+          "Medium_to_Deep": 28,
+          "Deep_to_Light": 0,
+          "Deep_to_Medium": 0
+        },
+        "by_source_subdataset": {
+          "Brazilian Faces": {
+            "n": 362,
+            "accuracy": 0.7735,
+            "macro_f1": 0.5069
+          },
+          "Faces 94": {
+            "n": 400,
+            "accuracy": 0.8275,
+            "macro_f1": 0.4916
+          },
+          "Faces 95": {
+            "n": 40,
+            "accuracy": 0.925,
+            "macro_f1": 0.3203
+          },
+          "FairFace": {
+            "n": 118,
+            "accuracy": 0.6949,
+            "macro_f1": 0.3749
+          },
+          "LFW": {
+            "n": 987,
+            "accuracy": 0.7629,
+            "macro_f1": 0.3884
+          }
+        }
+      }
+    }
+  },
+  "selected_v2_strategy": "v2_group_capped_undersample_cw",
+  "saved_candidate_model_path": "D:\\Semester 5\\IPPL\\BYOU-AI\\models\\experiments\\stage3a_v2\\skintone_stage3a_v2_candidate.pkl"
+}

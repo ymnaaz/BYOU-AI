@@ -1,0 +1,20 @@
+# Lightweight production runtime dependencies for Cloud Deployment (Railway / Google Cloud Run)
+# Excludes training-only packages (torch/torchvision/timm/mediapipe) to keep container image small and fast.
+# Local Skin Tone (Stage 3A-v2 HistGradientBoostingClassifier) + YuNet Face Detection + Quality Gate
+# + Google Gemini Vision API (Undertone & Personal Color).
+
+numpy>=1.24.0,<3.0.0
+scipy>=1.11.0
+scikit-learn>=1.3.0
+joblib>=1.3.0
+
+pillow>=10.0.0
+opencv-contrib-python-headless>=4.9.0
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+pydantic>=2.0.0
+
+google-genai>=1.0.0
+python-dotenv>=1.0.0

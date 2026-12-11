@@ -32,3 +32,8 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 .DS_Store
+
+# Environment secrets (NEVER commit API keys)
+.env
+.env.*
+!.env.example

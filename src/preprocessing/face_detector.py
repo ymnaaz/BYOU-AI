@@ -81,7 +81,21 @@ class FaceDetector:
     def __init__(self, config: FaceDetectorConfig | None = None) -> None:
         self.config = config or DEFAULT_PREPROCESSING_CONFIG.face_detector
         self._local = threading.local()
-        self._model_path = PROJECT_ROOT / self.config.yunet_cache_relpath
+        self._model_path = self._resolve_yunet_model_path()
+
+    def _resolve_yunet_model_path(self) -> Path:
+        """Resolve YuNet ONNX path portably for both local `.venv` and cloud containers."""
+        env_override = os.getenv("YUNET_MODEL_PATH", "").strip()
+        if env_override:
+            env_path = Path(env_override)
+            if env_path.is_file():
+                return env_path
+
+        portable_model_path = PROJECT_ROOT / "models" / "face_detection_yunet_2023mar.onnx"
+        if portable_model_path.is_file():
+            return portable_model_path
+
+        return PROJECT_ROOT / self.config.yunet_cache_relpath
 
     def _get_backend(self):
         if not hasattr(self._local, "ready"):

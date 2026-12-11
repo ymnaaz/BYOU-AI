@@ -61,18 +61,26 @@ class QualityGateConfig:
     blur_fail_threshold: float = 24.0
     blur_review_threshold: float = 40.0
 
-    # Brightness (mean luma [0..255] on face region; fair to Deep skin PASS min=53.91, Light max=188.29)
-    brightness_dark_fail: float = 42.0
+    # Brightness & skin-tone-fair exposure (separates skin reflectance from scene illumination/exposure)
+    # Uses true sensor black clipping (<12), facial highlight (p95), and dynamic range (p95 - p10)
+    # so well-lit Deep skin (MST 8-10, mean luma ~27-55, p95 >= 68, DR >= 50) is NOT falsely rejected.
+    brightness_dark_fail: float = 22.0
+    brightness_low_exposure_fail: float = 45.0
     brightness_dark_review: float = 55.0
-    brightness_dark_review_p95_max: float = 110.0
+    face_p95_dark_fail: float = 58.0
+    face_p95_dark_review: float = 68.0
+    face_dynamic_range_dark_fail: float = 38.0
+    face_dynamic_range_dark_review: float = 48.0
+    brightness_dark_review_p95_max: float = 68.0
     brightness_bright_review: float = 205.0
     brightness_bright_fail: float = 225.0
 
     # Exposure clipping ratios on face/central region
-    dark_clip_pixel_value: int = 28
+    # True black clipping uses pixel < 12 (sensor crushed blacks) rather than < 28 (which overlaps Deep skin)
+    dark_clip_pixel_value: int = 12
     bright_clip_pixel_value: int = 238
     dark_clip_review_ratio: float = 0.35
-    dark_clip_fail_ratio: float = 0.55
+    dark_clip_fail_ratio: float = 0.50
     bright_clip_review_ratio: float = 0.18
     bright_clip_fail_ratio: float = 0.35
 

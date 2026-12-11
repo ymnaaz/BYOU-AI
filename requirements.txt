@@ -21,13 +21,9 @@ fastapi>=0.165.1
 uvicorn>=0.55.0
 python-multipart>=0.0.34
 
-# API testing
-httpx>=0.29.0
-
-# FastAPI backend
-fastapi>=0.165.1
-uvicorn>=0.55.0
-python-multipart>=0.0.34
+# Google Gemini API (official SDK for Undertone analysis)
+google-genai>=1.0.0
+python-dotenv>=1.0.0
 
 # API testing
 httpx>=0.29.0
